@@ -1,0 +1,7 @@
+{
+  "nina": {"name": "Nina Castell", "role": "Loan processor", "groups": ["loan-staff"]},
+  "omar": {"name": "Omar Reyes", "role": "Underwriter", "groups": ["loan-staff", "underwriting"]},
+  "iris": {"name": "Iris Holm", "role": "Quality control auditor", "groups": ["loan-staff", "qc-audit"]},
+  "felix": {"name": "Felix Grant", "role": "Fair lending compliance officer", "groups": ["loan-staff", "compliance"]},
+  "visitor": {"name": "Val Ito", "role": "Broker partner, no internal access", "groups": []}
+}

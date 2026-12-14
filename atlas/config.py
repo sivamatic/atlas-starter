@@ -1,7 +1,7 @@
 """Settings come from environment variables, never from code.
 
-Model names and prices change often, so they live in configuration (see .env.example)
-and you record which model you tested, and when, in your provider-choice note.
+Model names and prices change often, so they live in configuration (see .env.example).
+Write down which model you tested, and when, in your provider-choice note.
 """
 import os
 from dataclasses import dataclass
@@ -39,6 +39,7 @@ class Settings:
     otlp_endpoint: str = ""     # OTEL_EXPORTER_OTLP_ENDPOINT or OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
     trace_file: str = ""        # memory tracer: append finished spans as JSON lines here ("" = keep in memory only)
     trace_content: bool = False  # put question and answer text in spans? Off by default: traces are not a PII store
+    stop_on_repeat: bool = False  # stretch: stop with "repeated" when the model repeats its last tool calls exactly
 
 
 def _data_dir(value: str) -> Path:
@@ -78,4 +79,5 @@ def load(env=None) -> Settings:
         otlp_endpoint=e.get("OTEL_EXPORTER_OTLP_ENDPOINT", "") or e.get("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", ""),
         trace_file=e.get("ATLAS_TRACE_FILE", ""),
         trace_content=e.get("ATLAS_TRACE_CONTENT", "0") == "1",
+        stop_on_repeat=e.get("ATLAS_STOP_ON_REPEAT", "0") == "1",
     )

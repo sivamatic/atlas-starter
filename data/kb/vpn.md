@@ -7,7 +7,7 @@ updated: 2026-10-28
 Meridian staff connect to internal systems through GlobalConnect VPN.
 
 ## Symptoms
-The VPN disconnects every few minutes, or pages load slowly while connected. Since 27 October this is usually incident INC-2041, which affects the US-West gateway.
+The VPN disconnects every few minutes, or pages load slowly while connected. Since 27 October this is usually incident INC-2041, which affects the EU-West gateway.
 
 ## Workaround during INC-2041
 Open GlobalConnect, choose Settings, then Gateway, and select US-East. Disconnect and connect again. US-East is not affected by INC-2041. Switch back to Automatic when the incident is closed on the status page.

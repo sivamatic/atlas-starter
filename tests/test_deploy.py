@@ -60,3 +60,18 @@ def test_service_and_hpa_target_the_deployment():
 def test_the_example_secret_holds_no_values():
     s = manifests()["Secret"]
     assert all(v == "" for v in s["stringData"].values())
+
+
+def test_devcontainer_matches_the_app_and_its_database():
+    import json
+    yaml = pytest.importorskip("yaml")
+    dc = json.loads((ROOT / ".devcontainer" / "devcontainer.json").read_text(encoding="utf-8"))
+    compose = yaml.safe_load((ROOT / ".devcontainer" / dc["dockerComposeFile"]).read_text(encoding="utf-8"))
+    services = compose["services"]
+    assert dc["service"] in services and services["db"]["image"].startswith("pgvector/pgvector:")
+    db = services["db"]["environment"]
+    url = "postgresql://%s:%s@db:5432/%s" % (db["POSTGRES_USER"], db["POSTGRES_PASSWORD"], db["POSTGRES_DB"])
+    assert dc["containerEnv"]["ATLAS_DB_URL"] == url == services[dc["service"]]["environment"]["ATLAS_DB_URL"]
+    assert dc["containerEnv"]["LLM_MODE"] in ("replay", "stub")  # offline by default, no key needed
+    assert {8000, 6006} <= set(dc["forwardPorts"])
+    assert "requirements.txt" in dc["postCreateCommand"]

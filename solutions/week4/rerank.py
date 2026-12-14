@@ -1,17 +1,27 @@
 """Rerank: a second, closer look at the candidates retrieval found (Unit 4).
 
-Hybrid search with RRF is good at finding candidates, but it ranks by position in two lists,
-not by how well a chunk answers the question. A reranker reads each candidate next to the
-question and reorders them. Retrieval fetches a bigger pool (ATLAS_RERANK_POOL, default 20),
-the reranker keeps the best top_k.
+Week 3 hybrid search joins two ranked lists with **RRF** (Reciprocal Rank Fusion).
+RRF is good at finding candidates. But it ranks by position in the two lists,
+not by how well a chunk answers the question.
 
-  off            no reranking: the fused order from week 3
-  overlap        deterministic and offline: how many question words the chunk covers, whether its
-                 heading matches, and how close together the matches sit, blended with the fused score
-  cross-encoder  a small cross-encoder model (optional: pip install sentence-transformers;
-                 downloads the model on first use). Better on paraphrases, costs CPU or GPU time.
+A **reranker** reads each candidate next to the question and puts them in a new order.
+Retrieval fetches a bigger pool of candidates (ATLAS_RERANK_POOL, default 20).
+The reranker keeps the best top_k.
 
-Measure before you keep it: tools/eval_gate.py --compare runs the golden set with and without.
+Modes:
+  off            No reranking. Keep the fused order from week 3.
+  overlap        Deterministic and offline. It scores three things:
+                   - how many question words the chunk covers,
+                   - whether its heading matches,
+                   - how close together the matching words sit.
+                 Then it blends that with the fused score.
+  cross-encoder  A small cross-encoder model that reads question and chunk together.
+                 Optional: pip install sentence-transformers. It downloads the model on first use.
+                 It is better when the chunk uses different words for the same idea.
+                 It costs CPU or GPU time.
+
+Measure before you keep it.
+tools/eval_gate.py --compare runs the golden set with and without reranking.
 """
 from . import telemetry
 from .retrieval import terms
@@ -40,9 +50,12 @@ def overlap_score(query: str, chunk: dict) -> float:
 
     coverage  = share of q found in head or body
     heading   = share of q found in head
-    proximity = for the query terms that occur in body, the smallest window of body positions that
-                contains at least two different ones: 1 / window_length (two adjacent words -> 0.5).
-                0.0 if fewer than two different query terms occur in body.
+    proximity = how close together the query terms sit in body.
+                Find the smallest window of body positions that holds two different query terms.
+                proximity = 1 / window_length.
+                Example: terms at positions 4 and 5 (next to each other) -> window 2 -> 0.5.
+                Example: terms at positions 0 and 2 -> window 3 -> 1/3.
+                It is 0.0 if fewer than two different query terms occur in body.
 
     return 0.6 * coverage + 0.25 * heading + 0.15 * proximity
     """
@@ -74,8 +87,11 @@ class OverlapReranker:
     def rerank(self, query: str, hits: list[dict]) -> list[dict]:
         """Return new dicts, best first, each with "rerank_score" added ("score" stays the fused score).
 
-        rerank_score = weight * overlap_score(query, hit) + (1 - weight) * hit["score"] / best fused score,
-        rounded to 6 decimals. Sort by rerank_score, highest first, ties by id A-Z. Empty in, empty out.
+        rerank_score = weight * overlap_score(query, hit)
+                       + (1 - weight) * hit["score"] / best fused score
+        Round rerank_score to 6 decimals.
+        Sort by rerank_score, highest first. If two scores are equal, sort by id A-Z.
+        An empty list in gives an empty list out.
         """
         if not hits:
             return []

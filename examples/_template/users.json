@@ -1,0 +1,5 @@
+{
+  "alex": {"name": "Alex Sample", "role": "Analyst", "groups": ["all-staff"]},
+  "bea": {"name": "Bea Example", "role": "HR partner", "groups": ["all-staff", "hr"]},
+  "newhire": {"name": "Noor Placeholder", "role": "New hire, account not set up yet", "groups": []}
+}

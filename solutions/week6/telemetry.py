@@ -1,6 +1,8 @@
 """Tracing and operational metrics (Unit 6).
 
-One request becomes one trace, a tree of spans:
+A **span** is one timed step of work, with a name and some attributes.
+A **trace** is all the spans for one request, arranged as a tree.
+Here is the tree for one request:
 
   atlas.request              the HTTP request (middleware in app.py)
     retrieval                keyword + vector search, fused (rerank.RerankingRetriever)
@@ -9,17 +11,25 @@ One request becomes one trace, a tree of spans:
     tool.call                one tool the agent ran (tools.run_tool)
 
 Two tracers, same interface:
-  MemoryTracer  built in. Keeps recent spans in memory and, with ATLAS_TRACE_FILE, appends each
-                finished span to a JSON Lines file. Good for tests, dev and "what just happened?".
-  OtelTracer    the OpenTelemetry API. With the optional packages in requirements-otel.txt and
-                OTEL_EXPORTER_OTLP_ENDPOINT set, spans go to any OTLP backend: Langfuse, Arize
-                Phoenix, Jaeger, Grafana Tempo. See the README for the exact variables.
+  MemoryTracer  Built in. Keeps recent spans in memory.
+                If ATLAS_TRACE_FILE is set, it also adds each finished span to a JSON Lines file.
+                Good for tests, dev and answering "what just happened?".
+  OtelTracer    Uses the OpenTelemetry API. **OTLP** is the standard way to send spans to a tool.
+                Install requirements-otel.txt and set OTEL_EXPORTER_OTLP_ENDPOINT.
+                Then spans go to any OTLP backend: Langfuse, Arize Phoenix, Jaeger, Grafana Tempo.
+                See the README for the exact variables.
 
-Traces are not a place for personal data. scrub() runs on every attribute before it is stored,
-and question or answer text is dropped unless ATLAS_TRACE_CONTENT=1.
+Traces are not a place for personal data.
+scrub() runs on every attribute before it is stored.
+Question and answer text is dropped unless ATLAS_TRACE_CONTENT=1.
 
-Metrics answer the on-call questions: how many requests, how slow (p50, p95), how often Atlas
-refuses, what a resolved request costs, how many errors. GET /metrics serves them.
+Metrics answer the questions of the person **on call** (the engineer who handles problems now):
+  - How many requests were there?
+  - How slow were they? p50 and p95 are the latency that 50% and 95% of requests beat.
+  - How often does Atlas refuse?
+  - What does one resolved request cost?
+  - How many errors were there?
+GET /metrics serves them.
 """
 import contextvars
 import json
@@ -46,8 +56,11 @@ def scrub(attributes: dict, capture_content: bool = False) -> dict:
 
     - Drop keys whose value is None.
     - Drop CONTENT_KEYS unless capture_content is True.
-    - When content is kept, mask it: emails -> "[email]", phone numbers -> "[phone]",
-      other runs of 6+ digits (account, member or record numbers) -> "[number]".
+    - When content is kept, mask it:
+        emails                                  -> "[email]"
+        phone numbers                           -> "[phone]"
+        other runs of 6 or more digits          -> "[number]"
+        (for example account, member or record numbers)
     - Everything else passes through unchanged.
     """
     out = {}
@@ -159,8 +172,10 @@ class _OtelSpan:
 
 
 class OtelTracer:
-    """Spans through the OpenTelemetry API. The exporter (where spans go) is configured once per
-    process by configure_otel(), from the standard OTEL_* environment variables."""
+    """Spans through the OpenTelemetry API.
+
+    The **exporter** decides where spans go. configure_otel() sets it up once per process,
+    from the standard OTEL_* environment variables."""
     kind = "otel"
 
     def __init__(self, provider=None, capture_content: bool = False):
@@ -199,7 +214,10 @@ _otel_provider = None
 
 def configure_otel(service_name: str = "atlas"):
     """Install an OTLP/HTTP exporter once per process. Needs requirements-otel.txt.
-    The exporter reads OTEL_EXPORTER_OTLP_ENDPOINT (or ..._TRACES_ENDPOINT) and OTEL_EXPORTER_OTLP_HEADERS itself."""
+
+    The exporter reads these variables itself:
+      OTEL_EXPORTER_OTLP_ENDPOINT (or OTEL_EXPORTER_OTLP_TRACES_ENDPOINT)
+      OTEL_EXPORTER_OTLP_HEADERS"""
     global _otel_provider
     if _otel_provider is None:
         import os
@@ -246,8 +264,10 @@ class _NoSpan:
 
 @contextmanager
 def span(name: str, attributes: dict | None = None):
-    """A child of the current span, on the tracer of the current request. A no-op outside a request
-    (CLI, evals, tests that don't install a tracer), so instrumented code never needs to check."""
+    """Start a child of the current span, on the tracer of the current request.
+
+    Outside a request it does nothing. That covers the CLI, evals and tests with no tracer.
+    So code that calls span() never needs to check first."""
     tracer = _tracer.get()
     if tracer is None:
         yield _NoSpan()
@@ -296,8 +316,10 @@ def end_outcome(token) -> dict:
 
 
 class TracedAdapter:
-    """Wraps the provider adapter: one model.call span per call, with tokens, cost and latency.
-    Same interface as adapter.Adapter, so nothing else changes."""
+    """Wraps the provider adapter and adds one model.call span per call.
+
+    Each span records tokens, cost and latency.
+    It has the same interface as adapter.Adapter, so no other code changes."""
 
     def __init__(self, inner, settings):
         self.inner, self.s = inner, settings
@@ -331,8 +353,15 @@ class TracedAdapter:
 # ---------------------------------------------------------------- metrics
 
 def percentile(values, p: float):
-    """Nearest-rank percentile: sort the values, return the one at 1-based rank ceil(p / 100 * n).
-    p is 0 < p <= 100. Empty values -> None.  percentile([5, 1, 3, 2, 4], 50) -> 3; (..., 95) -> 5."""
+    """Nearest-rank percentile.
+
+    Sort the values. Return the one at rank ceil(p / 100 * n), counting ranks from 1.
+    n is the number of values, and p is between 0 (not included) and 100.
+    If values is empty, return None.
+
+    Examples:
+      percentile([5, 1, 3, 2, 4], 50) -> 3     (rank ceil(2.5) = 3)
+      percentile([5, 1, 3, 2, 4], 95) -> 5     (rank ceil(4.75) = 5)"""
     if not values:
         return None
     ordered = sorted(values)
@@ -340,8 +369,11 @@ def percentile(values, p: float):
 
 
 class Metrics:
-    """In-process counters for one replica. For many replicas, scrape each one (Prometheus) or
-    compute the same numbers from traces in your tracing backend."""
+    """Counters kept in memory for one **replica** (one running copy of the app).
+
+    With many replicas, you have two choices:
+      - let Prometheus **scrape** (read) /metrics from each one, or
+      - compute the same numbers from traces in your tracing backend."""
 
     def __init__(self, window: int = 1000):
         self._lock = threading.Lock()
@@ -374,10 +406,11 @@ class Metrics:
         """{"requests", "errors", "latency_ms": {"p50", "p95"}, "asks", "refusals", "refusal_rate",
             "resolved", "cost_usd_total", "cost_per_resolved_usd", "by_route"}
 
-        refusal_rate = refusals / asks (None when there were no asks).
-        cost_per_resolved_usd = all model spend / resolved requests (None when nothing was resolved):
-        refusals and failures cost money too, and that cost lands on the requests that succeeded.
-        Round the latencies to 3 decimals, the rate to 4 and the costs to 8.
+        refusal_rate = refusals / asks. Use None when there were no asks.
+        cost_per_resolved_usd = all model spend / resolved requests. Use None when nothing was resolved.
+          Refusals and failures cost money too.
+          Dividing ALL spend by the resolved requests counts that cost as well.
+        Round the latencies to 3 decimals, the rate to 4 decimals and the costs to 8 decimals.
         """
         with self._lock:
             lat = list(self.latencies_ms)

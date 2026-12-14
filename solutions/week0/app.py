@@ -4,15 +4,24 @@
   GET  /v1/ready                          readiness: adapter configured, budget available, knowledge base loaded
   POST /v1/chat                           {"message"} -> the agent's answer (week 0)
   POST /v1/ask                            {"question"} -> an answer with citations, from articles you may read (week 3)
+  POST /v1/task                           {"task", "input"} -> JSON that matches tasks/<task>/schema.json, or 422
   POST /v1/tickets/proposals              {"summary", "details"} -> a ticket draft; nothing is created yet (week 5)
   POST /v1/tickets/proposals/{id}/approve header Idempotency-Key -> exactly one ticket (week 5)
   GET  /v1/tickets/proposals/{id}         the draft and its audit trail
   GET  /metrics                           requests, p50/p95 latency, refusal rate, cost per resolved request,
                                           errors (week 6). ?format=prometheus for a scraper
 
-Every response carries an X-Trace-Id header: the id of its trace (telemetry.py), also in the logs.
+Words used above:
+  **liveness**   "Is the process running?" A load balancer restarts the app if this fails.
+  **readiness**  "Can it do useful work yet?" Traffic waits until this passes.
+  **p50/p95**    The latency that 50% (or 95%) of requests are faster than.
+  **scraper**    A monitoring tool, such as Prometheus, that reads /metrics on a timer.
 
-/v1/ask and /v1/tickets need the X-Atlas-User header (a stand-in for a real gateway; see identity.py).
+Every response has an X-Trace-Id header. It is the id of the request's trace (see telemetry.py).
+The same id is in the logs, so you can match a response to its log lines.
+
+/v1/ask and /v1/tickets need the X-Atlas-User header.
+This header is a stand-in for a real gateway (see identity.py).
 
 Run:  uvicorn atlas.app:app --port 8000
 """
@@ -30,6 +39,7 @@ from . import adapter as adapter_mod
 from . import agent, config, identity, rerank, retrieval, telemetry
 from . import ask as ask_mod
 from . import embed as embed_mod
+from . import task as task_mod
 from . import tickets as tickets_mod
 from .budget import Budget, BudgetExceeded
 
@@ -53,6 +63,11 @@ class AskIn(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
 
 
+class TaskIn(BaseModel):
+    task: str = Field(min_length=1, max_length=63)
+    input: str = Field(min_length=1, max_length=8000)
+
+
 class ProposalIn(BaseModel):
     summary: str = Field(min_length=1, max_length=200)
     details: str = Field(min_length=1, max_length=4000)
@@ -65,6 +80,7 @@ OPS_PATHS = {"/v1/health", "/v1/ready", "/metrics"}
 def create_app(settings=None, llm=None, budget=None, retriever=None, tickets=None, users=None,
                tracer=None, metrics=None) -> FastAPI:
     s = settings or config.load()
+    task_llm = llm  # None: each task replays its own tasks/<name>/tape.json (see task.adapter_for)
     llm = telemetry.TracedAdapter(llm or adapter_mod.from_settings(s), s)
     budget = budget or Budget(s.max_cost_usd, s.max_tokens_per_call, s.kill_switch)
     users = users if users is not None else identity.load_directory(s.data_dir / "users.json")
@@ -122,10 +138,10 @@ def create_app(settings=None, llm=None, budget=None, retriever=None, tickets=Non
             metrics.observe(route_of(request), status, (time.perf_counter() - t0) * 1000, telemetry.end_outcome(outcome_token))
             telemetry.reset(token)
 
-    def fail(trace_id, status, code, detail):
-        log.warning(json.dumps({"trace_id": trace_id, "error": code, "detail": detail}))
+    def fail(trace_id, status, code, detail, **extra):
+        log.warning(json.dumps({"trace_id": trace_id, "error": code, "detail": detail, **extra}))
         telemetry.annotate({"atlas.error": code})
-        return JSONResponse({"error": code, "detail": detail, "trace_id": trace_id}, status)
+        return JSONResponse({"error": code, "detail": detail, **extra, "trace_id": trace_id}, status)
 
     def guarded(trace_id, fn):
         """Run fn and map the failures every model-backed route shares to clear HTTP errors."""
@@ -190,6 +206,28 @@ def create_app(settings=None, llm=None, budget=None, retriever=None, tickets=Non
                              "sources": [c["id"] for c in out["citations"]], "cost_usd": out["cost_usd"],
                              "ms": round((time.perf_counter() - t0) * 1000)}))
         return out
+
+    @app.post("/v1/task")
+    def run_task(body: TaskIn):
+        trace_id = new_trace_id()
+        try:
+            t = task_mod.load(body.task)
+            model = llm if task_llm is not None else telemetry.TracedAdapter(task_mod.adapter_for(t, s), s)
+        except task_mod.TaskNotFound:
+            return fail(trace_id, 404, "unknown_task", "no task %r; tasks: %s" % (body.task, ", ".join(task_mod.names())))
+        except (ValueError, KeyError, OSError) as e:  # a broken task folder or settings: the owner must fix it, not the caller
+            return fail(trace_id, 500, "task_config", "%s: %s" % (type(e).__name__, e))
+        try:
+            out, err = guarded(trace_id, lambda: task_mod.run(t, body.input, model, budget, s))
+        except task_mod.TaskFailed as e:
+            telemetry.outcome(kind="task", answered=False, cost_usd=e.cost)
+            return fail(trace_id, 422, "invalid_output", e.error, attempts=e.attempts)
+        if err:
+            return err
+        telemetry.outcome(kind="task", answered=True, cost_usd=out["cost_usd"])
+        telemetry.annotate({"atlas.task": t.name, "atlas.task.attempts": out["attempts"], "atlas.cost_usd": out["cost_usd"]})
+        log.info(json.dumps({"trace_id": trace_id, "task": t.name, "attempts": out["attempts"], "cost_usd": out["cost_usd"]}))
+        return {**out, "trace_id": trace_id, "mode": s.llm_mode}
 
     @app.post("/v1/tickets/proposals", status_code=201)
     def propose(body: ProposalIn, x_atlas_user: str | None = Header(None)):

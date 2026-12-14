@@ -1,7 +1,8 @@
 # Atlas on Kubernetes (optional)
 
-Plain manifests for a local cluster (kind or minikube). They are the same shape you would use on
-AKS, EKS or GKE; only the image location and the secret source change.
+Plain **manifests** for a local cluster (kind or minikube).
+A manifest is a YAML file that tells Kubernetes what to run.
+They have the same shape you would use on AKS, EKS or GKE. Only the image location and the secret source change.
 
 | File | What it does |
 | --- | --- |
@@ -11,10 +12,13 @@ AKS, EKS or GKE; only the image location and the secret source change.
 | `service.yaml` | A ClusterIP service on port 80 to the pods' port 8000 |
 | `hpa.yaml` | Scale 2 to 6 replicas at 70% CPU (`autoscaling/v2`) |
 
-Why two probes: liveness asks "is the process stuck?" and a failure restarts the pod. Readiness
-asks "should this pod get traffic?" and a failure only takes it out of the service. Atlas's
-readiness checks the model adapter, the budget and the knowledge base, so a pod with a broken
-model setting stops getting traffic instead of being restarted forever.
+Why two probes? (A **pod** is one running copy of the app. A **probe** is a check that Kubernetes runs.)
+
+- **Liveness** asks "is the process stuck?" If it fails, Kubernetes restarts the pod.
+- **Readiness** asks "should this pod get traffic?" If it fails, the pod only stops getting traffic.
+
+Atlas's readiness checks the model adapter, the budget and the knowledge base.
+So a pod with a broken model setting stops getting traffic. It is not restarted again and again.
 
 ## Run on kind
 
@@ -31,8 +35,9 @@ curl http://localhost:8000/v1/ready
 
 On minikube, replace the two kind lines with `minikube start` and `minikube image load atlas:solved`.
 
-The HPA needs metrics-server in the cluster. Without it the HPA shows `<unknown>` targets and
-never scales; everything else works. See the HPA walkthrough linked below.
+The **HPA** (Horizontal Pod Autoscaler) adds or removes pods based on CPU use.
+It needs metrics-server in the cluster. Without it, the HPA shows `<unknown>` targets and never scales.
+Everything else still works. See the HPA walkthrough linked below.
 
 For real secrets, skip `secret.example.yaml`:
 
@@ -50,11 +55,11 @@ kind delete cluster --name atlas
 ## What was validated
 
 - All five files pass `kubeconform -strict` against the Kubernetes 1.30 schemas.
-- `tests/test_deploy.py` checks that they parse, that the probes point at real Atlas routes and
-  that the pod cannot run as root.
+- `tests/test_deploy.py` checks three things:
+  they parse, the probes point at real Atlas routes, and the pod cannot run as root.
 - The image builds, runs as uid 10001 and reports `healthy` with Docker's own HEALTHCHECK.
-- They were not applied to a running cluster while writing the course (no kind or minikube was
-  available). Do that as part of the lab.
+- They were not applied to a running cluster while writing the course, because no kind or minikube was
+  available. Do that as part of the lab.
 
 ## Sources
 

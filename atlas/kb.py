@@ -1,11 +1,16 @@
 """Load the knowledge base and split it into chunks (provided, not a TODO).
 
-Each article in data/kb/*.md has front matter (title, acl, owner, updated) and "## " sections.
-We chunk by section, the structure-aware chunking from Unit 3 lesson 1: a section is one idea,
-and its heading travels with it so a chunk still makes sense on its own.
+Each article in data/kb/*.md has two parts:
+  - **Front matter**: a header block with title, acl, owner and updated.
+  - Sections that start with "## ".
+The **acl** (access control list) names the groups that may read the article.
 
-The acl travels with every chunk. Retrieval filters on it, so a user only ever gets
-chunks from articles they're allowed to read (Unit 3 lesson 4).
+A **chunk** is one piece of an article that search can return on its own.
+We make one chunk per section, as in Unit 3 lesson 1, because a section is one idea.
+The section heading stays with its chunk, so the chunk still makes sense alone.
+
+Every chunk keeps its article's acl. Retrieval filters on it.
+So a user only gets chunks from articles they may read (Unit 3 lesson 4).
 """
 import hashlib
 import re

@@ -1,0 +1,7 @@
+{
+  "ana": {"name": "Ana Ruiz", "role": "Site reliability engineer, incident manager on call", "groups": ["engineering", "incident-managers"]},
+  "ben": {"name": "Ben Okafor", "role": "Backend engineer", "groups": ["engineering"]},
+  "chloe": {"name": "Chloe Park", "role": "Security engineer", "groups": ["engineering", "security"]},
+  "lee": {"name": "Lee Moreau", "role": "Customer support lead", "groups": ["support"]},
+  "guest": {"name": "Gus Tran", "role": "Vendor contractor, no access yet", "groups": []}
+}

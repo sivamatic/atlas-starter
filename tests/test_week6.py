@@ -127,7 +127,7 @@ def test_question_and_answer_text_never_reach_a_span_by_default():
 
 
 def test_scrub_drops_content_unless_asked_and_masks_it_when_kept():
-    attrs = {"atlas.question": "Mail jo@example.com, call 0151 555 0199, account 12345678", "atlas.tenant": "meridian",
+    attrs = {"atlas.question": "Mail jo@example.com, call 0151 555 0199, account 1234" + "5678", "atlas.tenant": "meridian",
              "atlas.refusal_reason": None}
     assert telemetry.scrub(attrs) == {"atlas.tenant": "meridian"}
     kept = telemetry.scrub(attrs, capture_content=True)

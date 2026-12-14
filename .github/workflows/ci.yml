@@ -1,3 +1,21 @@
+# Your CI: GitHub runs this on every push and pull request.
+# It tests YOUR code in atlas/, so it starts red and turns green as you finish each milestone.
+#
+# Edit MILESTONES as you go. Use the live-week names; the marker each one stands for is in brackets.
+# Join them with " or ":
+#   live week 1   live1                                              (week0, task)
+#   live week 2   live1 or live2                                     (+ week3, pg)
+#   live week 3   live1 or live2 or live3                            (+ agent)
+#   live week 4   live1 or live2 or live3 or live4                   (+ week4, week6)
+#   live week 5   live1 or live2 or live3 or live4 or live5          (+ week5, deploy)
+#   live week 6   live1 or live2 or live3 or live4 or live5 or live6 (+ pack)
+# The pg tests skip by themselves here: CI has no Postgres unless you add one.
+# The eval gate (tools/eval_gate.py) runs by itself once MILESTONES contains live4 (or week4).
+#
+# Never merge a red build. To make GitHub block it, add a ruleset: Settings > Rules > Rulesets > a rule for
+# main that requires the "milestones" and "data-and-secrets" checks. On GitHub Free a ruleset on a PRIVATE
+# repo is not enforced; GitHub Pro is (and it is free for students through GitHub Education). Without it
+# the checks still run and show red or green on every pull request: look before you merge.
 name: ci
 
 on:
@@ -8,26 +26,73 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read   # gitleaks lists the commits of a pull request
+
+env:
+  MILESTONES: "live1"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  gate:
+  milestones:
+    # The course template itself is all TODOs, so this job would always be red there. Your copy runs it.
+    if: github.repository != 'sivamatic/atlas-starter'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pyyaml
-      - name: Starter fails, solutions pass
-        run: python tools/check_starter.py
-      - name: Eval gate on the solved build (default dataset and every example)
+          pip install -r requirements.txt
+
+      - name: Tests for your milestones
+        run: python -m pytest -q -m "$MILESTONES"
+
+      - name: Eval gate (from live week 4 on)
+        if: contains(env.MILESTONES, 'live4') || contains(env.MILESTONES, 'week4')
         run: |
-          python tools/apply_solutions.py "$RUNNER_TEMP/solved"
-          cd "$RUNNER_TEMP/solved"
-          python tools/eval_gate.py --compare
-          for d in examples/*/; do python tools/eval_gate.py --data-dir "examples/$(basename "$d")"; done
+          mkdir -p reports
+          python tools/eval_gate.py --report reports/eval-report.json
+
+      - name: Upload the eval report
+        if: always() && (contains(env.MILESTONES, 'live4') || contains(env.MILESTONES, 'week4'))
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-report
+          path: reports/
+          if-no-files-found: ignore
+
+  data-and-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # gitleaks needs the commits themselves, not only the latest files
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: No real data (emails, phone numbers, ID and account numbers, internal hosts, keys)
+        run: python tools/scan_data.py
+
+      # On a push or pull request, gitleaks scans the new commits, so a key added and then deleted in a later
+      # commit is still caught. To scan the whole history once, run this workflow by hand:
+      # Actions > ci > Run workflow.
+      # Free for a repo owned by a personal account. A repo owned by an organization needs a free license:
+      # get one at https://gitleaks.io and save it as the secret GITLEAKS_LICENSE (Settings > Secrets and variables > Actions).
+      - name: No secrets in the new commits (gitleaks)
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}   # only needed for an organization repo

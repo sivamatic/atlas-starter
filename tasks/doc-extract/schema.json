@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["document_type", "borrower_name", "loan_amount_usd", "interest_rate_percent", "term_years", "property_city", "missing_fields"],
+  "properties": {
+    "document_type": {"type": "string", "enum": ["loan_estimate", "closing_disclosure", "pay_stub", "bank_statement", "appraisal", "other"]},
+    "borrower_name": {"type": ["string", "null"], "maxLength": 80},
+    "loan_amount_usd": {"type": ["number", "null"], "minimum": 0},
+    "interest_rate_percent": {"type": ["number", "null"], "minimum": 0, "maximum": 25},
+    "term_years": {"type": ["integer", "null"], "minimum": 1, "maximum": 40},
+    "property_city": {"type": ["string", "null"], "maxLength": 80},
+    "missing_fields": {"type": "array", "items": {"type": "string"}, "maxItems": 6,
+                       "description": "Names of the fields above that the document does not state"}
+  }
+}

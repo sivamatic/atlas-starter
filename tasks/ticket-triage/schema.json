@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "urgency", "summary"],
+  "properties": {
+    "type": {"type": "string", "enum": ["access", "hardware", "network", "software", "security", "other"],
+             "description": "What the ticket is about"},
+    "urgency": {"type": "string", "enum": ["low", "medium", "high", "critical"],
+                "description": "critical: many people blocked or a security risk now; high: one person cannot work; medium: work is slower; low: a question or a request"},
+    "summary": {"type": "string", "minLength": 5, "maxLength": 120,
+                "description": "One plain sentence a help desk agent can scan"}
+  }
+}

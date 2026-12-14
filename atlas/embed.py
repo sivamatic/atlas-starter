@@ -1,10 +1,16 @@
 """Embeddings (provided, not a TODO).
 
-  hash  Offline and deterministic: words are hashed into a fixed-size vector. It behaves like
-        keyword matching, NOT like a real embedding model. It exists so tests and replay run
-        with no network and give the same results every time. Never ship it.
+An **embedding** is a list of numbers (a vector) that stands for a piece of text.
+Texts with similar meaning get vectors that point in similar directions.
+
+Two kinds:
+  hash  Offline and deterministic (the same text always gives the same vector).
+        Words are hashed into a fixed-size vector, so it behaves like keyword matching.
+        It is NOT a real embedding model. It lets tests and replay run with no network.
+        Never ship it.
   live  A real embedding model through any OpenAI-compatible /embeddings endpoint,
-        e.g. Ollama with bge-m3. Use this to see what semantic search adds.
+        for example Ollama with bge-m3. Use it to see what **semantic search** adds.
+        Semantic search finds text with the same meaning, even when the words differ.
 """
 import hashlib
 import json
@@ -13,7 +19,7 @@ import re
 import urllib.error
 import urllib.request
 
-from .adapter import ProviderError
+from .adapter import USER_AGENT, ProviderError
 
 WORD = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -46,7 +52,7 @@ class LiveEmbedder:
         self.dim = len(self(["dimension probe"])[0])
 
     def __call__(self, texts: list[str]) -> list[list[float]]:
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "User-Agent": USER_AGENT}
         if self.api_key:
             headers["Authorization"] = "Bearer " + self.api_key
         req = urllib.request.Request(self.base_url + "/embeddings", method="POST", headers=headers,

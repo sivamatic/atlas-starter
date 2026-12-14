@@ -1,0 +1,13 @@
+{
+  "eb353d0e86da3459": {
+    "note": "Since the update last night nobody on the third floor can print. The print queue shows offline for all three printers and we have contracts to send out today.",
+    "response": {
+      "text": "{\"type\": \"software\", \"urgency\": \"critical\", \"summary\": \"Update caused third-floor printers to go offline, impacting urgent contract printing.\"}",
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 517,
+        "output_tokens": 33
+      }
+    }
+  }
+}

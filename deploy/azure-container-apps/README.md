@@ -1,10 +1,14 @@
 # Deploy Atlas to Azure Container Apps
 
-One real cloud path: Atlas runs as a container app, and its knowledge base and tickets live in
-Azure Database for PostgreSQL Flexible Server with pgvector. `deploy.ps1` runs every step.
-Nothing here was run against a real subscription while writing this course; the commands and
-flags were checked against the Microsoft Learn pages listed at the end and against
-`az ... --help` from Azure CLI 2.92.0.
+This is one real way to run Atlas in the cloud.
+
+- Atlas runs as a **container app** (Azure runs your Docker image for you).
+- Its knowledge base and tickets live in Azure Database for PostgreSQL Flexible Server, with pgvector.
+- `deploy.ps1` runs every step.
+
+Nothing here was run against a real Azure **subscription** (a paid account) while writing this course.
+The commands and flags were checked against the Microsoft Learn pages listed at the end.
+They were also checked against `az ... --help` from Azure CLI 2.92.0.
 
 ## What gets created
 
@@ -17,9 +21,9 @@ flags were checked against the Microsoft Learn pages listed at the end and again
 | Container Apps environment and app, external HTTPS ingress, port 8000 | Atlas itself, built from the repo `Dockerfile` |
 | App secret `atlas-db-url`, env `ATLAS_DB_URL=secretref:atlas-db-url` | The connection string never appears as a plain env var |
 
-`az containerapp up --source` builds the image from the `Dockerfile` and pushes it to Azure
-Container Registry. It creates the registry, the environment and a Log Analytics workspace if they
-don't exist yet.
+`az containerapp up --source` builds the image from the `Dockerfile`.
+Then it pushes the image to Azure Container Registry.
+It also creates the registry, the environment and a Log Analytics workspace, if they do not exist yet.
 
 ## Run it
 
@@ -51,23 +55,30 @@ curl -X POST https://<fqdn>/v1/ask -H "X-Atlas-User: priya" -H "Content-Type: ap
 az containerapp logs show --name atlas --resource-group rg-atlas-dev --follow
 ```
 
-`LLM_MODE=replay` is the default, so the app only answers questions that are in
-`recordings/tape.json`. For a real model, pass `-LlmMode live -LlmBaseUrl https://...` and store
-the key as a secret:
+`LLM_MODE=replay` is the default. So the app only answers questions that are in
+`recordings/tape.json`.
+For a real model, pass `-LlmMode live -LlmBaseUrl https://...` and store the key as a secret:
 
 ```powershell
 az containerapp secret set --name atlas --resource-group rg-atlas-dev --secrets llm-api-key=<key>
 az containerapp update --name atlas --resource-group rg-atlas-dev --set-env-vars LLM_API_KEY=secretref:llm-api-key
 ```
 
-A secret change alone does not reach running replicas. The `update` above creates a new revision
-that reads it.
+A secret change alone does not reach the running **replicas** (copies of the app).
+The `update` command above creates a new **revision** (a new version of the app) that reads it.
 
 ## Health probes
 
-Atlas has `/v1/health` (liveness: the process answers) and `/v1/ready` (readiness: adapter,
-budget and knowledge base). Container Apps probes are set in the app's YAML. Export it, add a
-`probes` list under `properties.template.containers[0]`, and apply it:
+A **probe** is a URL that Azure calls regularly to check the app. Atlas has two:
+
+- `/v1/health` checks **liveness**: does the process answer?
+- `/v1/ready` checks **readiness**: are the adapter, the budget and the knowledge base ready?
+
+Container Apps probes are set in the app's YAML file. To add them:
+
+1. Export the YAML.
+2. Add a `probes` list under `properties.template.containers[0]`.
+3. Apply the YAML.
 
 ```powershell
 az containerapp show --name atlas --resource-group rg-atlas-dev -o yaml > app.yaml
@@ -82,14 +93,19 @@ az containerapp update --name atlas --resource-group rg-atlas-dev --yaml app.yam
 
 ## Cost
 
-You pay while the resources exist, not only while you use them. The Postgres server bills for
-compute and storage every hour it exists, even when idle. Container Apps on the consumption plan
-bill per use; scale to zero between sessions with
-`az containerapp update --name atlas --resource-group rg-atlas-dev --min-replicas 0`.
+You pay while the resources exist, not only while you use them.
+
+- The Postgres server bills for compute and storage every hour it exists, even when idle.
+- Container Apps on the consumption plan bill per use.
+  Between sessions, scale to zero copies with:
+  `az containerapp update --name atlas --resource-group rg-atlas-dev --min-replicas 0`
+
 Check the current prices for your region on the pricing pages below before you start.
 
-Pause the database when you are not using it (`az postgres flexible-server stop --resource-group
-rg-atlas-dev --name <server>`), and delete everything when you are done.
+Pause the database when you are not using it:
+`az postgres flexible-server stop --resource-group rg-atlas-dev --name <server>`
+
+Delete everything when you are done.
 
 ## Teardown
 
@@ -97,13 +113,13 @@ rg-atlas-dev --name <server>`), and delete everything when you are done.
 az group delete --name rg-atlas-dev --yes --no-wait
 ```
 
-This deletes the app, the environment, the registry, the database and its data. Check the portal
-or `az group list -o table` a few minutes later to confirm it is gone.
+This deletes the app, the environment, the registry, the database and its data.
+A few minutes later, check the portal or run `az group list -o table` to confirm it is gone.
 
 ## Production gaps (on purpose)
 
-- The firewall rule admits any Azure service. Production uses VNet integration and private access.
-- The admin user is the app user. Production creates a least-privilege database role.
+- The firewall rule admits any Azure service. Production uses a private network (VNet integration and private access).
+- The admin user is the app user. Production creates a **least-privilege** database role: one that can do only what the app needs.
 - Images built by `up --source` are tagged by the tool. Production builds in CI, scans and pins a digest.
 - Identity is the `X-Atlas-User` header. Production puts Entra ID authentication in front of the app.
 

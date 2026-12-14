@@ -3,8 +3,8 @@
   docker compose up -d
   ATLAS_TEST_PG_URL=postgresql://atlas:atlas@127.0.0.1:5433/atlas pytest -m pg
 
-Skipped when ATLAS_TEST_PG_URL is not set, so CI without Docker still passes.
-Needs your week 3 and week 5 work (they exercise retrieval and tickets).
+These tests are skipped when ATLAS_TEST_PG_URL is not set. So CI without Docker still passes.
+They need your week 3 and week 5 work, because they test retrieval and tickets.
 """
 import os
 import uuid

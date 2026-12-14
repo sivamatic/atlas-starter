@@ -1,0 +1,7 @@
+{
+  "maya": {"name": "Maya Lindqvist", "role": "Buyer, procurement", "groups": ["erp-users", "procurement"]},
+  "raj": {"name": "Raj Menon", "role": "Accounts payable clerk", "groups": ["erp-users", "finance"]},
+  "olga": {"name": "Olga Brandt", "role": "Financial controller", "groups": ["erp-users", "finance", "finance-controls"]},
+  "tom": {"name": "Tom Achebe", "role": "Warehouse supervisor", "groups": ["erp-users", "warehouse"]},
+  "temp": {"name": "Tia Novak", "role": "Temporary worker, ERP account not approved", "groups": []}
+}

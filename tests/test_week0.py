@@ -1,7 +1,8 @@
-"""Week 0 tests: Hello Atlas.
+"""Week 0 tests: Hello Atlas (live week 1). Health and readiness, the budget guardrail, record and replay.
 
-Run:  pytest -m week0
+Run:  pytest -m week0      (or pytest -m live1)
 Every test runs offline: replay recordings or scripted fake providers, no keys, no network.
+The agent loop and POST /v1/chat are tested in test_agent.py (marker agent, live week 3).
 """
 import json
 import re
@@ -12,7 +13,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from atlas import adapter as A
-from atlas import agent, config
+from atlas import config
 from atlas.app import create_app, readiness
 from atlas.budget import Budget, BudgetExceeded
 
@@ -100,8 +101,6 @@ def test_budget_ceiling():
 def test_kill_switch_stops_everything():
     with pytest.raises(BudgetExceeded, match="KILL_SWITCH"):
         Budget(1.0, 100, kill_switch=True).authorize(1)
-    r = TestClient(create_app(settings(ATLAS_KILL_SWITCH=1))).post("/v1/chat", json={"message": RECORDED_QUESTION})
-    assert r.status_code == 503 and r.json()["detail"] == "KILL_SWITCH"
 
 
 # ---- 3. Adapter: record and replay ---------------------------------------------
@@ -136,65 +135,3 @@ def test_no_vendor_sdk_outside_adapter():
     pattern = re.compile(r"^\s*(import|from)\s+(openai|anthropic|google\.genai|boto3|mistralai)\b", re.M)
     offenders = [p.name for p in (ROOT / "atlas").glob("*.py") if p.name != "adapter.py" and pattern.search(p.read_text(encoding="utf-8"))]
     assert offenders == []
-
-
-# ---- 4. The bounded agent loop ----------------------------------------------------
-
-def run_scripted(*responses, **over):
-    s = settings(**over)
-    live = scripted(*responses)
-    out = agent.run("VPN keeps dropping", A.Adapter("live", live=live), Budget(1.0, s.max_tokens_per_call), s)
-    return out, live
-
-
-def test_tool_then_answer():
-    out, _ = run_scripted(tool_call('{"service": "vpn"}'), answer("Use US-East. INC-2041."))
-    assert out["stop_reason"] == "answered" and out["answer"] == "Use US-East. INC-2041."
-    assert out["steps"] == 2 and out["tool_calls"] == [{"name": "check_status", "ok": True}]
-
-
-def test_malformed_arguments_go_back_to_the_model():
-    out, _ = run_scripted(tool_call("{not json"), tool_call('{"service": "printer"}', id="c2"),
-                          tool_call('{"service": "vpn"}', id="c3"), answer("ok"))
-    assert out["stop_reason"] == "answered"
-    assert [c["ok"] for c in out["tool_calls"]] == [False, False, True]
-
-
-def test_step_limit_stops_a_looping_model():
-    out, live = run_scripted(*[tool_call('{"service": "vpn"}', id="c%d" % i) for i in range(10)], ATLAS_MAX_STEPS=3)
-    assert out["stop_reason"] == "max_steps" and out["answer"] is None
-    assert out["steps"] == 3 and live.calls == 3
-
-
-def test_cost_is_recorded_from_configured_prices():
-    out, _ = run_scripted(tool_call('{"service": "vpn"}'), answer("ok"),
-                          LLM_PRICE_IN_PER_M=3, LLM_PRICE_OUT_PER_M=15)
-    # (100 + 120) input tokens at $3/M and (10 + 30) output tokens at $15/M
-    assert out["cost_usd"] == pytest.approx((220 * 3 + 40 * 15) / 1_000_000)
-
-
-# ---- 5. The service end to end ----------------------------------------------------
-
-def test_chat_replays_a_real_recording_offline():
-    r = TestClient(create_app(settings())).post("/v1/chat", json={"message": RECORDED_QUESTION})
-    assert r.status_code == 200, r.text
-    body = r.json()
-    assert body["stop_reason"] == "answered" and body["mode"] == "replay"
-    assert body["tool_calls"][0]["name"] == "check_status"
-    assert "US-East" in body["answer"]
-
-
-def test_unrecorded_question_is_a_loud_replay_miss():
-    r = TestClient(create_app(settings())).post("/v1/chat", json={"message": "Something nobody recorded"})
-    assert r.status_code == 500 and r.json()["error"] == "replay_miss"
-
-
-def test_provider_outage_returns_502_not_a_crash():
-    s = settings()
-    llm = A.Adapter("live", live=scripted(A.ProviderError("provider returned HTTP 429", 429)))
-    r = TestClient(create_app(s, llm=llm)).post("/v1/chat", json={"message": "hi"})
-    assert r.status_code == 502 and r.json()["error"] == "provider_unavailable"
-
-
-def test_empty_message_is_rejected():
-    assert TestClient(create_app(settings())).post("/v1/chat", json={"message": ""}).status_code == 422

@@ -3,8 +3,11 @@
   python tools/apply_solutions.py OUT_DIR             all weeks
   python tools/apply_solutions.py OUT_DIR --upto week4
 
-Used by check_starter.py, by CI (the eval gate runs on the solved build) and by the Dockerfile
-(build arg APPLY_SOLUTIONS=1). Learners don't need it: their own atlas/ is the solved build.
+Who uses it:
+  - check_starter.py.
+  - CI. The eval gate runs on the solved build.
+  - The Dockerfile, when you pass the build arg APPLY_SOLUTIONS=1.
+Learners do not need it. Your own atlas/ folder becomes the solved build as you finish each week.
 """
 import argparse
 import shutil
@@ -15,8 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 IGNORE = shutil.ignore_patterns(".venv", ".venv-x64", "__pycache__", ".pytest_cache", "var", ".env", "reports")
 
 
+# The core milestones, in the order the live weeks teach them. Each may build on the ones before it
+# (week 6 tests call /v1/chat, so the agent loop comes first).
+ORDER = ["week0", "week3", "agent", "week4", "week5", "week6"]
+
+
 def weeks() -> list[str]:
-    return sorted((p.name for p in (ROOT / "solutions").iterdir() if p.is_dir()), key=lambda n: int(n[4:]))
+    """The core milestones in ORDER, then any other milestone folder (such as task) by name."""
+    found = {p.name for p in (ROOT / "solutions").iterdir() if p.is_dir() and p.name != "__pycache__"}
+    return [w for w in ORDER if w in found] + sorted(found - set(ORDER))
 
 
 def apply(target: Path, upto: str | None = None) -> list[str]:

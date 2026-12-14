@@ -1,0 +1,36 @@
+{
+  "name": "Atlas (Python 3.12 + Postgres/pgvector)",
+  "dockerComposeFile": "compose.devcontainer.yml",
+  "service": "app",
+  "runServices": ["app", "db"],
+  "workspaceFolder": "/workspaces/atlas-starter",
+  "shutdownAction": "stopCompose",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "4gb"
+  },
+  "containerEnv": {
+    "ATLAS_DB_URL": "postgresql://atlas:atlas@db:5432/atlas",
+    "ATLAS_TEST_PG_URL": "postgresql://atlas:atlas@db:5432/atlas",
+    "LLM_MODE": "replay"
+  },
+  "forwardPorts": [8000, 6006],
+  "portsAttributes": {
+    "8000": { "label": "Atlas API (/docs)", "onAutoForward": "notify" },
+    "6006": { "label": "Phoenix traces (week 6)", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "pip install --no-cache-dir -r requirements.txt -r requirements-otel.txt pyyaml",
+  "postAttachCommand": "echo 'Atlas codespace ready. Check it: python tools/doctor.py. When you finish, stop the codespace (Codespaces menu > Stop Current Codespace) to save your free hours.'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true
+      }
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Allowlist for tools/scan_data.py. Keep it short and say why for each line.
+#   value <regex>   ignore findings whose value matches
+#   file <glob>     skip files that match

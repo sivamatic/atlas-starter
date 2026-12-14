@@ -1,12 +1,16 @@
 """The provider adapter: the only module that talks to a model provider.
 
-Modes (LLM_MODE):
-  live    call the provider
-  record  call the provider and save the response to the recordings file
-  replay  return the saved response; never touch the network. A miss is an error.
-  stub    a deterministic offline stand-in (stub_model.py) for evals and demos. Not a model.
+A **provider** is the company or server that runs the model (for example a hosted API or Ollama).
+An **adapter** is a small layer that hides the provider's details from the rest of the code.
 
-Responses are normalised to:
+Modes (set with the LLM_MODE environment variable):
+  live    Call the provider.
+  record  Call the provider and save the response to the recordings file.
+  replay  Return the saved response. Never touch the network. A missing recording is an error.
+  stub    A **deterministic** offline stand-in (stub_model.py) for evals and demos.
+          Deterministic means the same input always gives the same output. It is not a model.
+
+Every response is **normalised**, which means turned into this one shape, whatever the provider:
   {"text": str, "tool_calls": [{"id", "name", "arguments"}], "usage": {"input_tokens", "output_tokens"}}
 Same design as the browser lab "Record, replay and the provider adapter" (Unit 0, lesson 3).
 """
@@ -16,9 +20,17 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+VERSION = "0.6.0"
+# Some sites, the course proxy among them (Cloudflare), refuse the default "Python-urllib/3.x" User-Agent
+# with HTTP 403. Name the client honestly instead: it is also what the provider sees in its logs.
+USER_AGENT = "atlas-starter/%s (+https://github.com/sivamatic/atlas-starter)" % VERSION
+
 
 class ProviderError(Exception):
-    """The provider failed (network error, 429, 5xx). Callers decide whether to retry or fall back."""
+    """The provider failed (network error, HTTP 429 "too many requests", or an HTTP 5xx server error).
+
+    The caller decides whether to try again or use a fallback.
+    """
 
     def __init__(self, message: str, status: int | None = None):
         super().__init__(message)
@@ -26,11 +38,18 @@ class ProviderError(Exception):
 
 
 class ReplayMiss(Exception):
-    """Replay mode found no recording for this request. Re-record on purpose; never go live silently."""
+    """Replay mode found no recording for this request.
+
+    Fix it by recording again on purpose. Never switch to live calls without telling anyone.
+    """
 
 
 def request_key(req: dict) -> str:
-    """A stable key for what matters in a request: model, messages, tools and token cap."""
+    """A short, stable key for one request, used to find its recording.
+
+    It is a hash of the parts that matter: model, messages, tools and token cap.
+    The same request always gives the same key.
+    """
     material = {k: req.get(k) for k in ("model", "messages", "tools", "max_tokens")}
     blob = json.dumps(material, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
@@ -57,11 +76,16 @@ class Adapter:
     def complete(self, req: dict) -> dict:
         """Return a normalised response for req according to the mode.
 
-        replay: return self.tape[key]["response"]; if the key is missing raise ReplayMiss(key).
+        The "tape" is the dict of saved recordings, keyed by request_key(req).
+
+        replay: Return self.tape[key]["response"].
+                If the key is missing, raise ReplayMiss(key).
                 Never call self.live in replay mode.
-        live:   return self.live(req).
-        record: call self.live(req), store {"note": <last user message>, "response": res}
-                under the key, save the tape if there is a tape_path, and return res.
+        live:   Return self.live(req).
+        record: 1. Call res = self.live(req).
+                2. Store {"note": <last user message>, "response": res} in the tape under the key.
+                3. If there is a tape_path, save the tape.
+                4. Return res.
         """
         key = request_key(req)
         if self.mode == "replay":
@@ -81,13 +105,15 @@ class Adapter:
 
 
 def openai_compatible(base_url: str, api_key: str = "", timeout: float = 60.0):
-    """A live() function for any OpenAI-compatible /chat/completions endpoint (Ollama, vLLM, hosted APIs).
+    """Build a live() function for any OpenAI-compatible /chat/completions endpoint.
 
-    Plain HTTP, no vendor SDK, so swapping providers is a configuration change.
+    Examples of such endpoints: Ollama, vLLM and many hosted APIs.
+    It uses plain HTTP and no vendor **SDK** (a provider's own Python library).
+    So you can change provider by changing configuration, not code.
     """
     def live(req: dict) -> dict:
         body = json.dumps({**req, "stream": False}).encode("utf-8")
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "User-Agent": USER_AGENT}
         if api_key:
             headers["Authorization"] = "Bearer " + api_key
         http = urllib.request.Request(base_url + "/chat/completions", data=body, headers=headers, method="POST")

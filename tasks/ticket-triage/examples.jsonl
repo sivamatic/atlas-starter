@@ -1,0 +1,3 @@
+{"input": "Hi, since this morning the VPN drops every five minutes and I can't stay on the CRM. I'm in the EU office. Priya", "output": {"type": "network", "urgency": "high", "summary": "VPN drops every few minutes for one user in the EU office, blocking CRM work."}}
+{"input": "Could someone tell me how to add a second monitor to my docking station? No rush.", "output": {"type": "hardware", "urgency": "low", "summary": "User asks how to connect a second monitor to the docking station."}}
+{"input": "I clicked a link in an email that said my mailbox was full and typed my password. Now I'm worried.", "output": {"type": "security", "urgency": "critical", "summary": "User entered their password on a suspected phishing page."}}

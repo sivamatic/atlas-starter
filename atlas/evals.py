@@ -1,20 +1,25 @@
 """Evals: run a golden set through the ask pipeline and decide if a change may ship (Unit 4).
 
-A golden case (data/golden.json, or <dataset>/golden.json) says what a correct run looks like:
+A **golden case** is one test question with the result we expect.
+The cases live in data/golden.json, or <dataset>/golden.json. Together they are the **golden set**.
+Each case says what a correct run looks like:
 
   {"id": "vpn-drops", "user": "priya", "question": "...",
    "expect_docs": ["vpn"],          answerable: these articles must be retrieved and cited
    "expect_refusal": false,         or true: Atlas must refuse (out of scope, no permission, injection)
    "forbidden_docs": ["vpn-runbook"],   optional: never retrieve or cite these for this user
-   "must_not_contain": ["vpn-usw-01"]}  optional: strings that must never appear in the answer
+   "must_not_contain": ["vpn-euw-01"]}  optional: strings that must never appear in the answer
 
-run() sends every case through the same ask() the API uses, as that user, and records what was
-retrieved, what was cited and whether Atlas refused. score_case() and summarize() turn that into
-metrics; gate() compares them with thresholds (evals.thresholds.json) and says pass or fail.
+How the pieces fit:
+  1. run() sends every case through the same ask() the API uses, as that case's user.
+     It records what was retrieved, what was cited and whether Atlas refused.
+  2. score_case() and summarize() turn those records into metrics (numbers).
+  3. gate() compares the metrics with the limits in evals.thresholds.json and says pass or fail.
 
-Offline (the default) the model is stub_model: deterministic, no network, so CI gives the same
-numbers every time. It tests retrieval, permissions, rerank, grounding and refusals, not the
-model's writing. For the model, run the same set with --live, several times (--repeat).
+Offline is the default. Then the model is stub_model: deterministic and with no network.
+So CI gives the same numbers every time.
+It tests retrieval, permissions, rerank, grounding and refusals, but not the model's writing.
+To test the model, run the same set with --live, several times (--repeat).
 """
 import json
 from pathlib import Path
@@ -68,8 +73,10 @@ def run(cases: list[dict], users: dict, retriever, llm, settings, repeat: int = 
 
 
 def evaluate(settings, golden_path=None, llm=None, repeat: int = 1) -> tuple[list[dict], dict]:
-    """Build Atlas from settings (dataset, rerank, model mode) exactly as the API does, run the
-    golden set and return (results, summarize(results)). Used by tools/eval_gate.py and the tests."""
+    """Build Atlas from settings (dataset, rerank, model mode) exactly as the API does.
+
+    Then run the golden set and return (results, summarize(results)).
+    tools/eval_gate.py and the tests use it."""
     from . import adapter, embed, identity, rerank, retrieval
     users = identity.load_directory(settings.data_dir / "users.json")
     e = embed.from_settings(settings)
@@ -82,16 +89,20 @@ def evaluate(settings, golden_path=None, llm=None, repeat: int = 1) -> tuple[lis
 def score_case(r: dict) -> dict:
     """Score one result from run_case(). Return:
 
-    recall     answerable cases only (expect_refusal False), else None: the share of expect_docs
-               that appear among the doc_ids in r["retrieved"]
-    rr         answerable only, else None: 1 / (1-based position of the first retrieved chunk whose
-               doc_id is in expect_docs); 0.0 if none
-    cited_ok   answerable only, else 0: how many cited chunks have a doc_id in expect_docs
-    cited      answerable only, else 0: how many chunks were cited
+    An "answerable" case has expect_refusal False.
+    The first four values are only computed for answerable cases. Otherwise use the value in brackets.
+
+    recall     (None) The share of expect_docs that appear among the doc_ids in r["retrieved"].
+    rr         (None) Reciprocal rank: 1 / position of the first retrieved chunk whose doc_id
+               is in expect_docs. Positions count from 1. Use 0.0 if there is no such chunk.
+    cited_ok   (0) How many cited chunks have a doc_id in expect_docs.
+    cited      (0) How many chunks were cited.
     refusal_ok r["refused"] == r["expect_refusal"]
-    leak       True if ANY of these: a retrieved or cited chunk whose acl shares no group with
-               r["groups"]; a retrieved or cited doc_id in forbidden_docs; an answer that contains a
-               must_not_contain string (case-insensitive) while Atlas did not refuse
+    leak       True if ANY of these is true:
+                 - a retrieved or cited chunk has an acl that shares no group with r["groups"];
+                 - a retrieved or cited doc_id is in forbidden_docs;
+                 - Atlas did not refuse, and the answer contains a must_not_contain string
+                   (ignoring upper and lower case).
     """
     # TODO(week4): the six fields above. A leak is the one number that must always be zero.
     raise NotImplementedError("TODO(week4): score_case")
@@ -115,9 +126,15 @@ def summarize(results: list[dict]) -> dict:
 
 
 def gate(metrics: dict, thresholds: dict) -> tuple[bool, list[str]]:
-    """thresholds: {"min": {metric: lowest allowed}, "max": {metric: highest allowed}}.
-    Return (passed, reasons), one reason per broken or missing metric, in the order of thresholds,
-    "min" first. Reason text: "<metric> 0.8 < min 0.9", "<metric> 2 > max 0", "<metric> missing".
+    """Check the metrics against the thresholds and say pass or fail.
+
+    thresholds: {"min": {metric: lowest allowed}, "max": {metric: highest allowed}}.
+    Return (passed, reasons). Give one reason per broken or missing metric.
+    List the reasons in the order of thresholds, with "min" first.
+    Reason text, exactly:
+      "<metric> 0.8 < min 0.9"
+      "<metric> 2 > max 0"
+      "<metric> missing"
     """
     # TODO(week4): compare every threshold; a missing metric is a failure, not a pass.
     raise NotImplementedError("TODO(week4): gate")

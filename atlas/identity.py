@@ -1,10 +1,16 @@
 """Who is asking (provided, not a TODO). A stand-in for the API gateway.
 
-SIMULATED: the caller names themselves in the X-Atlas-User header and we look them up in
-data/users.json. A real gateway validates a signed token (OIDC/JWT from your identity
-provider) and reads groups from it. Never trust a user-supplied header in production.
-What IS real here: every request that reads data or acts carries a user, and their
-groups decide what retrieval may return and who may approve what.
+SIMULATED: the caller puts their own name in the X-Atlas-User header.
+We look that name up in data/users.json.
+
+A real gateway checks a signed token instead.
+The token comes from your identity provider and uses the OIDC and JWT standards.
+The gateway reads the user's groups from that token.
+Never trust a header that the user can type in production.
+
+What IS real here:
+  - Every request that reads data or takes an action carries a user.
+  - That user's groups decide what retrieval may return and who may approve what.
 """
 import json
 from dataclasses import dataclass

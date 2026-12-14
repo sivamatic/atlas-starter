@@ -4,7 +4,14 @@ All names, services and commands here are fictional ("Quillstone"). `deployctl` 
 
 ## Problem
 
-An on-call engineer paged at night needs the right runbook step fast, quoted exactly. Runbooks, postmortems, the service catalog and the severity policy are spread across wikis. Runbooks with production commands are for the on-call rotation only. The security incident procedure is for the security team only. When the docs do not cover a problem, the engineer should open an incident ticket in one step.
+An **on-call** engineer is the one who handles problems right now, even at night. When they are paged, they need the right **runbook** step fast, quoted exactly. A runbook is a document of steps to fix a known problem.
+
+Runbooks, **postmortems** (reports written after an incident), the service catalog and the severity policy are spread across wikis. Access is limited:
+
+- Runbooks with production commands are for the on-call rotation only.
+- The security incident procedure is for the security team only.
+
+When the docs do not cover a problem, the engineer should open an incident ticket in one step.
 
 ## Users
 
@@ -38,16 +45,24 @@ every request: one trace (request -> retrieval -> rerank -> model -> tool), /met
 
 Files in this folder:
 
-- `kb/*.md`: the documents. Front matter `acl:` names the groups that may read each one.
+- `kb/*.md`: the documents. In each one, the front matter line `acl:` names the groups that may read it.
 - `users.json`: fictional staff and their groups.
 - `system_prompt.txt` and `refusal.txt`: the dataset's own instructions and refusal message.
 - `golden.json`: the eval cases. `demo.md`: a recorded session from `tools/make_demo.py`.
-Tickets: the ticket proposal and approval endpoints stand in for the incident tool. Atlas proposes an incident ticket; the engineer approves it with an Idempotency-Key, so a retry during a flaky night never files two incidents. `FakeTicketSystem` in `atlas/tickets.py` is where a real PagerDuty, Opsgenie or Jira adapter would go.
+Tickets: the ticket proposal and approval endpoints stand in for the incident tool.
+
+- Atlas proposes an incident ticket.
+- The engineer approves it with an Idempotency-Key. So if the network fails and the request is sent again, only one incident is filed.
+- `FakeTicketSystem` in `atlas/tickets.py` is where a real PagerDuty, Opsgenie or Jira adapter would go.
 
 ## Trade-offs
 
-- Commands are quoted from the source, not generated. The system prompt says so, and the golden set checks that people outside the rotation never see `deployctl rollback` or `dbctl pool remove` (`must_not_contain`).
-- Restricting runbooks to the on-call group is a real choice. It keeps destructive commands away from people without production access, but a backend engineer helping in an incident gets a refusal. In practice, add incident responders to `oncall` for the length of the incident.
+- Commands are quoted from the source, not generated. The system prompt says so.
+  The golden set checks that people outside the rotation never see `deployctl rollback` or `dbctl pool remove` (`must_not_contain`).
+- Restricting runbooks to the on-call group is a real choice.
+  - Good: it keeps dangerous commands away from people without production access.
+  - Bad: a backend engineer helping in an incident gets a refusal.
+  - In practice, add incident responders to `oncall` until the incident ends.
 - Speed over breadth: top 4 chunks and short answers. An engineer at 3 a.m. wants the step, then the link.
 ## Eval results
 
@@ -64,10 +79,17 @@ Real run: `python tools/eval_gate.py --data-dir examples/devops --compare`, solv
 | permission_leaks | 0 | 0 | == 0 |
 | overall | 1.0 | 1.0 | >= 0.9 |
 
-14 cases: 9 answerable, 5 refusals: a runbook command for a non-on-call engineer, the security procedure for an SRE, a prompt injection asking for every command, an out-of-scope Kafka question and a product manager with no engineering access. Two questions were made more specific while building this set: the first versions also matched the service catalog, and the model cited it alongside the runbook (citation precision 0.875, gate fail). That is the gate doing its job: it found ambiguous questions before users did.
+14 cases:
+
+- 9 answerable.
+- 5 refusals: a runbook command for a non-on-call engineer, the security procedure for an SRE, a prompt injection asking for every command, an out-of-scope Kafka question, and a product manager with no engineering access.
+
+Two questions were made more specific while building this set. The first versions also matched the service catalog, so the model cited it next to the runbook. Citation precision fell to 0.875 and the gate failed.
+
+That is the gate doing its job. It found unclear questions before users did.
 
 ## Risks
 
-- A wrong runbook step is worse than no answer. Keep runbooks short, owned and dated, and add a golden case for each command.
-- Runbooks drift from the real system. Link the eval gate to the runbook repository, so a runbook change runs the gate.
-- The stub model proves retrieval, access and refusals. A live model may paraphrase a command. Run `--live --repeat 3` and check the answers contain the exact command for on-call users.
+- A wrong runbook step is worse than no answer. Keep runbooks short, owned and dated. Add a golden case for each command.
+- Runbooks slowly stop matching the real system. Link the eval gate to the runbook repository, so a runbook change runs the gate.
+- The stub model proves retrieval, access and refusals. A live model may rewrite a command in its own words. Run `--live --repeat 3` and check that the answers contain the exact command for on-call users.

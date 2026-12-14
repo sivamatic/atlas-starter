@@ -1,12 +1,20 @@
 """Hybrid retrieval: keyword search + vector search, fused with Reciprocal Rank Fusion.
 
-Two stores with the same interface:
-  MemoryStore  in-process BM25 + cosine. For tests and local dev.
-  PgStore      Postgres: full-text search (tsvector) + pgvector, in one database you
-               already know how to back up, secure and monitor.
+Words used here:
+  **keyword search**  Finds chunks that contain the query's words. Here it uses **BM25**,
+                      a standard formula that scores rare matching words higher.
+  **vector search**   Finds chunks whose embedding points in a similar direction to the query's.
+                      **Cosine** similarity measures how similar two directions are.
+  **RRF**             Reciprocal Rank Fusion. It joins the two ranked lists into one (see rrf()).
 
-Both apply the permission filter INSIDE the search, before ranking. Filtering after you
-take the top k can return nothing (or leak counts); see Unit 3 lesson 4.
+Two stores with the same interface:
+  MemoryStore  BM25 + cosine, inside the Python process. For tests and local dev.
+  PgStore      Postgres: full-text search (a **tsvector** column) + **pgvector** (a vector extension).
+               Both live in one database that you already know how to back up, secure and monitor.
+
+Both stores apply the permission filter INSIDE the search, before ranking.
+If you filter after you take the top k, you can get nothing back, or leak how many results exist.
+See Unit 3 lesson 4.
 """
 import math
 import re
@@ -31,10 +39,15 @@ def allowed(chunk_acl, groups) -> bool:
 def rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
     """Reciprocal Rank Fusion.
 
-    rankings: lists of ids, best first (e.g. [keyword_ids, vector_ids]).
-    An id at 1-based position r in a list earns 1 / (k + r) from that list; sum across lists.
+    rankings: lists of ids, best first, for example [keyword_ids, vector_ids].
+
+    Score: an id at position r in a list (counting from 1) earns 1 / (k + r) from that list.
+    Add up what it earns from every list.
+    Example with k = 60: first in one list and third in the other gives 1/61 + 1/63.
     If an id repeats inside one list, only its first (best) position counts.
-    Return [(id, score)] sorted by score, highest first; break ties by id A-Z so results are stable.
+
+    Return [(id, score)] sorted by score, highest first.
+    If two scores are equal, sort by id A-Z, so the result is the same every run.
     """
     scores: dict[str, float] = {}
     for ranking in rankings:
@@ -54,13 +67,15 @@ class Retriever:
     def search(self, query: str, groups, k: int = 4, n: int = 20) -> list[dict]:
         """Return up to k chunks the user may read, best first, each with a "score" (the RRF score).
 
-        1. No groups means nothing is readable: return [] without searching.
+        1. No groups means the user can read nothing. Return [] without searching.
         2. Embed the query once: self.embed([query])[0].
-        3. Ask the store for the top n by keyword and the top n by vector, both filtered by groups.
+        3. Ask the store for the top n by keyword and the top n by vector.
+           Both searches are filtered by groups.
         4. Fuse the two id lists with rrf() and keep the best k.
-        5. Fetch the chunks with self.store.get(ids) and return them in fused order with "score".
-           Defence in depth: drop any chunk whose acl the user can't read, even though the store
-           already filtered. A bug in one layer shouldn't become a data leak.
+        5. Fetch the chunks with self.store.get(ids).
+           Return them in fused order, each with its "score".
+           Also drop any chunk whose acl the user cannot read, even though the store already filtered.
+           This is **defence in depth**: two separate checks, so one bug does not cause a data leak.
         """
         if not groups:
             return []
@@ -76,8 +91,9 @@ class Retriever:
 # ---------------------------------------------------------------- keeping the index fresh
 
 def sync(store, embed, chunks: list[dict]) -> dict:
-    """Bring the store in line with the knowledge base without rebuilding it (Unit 3 lesson 3).
-    Only new or changed chunks are embedded; chunks that disappeared are deleted."""
+    """Update the store to match the knowledge base, without rebuilding it (Unit 3 lesson 3).
+
+    Only new or changed chunks are embedded. Chunks that were removed are deleted."""
     have = store.hashes()
     incoming = {c["id"]: c for c in chunks}
     changed = [c for c in chunks if have.get(c["id"]) != c["hash"]]
@@ -147,8 +163,10 @@ class MemoryStore:
 
 
 class PgStore:
-    """Postgres full-text search + pgvector (0.8 or later). One table per embedding model,
-    because vectors from different models can't be compared: switching models means re-embedding."""
+    """Postgres full-text search + pgvector (version 0.8 or later).
+
+    There is one table per embedding model, because vectors from different models cannot be compared.
+    So if you switch models, you must embed every chunk again."""
 
     def __init__(self, url: str, dim: int, model_name: str):
         import psycopg  # only needed when you use Postgres
@@ -210,8 +228,9 @@ class PgStore:
 
     def vector(self, qvec, groups, n):
         with self.conn.transaction():
-            # Without iterative scans, HNSW finds the nearest rows first and THEN applies the acl
-            # filter, so a user with narrow access can get fewer than n results, or none.
+            # HNSW is the fast vector index. Without iterative scans, it finds the nearest rows first.
+            # Only THEN does it apply the acl filter.
+            # So a user who can read only a few articles could get fewer than n results, or none.
             self.conn.execute("SET LOCAL hnsw.iterative_scan = relaxed_order")
             rows = self.conn.execute(
                 f"""SELECT id FROM {self.table} WHERE acl && %s::text[]

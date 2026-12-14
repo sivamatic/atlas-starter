@@ -1,13 +1,18 @@
 """Tickets: Atlas proposes, a person approves, exactly one ticket is created (Units 4 and 5).
 
   propose()  Atlas drafts a ticket. Nothing is written to the ticket system yet.
-  approve()  The requester approves with an Idempotency-Key. Double-clicks, network retries and
-             a flaky ticket system must still produce exactly one ticket.
+  approve()  The requester approves with an Idempotency-Key.
+             Double-clicks, network retries and an unreliable ticket system must still
+             produce exactly one ticket.
+
+An **idempotency key** is a unique id sent with a request.
+If the same request arrives twice with the same key, it only takes effect once.
 
 Storage is plain SQL that runs on SQLite (tests, dev) and Postgres (production).
-The ticket system is SIMULATED (FakeTicketSystem). A real one (ServiceNow, Jira Service
-Management, Zendesk) needs the same thing from you: pass an idempotency key, and retry only
-errors that are safe to retry.
+The ticket system is SIMULATED (FakeTicketSystem).
+Real ones are ServiceNow, Jira Service Management or Zendesk. They need the same two things from you:
+  - pass an idempotency key, and
+  - retry only errors that are safe to retry.
 """
 import json
 import sqlite3
@@ -58,8 +63,10 @@ class DB:
 
 
 class FakeTicketSystem:
-    """SIMULATED external ticket system. Idempotent by key, like the real ones should be.
-    fail_next = n makes the next n calls raise TicketSystemError (a flaky network)."""
+    """SIMULATED external ticket system.
+
+    It is idempotent by key, as real ones should be: the same key never makes a second ticket.
+    fail_next = n makes the next n calls raise TicketSystemError, like an unreliable network."""
 
     def __init__(self, fail_next: int = 0):
         self.tickets, self.by_key, self.calls, self.fail_next = {}, {}, 0, fail_next
@@ -117,19 +124,25 @@ class TicketService:
         """Approve proposal pid as user, with an idempotency key. Return
         {"proposal": <row as dict>, "ticket_id": str, "replayed": bool}.
 
+        "Audit" below means: add a row to the audit trail for this proposal.
+
         Rules, in order:
-          1. Unknown proposal: raise NotFound.  Someone other than the requester: raise Forbidden.
-          2. Same key as an earlier approval of this proposal:
-               - ticket already created: return it with replayed True (no new ticket);
-               - ticket not created yet (the system was down): go to step 5 and try again.
+          1. Unknown proposal: raise NotFound.
+             Someone other than the requester: raise Forbidden.
+          2. The key is the same as an earlier approval of this proposal:
+               - Ticket already created: return it with replayed True. Make no new ticket.
+               - Ticket not created yet (the system was down): go to step 5 and try again.
           3. Not pending (approved with another key, or expired): raise Conflict.
-             Older than ttl_s: mark it 'expired', audit it, raise Conflict.
-          4. Claim it atomically: UPDATE ... SET status='approved', idempotency_key=?, approved_by=?
-             WHERE id=? AND status='pending'. If no row changed, someone else won: raise Conflict.
-             Audit "approved".
-          5. Create the ticket: self.system.create(key, payload), retrying TicketSystemError up to
-             self.attempts tries in total. If all fail: audit "create_failed", raise TicketSystemDown.
-          6. Save ticket_id and status 'created', audit "created", return with replayed False.
+             Older than ttl_s: mark it 'expired', audit it, then raise Conflict.
+          4. Claim it **atomically**, in one database step that nobody can interrupt:
+               UPDATE ... SET status='approved', idempotency_key=?, approved_by=?
+               WHERE id=? AND status='pending'
+             If no row changed, another request got there first: raise Conflict.
+             Otherwise audit "approved".
+          5. Create the ticket with self.system.create(key, payload).
+             If it raises TicketSystemError, try again, up to self.attempts tries in total.
+             If all tries fail: audit "create_failed", then raise TicketSystemDown.
+          6. Save ticket_id and status 'created'. Audit "created". Return with replayed False.
         """
         # TODO(week5): follow the rules in the docstring, in order.
         raise NotImplementedError("TODO(week5): TicketService.approve")

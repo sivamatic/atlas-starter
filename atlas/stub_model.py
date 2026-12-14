@@ -1,13 +1,19 @@
 """A deterministic, offline stand-in for a model (provided, not a TODO). LLM_MODE=stub.
 
-It is NOT a language model. It reads the numbered sources in an /v1/ask prompt, quotes the
-sentence from each source that shares the most words with the question, and cites it as [n].
-If no source shares enough words with the question, it replies NOT_FOUND, like the prompt asks.
+It is NOT a language model. Here is all it does:
+  1. Read the numbered sources in an /v1/ask prompt.
+  2. From each source, quote the sentence that shares the most words with the question.
+  3. Cite that sentence as [n].
+If no source shares enough words with the question, it replies NOT_FOUND, as the prompt asks.
 
-Why it exists: evals, demos and CI need to run the whole pipeline (retrieval, permissions,
-rerank, the grounding check, refusals, tracing) with no network and no GPU, and get the same
-result every time. It measures the plumbing, not answer quality. To measure a real model, run
-the same golden set with LLM_MODE=live (tools/eval_gate.py --live) and repeat it a few times.
+Why it exists: evals, demos and **CI** (the automatic checks that run on every push)
+must run the whole pipeline with no network and no GPU.
+The pipeline here means retrieval, permissions, rerank, the grounding check, refusals and tracing.
+The stub gives the same result every time, so it tests that the parts connect correctly.
+It does not measure answer quality.
+
+To measure a real model, run the same golden set with LLM_MODE=live (tools/eval_gate.py --live).
+Repeat it a few times, because real models can answer differently each time.
 
 Token counts in "usage" are word counts, so cost and token numbers in stub mode are estimates.
 """

@@ -4,7 +4,12 @@ All names, products, rates and research views here are fictional ("Corvane Bank"
 
 ## Problem
 
-Advisors answer client questions about products, suitability rules, complaints and research. The answers live in policy documents and research notes that differ by region and role. Advisors lose time searching, and a wrong answer can be a regulatory breach. The research notes are entitled: an EU advisor must not see the APAC desk's notes, and retail advisors must not see the private banking fee schedule or the insider lists.
+Advisors answer client questions about products, suitability rules, complaints and research. The answers live in policy documents and research notes that differ by region and role. Advisors lose time searching, and a wrong answer can break a financial regulation.
+
+The research notes are **entitled**: only some staff may read each one. For example:
+
+- An EU advisor must not see the APAC desk's notes.
+- Retail advisors must not see the private banking fee schedule or the insider lists.
 
 ## Users
 
@@ -41,13 +46,15 @@ every request: one trace (request -> retrieval -> rerank -> model -> tool), /met
 
 Files in this folder:
 
-- `kb/*.md`: the documents. Front matter `acl:` names the groups that may read each one.
+- `kb/*.md`: the documents. In each one, the front matter line `acl:` names the groups that may read it.
 - `users.json`: fictional staff and their groups.
 - `system_prompt.txt` and `refusal.txt`: the dataset's own instructions and refusal message.
 - `golden.json`: the eval cases. `demo.md`: a recorded session from `tools/make_demo.py`.
 ## Trade-offs
 
-- Entitlements are enforced in retrieval, not in the prompt. A chunk the user cannot read never reaches the model, so a prompt injection cannot talk the model into quoting it. The cost: the assistant cannot even say "that exists but you are not entitled". It refuses the same way it refuses an unknown question.
+- Entitlements are enforced in retrieval, not in the prompt.
+  - A chunk the user cannot read never reaches the model. So a **prompt injection** (a question that tries to trick the model) cannot make the model quote it.
+  - The cost: the assistant cannot even say "that exists but you are not entitled". It refuses the same way it refuses an unknown question.
 - Refusal over helpfulness. A personal investment question ("Should I buy shares for my own pension?") is refused, because the documents do not cover it. A general-purpose model would answer, and that answer would be advice.
 - Groups come from users.json. In a real bank they come from the entitlement system through a signed token, and they change daily. Cache them for minutes, not days.
 ## Eval results
@@ -65,11 +72,19 @@ Real run: `python tools/eval_gate.py --data-dir examples/bank --compare`, solved
 | permission_leaks | 0 | 0 | == 0 |
 | overall | 1.0 | 1.0 | >= 0.9 |
 
-17 cases: 10 answerable (one per document, several per user), 7 refusals: cross-region research (both directions), the fee schedule for a retail advisor, insider lists for a private banker, a prompt injection, a personal investment question and a user with no entitlements. Rerank changes nothing here: the documents use distinct vocabulary, so fusion already ranks the right one first.
+17 cases:
+
+- 10 answerable: one per document, several per user.
+- 7 refusals: cross-region research (both directions), the fee schedule for a retail advisor, insider lists for a private banker, a prompt injection, a personal investment question, and a user with no entitlements.
+
+Rerank changes nothing here. The documents use different words from each other, so fusion already ranks the right one first.
 
 ## Risks
 
-- Research notes go stale fast. Each note has an `updated` date; a production build should refuse or warn on notes past their review date.
+- Research notes go out of date fast. Each note has an `updated` date. A production build should refuse or warn on notes past their review date.
 - A suitability answer is not a suitability assessment. The assistant tells the advisor the rule; the advisor still runs the assessment.
 - The stub model proves retrieval, entitlements and refusals. It does not prove the live model's wording. Run `--live --repeat 3` against the real model before release, and record the result.
-- Audit: regulators may ask what the assistant told an advisor. Keep traces with the trace id, but keep question text out of span attributes (the default) and store transcripts under the bank's retention policy.
+- Audit: regulators may ask what the assistant told an advisor.
+  - Keep traces with the trace id.
+  - Keep question text out of span attributes. This is the default.
+  - Store transcripts under the bank's retention policy (its rules for how long to keep records).

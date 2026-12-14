@@ -1,12 +1,15 @@
-"""The merge gate (Unit 4): run the golden set, print the metrics, write a JSON report and exit 1
-when any metric breaks evals.thresholds.json. CI runs this on every pull request.
+"""The merge gate (Unit 4): run the golden set and fail if any metric breaks its threshold.
+
+It prints the metrics and writes a JSON report.
+It exits with code 1 when any metric breaks a limit in evals.thresholds.json.
+CI runs this on every pull request.
 
   python tools/eval_gate.py                              default dataset (data/), offline stub model
   python tools/eval_gate.py --data-dir examples/bank     another dataset
   python tools/eval_gate.py --compare                    rerank off vs on, side by side
   python tools/eval_gate.py --live --repeat 3            a real model (LLM_* env vars), three runs
 
-Offline it needs no network and no model, so the numbers are the same on every machine.
+Offline, it needs no network and no model. So the numbers are the same on every machine.
 Exit codes: 0 pass, 1 below thresholds, 2 usage or setup error.
 """
 import argparse

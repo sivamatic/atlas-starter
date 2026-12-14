@@ -1,0 +1,13 @@
+{
+  "66fda838281ee38a": {
+    "note": "LOAN ESTIMATE. Applicant: Morgan Pike. Property address: 42 Willow Lane, Brookhaven. Loan amount: $412,000. Term: 30 years. Interest rate: 6.125%. Issued 12 May 2026.",
+    "response": {
+      "text": "{\"document_type\": \"loan_estimate\", \"borrower_name\": \"Morgan Pike\", \"loan_amount_usd\": 412000, \"interest_rate_percent\": 6.125, \"term_years\": 30, \"property_city\": \"Brohaven\", \"missing_fields\": []}",
+      "tool_calls": [],
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 60
+      }
+    }
+  }
+}
