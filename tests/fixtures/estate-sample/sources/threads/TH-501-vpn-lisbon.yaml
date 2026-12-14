@@ -1,0 +1,35 @@
+id: TH-501
+kind: email
+subject: VPN keeps dropping in the Lisbon office
+acl: [it-staff]   # who may read this thread (written as X-Atlas-ACL and in MANIFEST.json)
+defects: [D-007, D-013]
+messages:
+  - from: priya
+    to: [helpdesk@tailwind.example]
+    at: 2026-03-02T08:12:00
+    body: |
+      Hi helpdesk,
+
+      Since this morning GlobalConnect disconnects every 3-4 minutes. I am in the Lisbon office and have a
+      customer demo at 11:00. Is something wrong with the VPN?
+
+      Thanks,
+      Priya
+  - from: jo
+    to: [priya]
+    cc: [helpdesk@tailwind.example]
+    at: 2026-03-02T08:40:00
+    body: |
+      Hi Priya,
+
+      We see packet loss on the EU-West gateway since the firmware update last night (INC-2041). Please switch
+      to US-East in Settings > Gateway. That is stable. I have attached the remote access policy because you
+      asked last week about using your personal tablet: that is not allowed on the VPN.
+
+      Jo
+    attachments: [POL-210]
+  - from: priya
+    to: [jo]
+    at: 2026-03-02T09:05:00
+    body: |
+      Switched to US-East and it works. Thank you!

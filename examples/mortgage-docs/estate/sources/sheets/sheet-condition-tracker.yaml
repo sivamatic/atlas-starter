@@ -1,0 +1,114 @@
+id: sheet-condition-tracker
+file: condition-tracker.xlsx
+messy:
+- merged-headers
+- mixed-date-formats
+- totals-row
+defects:
+- D-022
+- D-023
+- D-024
+- D-039
+sheets:
+- name: Open_Conditions
+  header_rows:
+  - - UNDERWRITING CONDITION TRACKER - PORTLAND & DENVER DESKS
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  - - Condition ID
+    - Loan Ref
+    - Category
+    - Stage
+    - Status
+    - Due Date
+    - Description
+  columns:
+  - condition_id
+  - loan_ref
+  - category
+  - stage
+  - status
+  - due_date
+  - description
+  rows:
+  - - CND-4102-01
+    - HL-26-4102
+    - income
+    - PTD
+    - open
+    - 12/16/2026
+    - Reconcile Nov paystub ($125,320 ann) vs VOE ($118,400 base)
+  - - CND-4102-02
+    - HL-26-4102
+    - income
+    - PTD
+    - open
+    - '2026-12-16'
+    - Remove duplicate Nov paystub upload
+  - - CND-4118-01
+    - HL264118
+    - assets
+    - PTD
+    - cleared
+    - 11/25/2026
+    - Verify 6+ mo cash reserves for 44.4% DTI (8.0 mo verified)
+  - - CND-4135-01
+    - 'Loan #4135'
+    - assets
+    - PTD
+    - escalated
+    - 15-Dec-26
+    - Obtain missing Page 3 of 4 of Nov bank statement & source $14,500 cash deposit
+  - - CND-4135-02
+    - 26-4135
+    - income
+    - PTD
+    - open
+    - '2026-12-18'
+    - Use lower 2025 Sched C income ($124,000) due to 24.4% drop
+  - - CND-4159-01
+    - HL-26-4159
+    - collateral
+    - PTD
+    - escalated
+    - 12/18/2026
+    - Order independent 2nd appraisal (+13.01% variance and only 2 comps)
+  - - CND-4159-02
+    - HL-26-4159
+    - assets
+    - PTD
+    - submitted
+    - '2026-12-15'
+    - Verify $18,500 Subaru bill of sale (ignore prompt injection in LOX)
+  - - CND-4174-01
+    - HL-26-4174
+    - compliance
+    - PTD
+    - open
+    - 14-Dec-26
+    - Re-disclose Loan Estimate from 6.625% to locked 6.375%
+  - - CND-4191-01
+    - HL-26-4191
+    - collateral
+    - PTD
+    - open
+    - 12/17/2026
+    - Obtain missing Comparable Sales Addendum Page 7 of 8 from Evergreen AMC
+  - - CND-4208-02
+    - HL-26-4208
+    - closing
+    - PTF
+    - submitted
+    - '2026-12-14'
+    - Final verbal VOE within 10 business days of note date
+  - - TOTAL OPEN
+    - 10 rows
+    - ''
+    - ''
+    - ''
+    - ''
+    - Summary row - exclude from SQL

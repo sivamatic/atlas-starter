@@ -1,0 +1,18 @@
+id: email-trid-cure-4174
+kind: email
+acl:
+- loan-staff
+- closing
+- compliance
+subject: HL-26-4174 Kenneth Park - Re-disclosed Loan Estimate at 6.375%
+defects: []
+messages:
+- from: tessa.kowalski@harborlending.example
+  to:
+  - kenneth.park@example.com
+  cc:
+  - nina.castell@harborlending.example
+  at: '2026-12-01T18:00:00Z'
+  attachments: []
+  body: Hi Kenneth, we issued a revised Loan Estimate correcting your locked interest rate from 6.625% to your locked 6.375%
+    rate (locked 2026-11-28). Your monthly P&I drops by $60.42.

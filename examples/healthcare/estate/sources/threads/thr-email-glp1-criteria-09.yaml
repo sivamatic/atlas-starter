@@ -1,0 +1,25 @@
+id: thr-email-glp1-criteria-09
+kind: email
+subject: "Reminder: 2026 GLP-1 PA criteria (3 months metformin, HbA1c >= 7.5%)"
+acl: [clinical, pharmacy, prior-auth]
+defects:
+  - D-005
+messages:
+  - from: priya_nair@larchmere.example
+    to: [okoye@larchmere.example, carlos@larchmere.example, elena@larchmere.example]
+    cc: []
+    at: "2026-06-03T09:00:00-07:00"
+    attachments: [pol-prior-auth-glp1-2026]
+    body: |
+      Team,
+      Effective June 1, 2026, all three major payers lowered GLP-1 Type 2 Diabetes step-therapy requirements to HbA1c >= 7.5% (within 90 days) and 3 months of metformin >= 1,500 mg daily (or contraindication). Initial approval is now 12 months.
+      Please delete any saved desktop copies of the old 2025 PDF (which required 6 months metformin and HbA1c >= 8.0%).
+      Priya Nair, PharmD
+  - from: okoye@larchmere.example
+    to: [priya_nair@larchmere.example, carlos@larchmere.example]
+    cc: []
+    at: "2026-06-03T09:42:00-07:00"
+    attachments: []
+    body: |
+      Great news for our diabetes panel — thanks Priya! I'll update my EHR order-set smart phrase today.
+      Ada

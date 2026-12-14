@@ -1,0 +1,22 @@
+id: transcript-10-4208-wire-callback
+title: Wire Verification Callback - HL-26-4208 Carlos Mendez
+acl:
+- loan-staff
+- closing
+at: '2026-12-11T18:20:00Z'
+speakers:
+- Tessa Kowalski
+- Sierra Nevada Title Escrow Officer
+defects: []
+turns:
+- speaker: Tessa Kowalski
+  t: 0
+  text: Hi, this is Tessa Kowalski at Harbor Lending calling your verified Title Registry number to confirm closing wire instructions
+    for HL-26-4208, 4450 Plumas Street, Reno.
+- speaker: Sierra Nevada Title Escrow Officer
+  t: 14
+  text: Hi Tessa, confirming file SNT-8821. Our ABA routing ends in 4410 and trust account ends in 7729 for funding on December
+    15.
+- speaker: Tessa Kowalski
+  t: 28
+  text: Matches our dual-control sheet. Logging verification complete.

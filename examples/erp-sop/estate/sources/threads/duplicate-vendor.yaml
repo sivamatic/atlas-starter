@@ -1,0 +1,36 @@
+id: duplicate-vendor
+kind: email
+channel: buyer-desk
+subject: Two names on a supplier registration
+acl:
+- procurement
+messages:
+- from: maya@northwind.example
+  to:
+  - buyer@northwind.example
+  cc: []
+  at: '2026-11-26T09:12:00Z'
+  body: The packing slip uses a trading name but the PO quotation names a legal company.
+  attachments: []
+- from: buyer@northwind.example
+  to:
+  - maya@northwind.example
+  cc: []
+  at: '2026-11-26T10:12:00Z'
+  body: Search names and commodity before creating a new vendor. A branch label alone is insufficient.
+  attachments: []
+- from: maya@northwind.example
+  to:
+  - buyer@northwind.example
+  cc: []
+  at: '2026-11-26T11:12:00Z'
+  body: Intake has the legal entity's evidence in its onboarding case.
+  attachments: []
+- from: buyer@northwind.example
+  to:
+  - maya@northwind.example
+  cc: []
+  at: '2026-11-26T12:12:00Z'
+  body: Do not assign a second vendor ID until controls completes review.
+  attachments: []
+defects: []

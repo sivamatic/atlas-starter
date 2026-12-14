@@ -1,0 +1,29 @@
+id: trn-pa-peer-to-peer-04
+title: Peer-to-peer medical director call - Cascadia Health lumbar MRI denial
+at: "2026-10-26T11:00:00-07:00"
+acl: [clinical, prior-auth]
+defects:
+  - D-006
+speakers:
+  - Dr. Ada Okoye (Larchmere Physician)
+  - Carlos Mendez (Prior Auth Coordinator)
+  - Dr. Martin Cole (Cascadia Health Medical Director)
+turns:
+  - speaker: Dr. Martin Cole (Cascadia Health Medical Director)
+    t: 0
+    text: "Good morning, Dr. Cole with Cascadia Health Utilization Management. We're reviewing reference PA-2026-0412 for CPT 72148, lumbar spine MRI without contrast."
+  - speaker: Dr. Ada Okoye (Larchmere Physician)
+    t: 11
+    text: "Hi Dr. Cole, Ada Okoye at Larchmere Community Clinic, and Carlos Mendez our PA coordinator is on mute. Thanks for taking this within the 5-business-day P2P window."
+  - speaker: Dr. Martin Cole (Cascadia Health Medical Director)
+    t: 22
+    text: "Sure thing. The initial denial cited RAD-2026-08 because the packet only showed 4 weeks of conservative physical therapy—our August 1 bulletin requires 6 weeks."
+  - speaker: Dr. Ada Okoye (Larchmere Physician)
+    t: 34
+    text: "Understood—our older internal SOP still said 4 weeks, which we are updating. However, on follow-up exam two days ago the patient developed progressive right L5 dorsiflexion weakness graded 3 out of 5, which meets your expedited red-flag bypass criteria."
+  - speaker: Dr. Martin Cole (Cascadia Health Medical Director)
+    t: 52
+    text: "Progressive motor deficit 3/5 definitely qualifies for bypass under section 3 of RAD-2026-08. If Carlos uploads that updated exam addendum today, I will overturn the denial right now. Reference number P2P-88412."
+  - speaker: Carlos Mendez (Prior Auth Coordinator)
+    t: 69
+    text: "Got it, Dr. Cole—uploading the signed addendum to Cascadia Portal within the hour and logging P2P-88412 in our EHR queue."

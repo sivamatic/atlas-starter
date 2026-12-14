@@ -1,0 +1,36 @@
+id: count-sheet
+kind: email
+channel: dock-handoff
+subject: Second counter needed
+acl:
+- warehouse
+messages:
+- from: tom@northwind.example
+  to:
+  - dock@northwind.example
+  cc: []
+  at: '2026-11-20T09:12:00Z'
+  body: The variance is over 5 percent of item value. The original counter offered to sign again.
+  attachments: []
+- from: dock@northwind.example
+  to:
+  - tom@northwind.example
+  cc: []
+  at: '2026-11-20T10:12:00Z'
+  body: Use a different person for the recount. Keep the blind count separate from the theoretical stock.
+  attachments: []
+- from: tom@northwind.example
+  to:
+  - dock@northwind.example
+  cc: []
+  at: '2026-11-20T11:12:00Z'
+  body: Supervisor found the original sheet with the bin photo.
+  attachments: []
+- from: dock@northwind.example
+  to:
+  - tom@northwind.example
+  cc: []
+  at: '2026-11-20T12:12:00Z'
+  body: Recount first. Do not post the difference yet.
+  attachments: []
+defects: []

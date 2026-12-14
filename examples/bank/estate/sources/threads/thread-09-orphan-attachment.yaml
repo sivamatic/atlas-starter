@@ -1,0 +1,23 @@
+kind: email
+subject: Q4 Structured Note Fee Grid (see attached)
+acl: advisors-all
+defects:
+- D-040
+messages:
+- from: investment-products@corvane.example
+  to:
+  - advisors-all@corvane.example
+  cc: []
+  at: '2026-10-03T08:00:00Z'
+  attachments: []
+  body: Hi all, please use the attached Q4 Structured Note Fee Grid for all PPN and Autocallable ex-ante
+    cost disclosures starting Monday. Remember 20% retail concentration cap applies.
+- from: elena.marsh@corvane.example
+  to:
+  - investment-products@corvane.example
+  cc: []
+  at: '2026-10-03T08:45:00Z'
+  attachments: []
+  body: Hi team, there is no attachment on this email — can you publish it to the KB with a canonical
+    doc ID instead?
+id: thread-09-orphan-attachment

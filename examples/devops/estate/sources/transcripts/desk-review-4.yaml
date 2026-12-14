@@ -1,0 +1,19 @@
+id: desk-review-4
+title: Security retention
+at: '2026-06-04T00:00:00Z'
+acl:
+- security
+speakers:
+- Chloe Park
+- Ana Ruiz
+turns:
+- speaker: Chloe Park
+  t: 0
+  text: Please stop forwarding that pasted console line.
+- speaker: Ana Ruiz
+  t: 36
+  text: I have the digest and the restricted source pointer. No need to repeat the value.
+- speaker: Chloe Park
+  t: 72
+  text: Redact the copy before indexing. Keep the evidence hold distinct from normal retention.
+defects: []

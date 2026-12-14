@@ -1,0 +1,28 @@
+id: email-4118-underwriter-thread
+kind: email
+acl:
+- underwriting
+subject: 'Senior Sign-Off Request: Loan #4118 / HL264118 Marcus Vance (44.4% DTI)'
+defects:
+- D-039
+messages:
+- from: omar.reyes@harborlending.example
+  to:
+  - devon.cho@harborlending.example
+  cc:
+  - nina.castell@harborlending.example
+  at: '2026-11-22T17:30:00Z'
+  attachments:
+  - loan-4118-bank-oct
+  body: 'Devon, requesting senior underwriter sign-off on Loan #4118 (also logged as HL264118 in the broker tracker). Marcus
+    Vance jumbo purchase at $896,000, DTI is 44.4% (between 43% and 45%). Verified compensating factor: 8.0 months post-closing
+    cash reserves ($64,270.24) in Rainier Private Bank.'
+- from: devon.cho@harborlending.example
+  to:
+  - omar.reyes@harborlending.example
+  cc:
+  - nina.castell@harborlending.example
+  at: '2026-11-22T19:12:00Z'
+  attachments: []
+  body: Approved for 44.4% DTI on HL-26-4118 based on 8.0 months verified liquid reserves and 762 credit score. Please normalize
+    the ID to HL-26-4118 in the tracker and drop the broker fax duplicate bank statement.

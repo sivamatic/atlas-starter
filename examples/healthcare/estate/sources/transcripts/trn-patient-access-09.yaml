@@ -1,0 +1,22 @@
+id: trn-patient-access-09
+title: Patient access call - records request fee dispute (policy vs stale FAQ)
+at: "2026-10-30T15:10:00-07:00"
+acl: [staff, privacy]
+defects:
+  - D-007
+speakers:
+  - Maria Santos (Front Desk Coordinator)
+  - Hannah Osei (Privacy Officer)
+turns:
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 0
+    text: "Hey Hannah, quick question—a patient just asked for a copy of her immunization record and another front-desk temp quoted her a $15 flat fee from the old FAQ page."
+  - speaker: Hannah Osei (Privacy Officer)
+    t: 12
+    text: "Oh no—good thing you called me before collecting anything! Under our active 2026 Privacy Office policy, the first copy in a calendar year is completely free, and we deliver within 30 calendar days."
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 26
+    text: "And the FAQ also said a spouse could pick up records just with their own ID and home address?"
+  - speaker: Hannah Osei (Privacy Officer)
+    t: 33
+    text: "Absolutely not! We need documented patient consent in the EHR privacy banner before releasing anything to a spouse or carer. I will flag `faq-front-desk-records` for immediate removal."

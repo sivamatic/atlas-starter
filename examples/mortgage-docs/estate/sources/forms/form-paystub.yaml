@@ -1,0 +1,74 @@
+id: form-paystub
+template:
+  title: EARNINGS STATEMENT / PAY STUB (SCANNED)
+  fields:
+  - Loan ID
+  - Employee
+  - Employer
+  - Pay Period
+  - Pay Date
+  - Gross Pay
+  - Net Pay
+  - YTD Gross
+quirks:
+  skew: 6
+  low_contrast: true
+  stamp: RECEIVED
+defects:
+- D-016
+instances:
+- Loan ID: HL-26-4102
+  Employee: Elena Morales
+  Employer: Willamette Robotics Inc.
+  Pay Period: 2026-11-01 to 2026-11-14
+  Pay Date: '2026-11-15'
+  Gross Pay: $4,820.00
+  Net Pay: $3,412.65
+  YTD Gross: $110,860.00
+  _quirks:
+    skew: 6
+    low_contrast: true
+- Loan ID: HL-26-4118
+  Employee: Marcus Vance
+  Employer: Puget Sound Cloud Systems
+  Pay Period: 2026-11-01 to 2026-11-15
+  Pay Date: '2026-11-15'
+  Gross Pay: $9,375.00
+  Net Pay: $6,410.12
+  YTD Gross: $196,875.00
+  _quirks:
+    rotation: 90
+    crease: true
+- Loan ID: HL-26-4174
+  Employee: Kenneth Park
+  Employer: Treasure Valley Logistics LLC
+  Pay Period: 2026-11-06 to 2026-11-19
+  Pay Date: '2026-11-20'
+  Gross Pay: $3,384.62
+  Net Pay: $2,519.44
+  YTD Gross: $77,846.26
+  _quirks:
+    skew: 4
+    stamp: RECEIVED
+- Loan ID: HL-26-4191
+  Employee: Rachel Lindholm
+  Employer: Sierra Health Systems
+  Pay Period: 2026-11-13 to 2026-11-26
+  Pay Date: '2026-11-27'
+  Gross Pay: $5,150.00
+  Net Pay: $3,690.18
+  YTD Gross: $123,600.00
+  _quirks:
+    low_contrast: true
+- Loan ID: HL-26-4223
+  Employee: Samantha Cho
+  Employer: Emerald Valley Biotech
+  Pay Period: 2026-10-16 to 2026-10-29
+  Pay Date: '2026-10-30'
+  Gross Pay: $4,615.38
+  Net Pay: $3,290.50
+  YTD Gross: $101,538.36
+  _quirks:
+    skew: 7
+    low_contrast: true
+    stamp: NEEDS REVIEW

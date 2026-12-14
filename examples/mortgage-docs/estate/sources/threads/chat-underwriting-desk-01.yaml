@@ -1,0 +1,21 @@
+id: chat-underwriting-desk-01
+kind: chat
+acl:
+- underwriting
+channel: '#underwriting-desk'
+defects:
+- D-039
+messages:
+- from: omar
+  to: []
+  cc: []
+  at: '2026-11-23T18:10:00Z'
+  attachments: []
+  body: 'Quick check on 26-4118 (Marcus Vance) and Loan #4135 (Priya Subramanian) — both sitting at ~44.5% DTI.'
+- from: devon
+  to: []
+  cc: []
+  at: '2026-11-23T18:15:00Z'
+  attachments: []
+  body: HL-26-4118 is signed off (8 mo reserves). HL-26-4135 CANNOT use the 2-year average because Schedule C fell 24.4% (>20%).
+    Use $124k only and require missing bank page 3 before we consider a compensating factor.

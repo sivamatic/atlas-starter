@@ -1,0 +1,554 @@
+id: bridge-echo-0
+kind: chat
+channel: inc-4100
+messages:
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:00Z'
+  body: INC-4100 scribe backscroll follows.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:02Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:07Z'
+  body: I see the same tab.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:12Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:17Z'
+  body: Is this the right room?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:22Z'
+  body: Got it, following.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:27Z'
+  body: I was on mute.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:32Z'
+  body: I see the same tab.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:37Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:42Z'
+  body: Is this the right room?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:47Z'
+  body: Got it, following.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:52Z'
+  body: I was on mute.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:57Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:02Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:07Z'
+  body: Is this the right room?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:12Z'
+  body: Got it, following.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:17Z'
+  body: I was on mute.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:22Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:27Z'
+  body: I see the same tab.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:32Z'
+  body: Is this the right room?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:37Z'
+  body: Got it, following.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:42Z'
+  body: I was on mute.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:47Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:52Z'
+  body: I see the same tab.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:57Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:02Z'
+  body: Got it, following.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:07Z'
+  body: I was on mute.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:12Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:17Z'
+  body: I see the same tab.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:22Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:27Z'
+  body: Is this the right room?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:32Z'
+  body: I was on mute.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:37Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:42Z'
+  body: I see the same tab.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:47Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:52Z'
+  body: Is this the right room?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:57Z'
+  body: Got it, following.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:02Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:07Z'
+  body: I see the same tab.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:12Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:17Z'
+  body: Is this the right room?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:22Z'
+  body: Got it, following.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:27Z'
+  body: I was on mute.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:32Z'
+  body: I see the same tab.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:37Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:42Z'
+  body: Is this the right room?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:47Z'
+  body: Got it, following.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:52Z'
+  body: I was on mute.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:03:57Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:02Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:07Z'
+  body: Is this the right room?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:12Z'
+  body: Got it, following.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:17Z'
+  body: I was on mute.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:22Z'
+  body: 'Verified in west: The canary used the short timeout even on the first attempt.'
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:27Z'
+  body: I see the same tab.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:32Z'
+  body: Is this the right room?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:37Z'
+  body: Got it, following.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:42Z'
+  body: I was on mute.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:47Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:52Z'
+  body: I see the same tab.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:04:57Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:02Z'
+  body: Got it, following.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:07Z'
+  body: I was on mute.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:12Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:17Z'
+  body: I see the same tab.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:22Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:27Z'
+  body: Is this the right room?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:32Z'
+  body: I was on mute.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:37Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:42Z'
+  body: I see the same tab.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:47Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:52Z'
+  body: Is this the right room?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:05:57Z'
+  body: Got it, following.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:02Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:07Z'
+  body: I see the same tab.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:12Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:17Z'
+  body: Is this the right room?
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:22Z'
+  body: Got it, following.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:27Z'
+  body: I was on mute.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:32Z'
+  body: I see the same tab.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:37Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:42Z'
+  body: Is this the right room?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:47Z'
+  body: Got it, following.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:52Z'
+  body: I was on mute.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:06:57Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:07:02Z'
+  body: Waiting for a fresh sample.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:07:07Z'
+  body: Is this the right room?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:07:12Z'
+  body: Got it, following.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:07:17Z'
+  body: I was on mute.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-01T09:07:22Z'
+  body: Did the audio cut out?
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-01T09:07:27Z'
+  body: I see the same tab.
+  attachments: []
+acl:
+- engineering
+defects:
+- D-049

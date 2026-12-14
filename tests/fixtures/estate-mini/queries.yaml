@@ -1,0 +1,32 @@
+# Named, parameterised, read-only queries: the estate's small semantic layer. Atlas never writes free SQL.
+- name: tickets_for_incident
+  description: Tickets linked to one incident id, newest first.
+  sql: |
+    SELECT ticket_id, opened_at, requester, status
+    FROM tickets
+    WHERE incident_id = :incident_id
+    ORDER BY opened_at DESC
+  params:
+    - {name: incident_id, type: text, example: INC-2041}
+  acl: [it-staff]
+- name: open_tickets_by_category
+  description: Number of open or in-progress tickets per category.
+  sql: |
+    SELECT category, COUNT(*) AS open_tickets
+    FROM tickets
+    WHERE status IN ('open', 'in_progress')
+    GROUP BY category
+    ORDER BY open_tickets DESC, category
+  params: []
+  acl: [it-staff]
+- name: all_tickets
+  description: Every ticket, oldest first (used to test the row limit).
+  sql: SELECT ticket_id, status FROM tickets ORDER BY ticket_id
+  params: []
+  acl: [it-staff]
+- name: staff_by_site
+  description: Staff names and e-mail addresses at one site. HR only.
+  sql: SELECT name, email FROM staff WHERE site = :site ORDER BY name
+  params:
+    - {name: site, type: text, example: London}
+  acl: [hr]

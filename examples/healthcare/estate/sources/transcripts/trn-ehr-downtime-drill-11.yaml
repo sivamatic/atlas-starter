@@ -1,0 +1,22 @@
+id: trn-ehr-downtime-drill-11
+title: Quarterly EHR Code Grey downtime readiness drill debrief
+at: "2026-10-31T16:00:00-07:00"
+acl: [staff, clinical, admin]
+defects: []
+speakers:
+  - Samir Haddad (EHR Analyst)
+  - Maria Santos (Front Desk Coordinator)
+  - Lin Zhou (Practice Nurse)
+turns:
+  - speaker: Samir Haddad (EHR Analyst)
+    t: 0
+    text: "Thanks everyone for running the 30-minute Code Grey downtime drill. Maria, how did the 7:00 AM schedule backup work at reception?"
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 10
+    text: "Smoothly—we pulled the encrypted read-only schedule from the Downtime Binder workstation in under 2 minutes and verified two identifiers on paper registration forms."
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 22
+    text: "On the clinical side, our Red Downtime Folders for urgent lab orders worked well, and we verified the direct NorthSound Lab phone line 206-555-0181."
+  - speaker: Samir Haddad (EHR Analyst)
+    t: 34
+    text: "Reminder for everyone: in a real outage, all paper encounter sheets must be back-entered into the EHR within 24 hours of recovery and scanned before shredding."

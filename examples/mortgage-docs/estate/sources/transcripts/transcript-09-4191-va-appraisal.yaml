@@ -1,0 +1,23 @@
+id: transcript-09-4191-va-appraisal
+title: Closing Check-In - HL-26-4191 Rachel Lindholm Missing Comps Addendum
+acl:
+- loan-staff
+- underwriting
+- closing
+at: '2026-12-04T16:30:00Z'
+speakers:
+- Nina Castell
+- Tessa Kowalski
+defects: []
+turns:
+- speaker: Nina Castell
+  t: 0
+  text: Tessa, checking on Rachel Lindholm's VA purchase HL-26-4191. Value came in fine at $545,000 vs $540,000 purchase,
+    termite report is clear.
+- speaker: Tessa Kowalski
+  t: 12
+  text: Hold on — Atlas flagged that Page 7 of 8, the Comparable Sales Addendum, is missing from the PDF Evergreen uploaded.
+- speaker: Nina Castell
+  t: 21
+  text: Good catch! I'll request the complete 8-page PDF through the Evergreen AMC portal right now, and also dedupe that
+    extra rate lock row on the tracker.

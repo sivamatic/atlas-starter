@@ -5,3 +5,7 @@ __pycache__/
 .venv-x64/
 var/
 reports/
+# estate engine output (rebuild with: python tools/estate.py build all)
+data/estate/build/
+examples/*/estate/build/
+tests/fixtures/*/build/

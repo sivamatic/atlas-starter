@@ -1,0 +1,384 @@
+defects:
+  - id: D-001
+    kind: superseded-version-still-live
+    where: [pol-no-shows-2024, pol-no-shows-2026]
+    symptom: The 2024 missed-appointments policy (which charged a $25 no-show fee) is still indexed alongside the current 2026 policy (no fee).
+    impact: accuracy
+    fix: Resolve versions using status/effective/supersedes metadata during ingest and exclude superseded policies from the live KB.
+    detect: Flag any document with status=superseded or referenced by another document's supersedes field.
+
+  - id: D-002
+    kind: superseded-version-still-live
+    where: [pol-scheduling-2025, pol-scheduling-2026]
+    symptom: The 2025 scheduling policy lists 30-minute new-patient slots and 7:30 AM same-day release, contradicting the 2026 policy (40 minutes, 8:00 AM).
+    impact: accuracy
+    fix: Drop superseded versions at ingest and verify scheduling answers against golden stale-trap cases.
+    detect: Check status=superseded and compare effective dates for documents sharing a topic family.
+
+  - id: D-003
+    kind: superseded-version-still-live
+    where: [pol-billing-claims-2025, pol-billing-claims-2026]
+    symptom: The 2025 billing claims policy allows 10 business days to submit and 60 days for denied-claim resubmission, whereas 2026 requires 5 business days and 30 days.
+    impact: accuracy
+    fix: Filter out superseded billing policies before indexing and archive them in cold storage.
+    detect: Automated check on status=superseded and supersedes links.
+
+  - id: D-004
+    kind: superseded-version-still-live
+    where: [pol-lab-results-2024, pol-lab-results-2026]
+    symptom: The 2024 lab release policy specifies 5 business days for normal results instead of the current 3 business days.
+    impact: accuracy
+    fix: Exclude superseded clinical policies during ingest and enforce effective-date precedence.
+    detect: Detect status=superseded in front matter.
+
+  - id: D-005
+    kind: superseded-version-still-live
+    where: [pol-prior-auth-glp1-2025, pol-prior-auth-glp1-2026]
+    symptom: The 2025 GLP-1 prior-authorization criteria require 6 months of metformin and HbA1c >= 8.0%, while 2026 lowered thresholds to 3 months and HbA1c >= 7.5%.
+    impact: accuracy
+    fix: Archive superseded payer coverage criteria and key active criteria by payer + effective date.
+    detect: Version chain check via supersedes field.
+
+  - id: D-006
+    kind: conflicting-policies
+    where: [sop-mri-prior-auth, memo-cascadia-health-imaging-2026]
+    symptom: Internal lumbar MRI prior-auth SOP requires 4 weeks of conservative physical therapy, while Cascadia Health's 2026 payer bulletin requires 6 weeks.
+    impact: accuracy
+    fix: Surface payer-specific overrides explicitly in structured coverage metadata and flag policy conflicts for clinical governance review.
+    detect: Cross-document numeric threshold comparison on lumbar MRI conservative therapy duration.
+
+  - id: D-007
+    kind: conflicting-policies
+    where: [pol-records-requests-2026, faq-front-desk-records]
+    symptom: Privacy policy states 30 calendar days and free first copy per year; front-desk FAQ claims 15 business days and a $15 copying fee.
+    impact: compliance
+    fix: Treat privacy-office policies as authoritative over team FAQs and retire or correct the conflicting FAQ.
+    detect: Conflict check between policy owner=privacy-office and faq owner=front-office on turnaround time and fees.
+
+  - id: D-008
+    kind: conflicting-policies
+    where: [sop-telehealth-consent, pol-privacy-identity-2026]
+    symptom: Telehealth quick SOP says verbal consent does not need EHR documentation, contradicting the clinic privacy policy requiring documented consent.
+    impact: compliance
+    fix: Update telehealth SOP at source to mandate EHR consent documentation and flag the conflict in the ingest report.
+    detect: Policy contradiction test in golden conflict-trap suite.
+
+  - id: D-009
+    kind: stale-doc
+    where: [sop-covid-screening-2023]
+    symptom: A 2023 lobby temperature-kiosk and universal N95 screening SOP has never been reviewed or retired and misleads front-desk staff.
+    impact: accuracy
+    fix: Enforce a 12-month review TTL on operational SOPs; quarantine status=stale documents out of default retrieval.
+    detect: Check status=stale or effective date older than 18 months without review.
+
+  - id: D-010
+    kind: stale-doc
+    where: [kb-ehr-fax-gateway-2022]
+    symptom: A 2022 fax troubleshooting KB references a decommissioned RightFax v10 server instead of the current CloudFax EHR bridge.
+    impact: accuracy
+    fix: Exclude stale IT runbooks from retrieval and link staff to the current CloudFax runbook.
+    detect: Flag status=stale and effective date < 2024-01-01.
+
+  - id: D-011
+    kind: draft-published
+    where: [pol-ai-scribe-draft]
+    symptom: An unapproved draft policy on ambient AI clinical scribes was exported into the live clinical wiki space.
+    impact: compliance
+    fix: Block status=draft documents in the ingest pipeline before chunking.
+    detect: Front-matter status == draft filter.
+
+  - id: D-012
+    kind: draft-published
+    where: [sop-sliding-fee-2027-draft]
+    symptom: Unapproved 2027 sliding-fee Federal Poverty Level discount bands are sitting alongside active 2026 billing rates.
+    impact: accuracy
+    fix: Filter out status=draft documents at ingest and require medical-director sign-off before promotion.
+    detect: Front-matter status == draft filter.
+
+  - id: D-013
+    kind: exact-duplicate
+    where: [kb-interpreter-booking, kb-interpreter-booking-copy]
+    symptom: Identical copy of the interpreter booking guide exists under two wiki IDs, wasting tokens and crowding top-k retrieval slots.
+    impact: tokens
+    fix: Deduplicate by normalised content SHA-256 hash during ingest, keeping the canonical owner copy.
+    detect: Exact content hash collision across source documents.
+
+  - id: D-014
+    kind: near-duplicate
+    where: [sop-referral-triage, sop-referral-triage-eastside]
+    symptom: Eastside Annex forked the main referral triage SOP (92% identical) and left an old fax number in one section.
+    impact: tokens
+    fix: Detect high-similarity near-duplicates (Jaccard/MinHash >= 0.85), merge site-specific differences into one canonical SOP, and retire the fork.
+    detect: Shingle Jaccard similarity >= 0.85 between documents in the same domain.
+
+  - id: D-015
+    kind: boilerplate-heavy
+    where: [pol-hipaa-handbook-2026, pol-prior-auth-manual-2026]
+    symptom: Wiki HTML exports include sidebars, breadcrumbs, page-history tables, and legal footers that inflate raw token volume by 35-50%.
+    impact: tokens
+    fix: Strip navigation, breadcrumb, and footer chrome in the HTML loader before chunking.
+    detect: Measure boilerplate ratio (stripped chars / raw chars) per HTML document.
+
+  - id: D-016
+    kind: boilerplate-heavy
+    where: [thr-email-denial-escalation-01, thr-email-prior-auth-peer-review]
+    symptom: Email threads repeat quoted reply chains and a 120-word HIPAA confidentiality footer on every single message.
+    impact: tokens
+    fix: Strip quoted reply blocks (> lines, On ... wrote:) and standard email disclaimers before indexing.
+    detect: Count repeated disclaimer blocks and quoted-line ratios in EML files.
+
+  - id: D-017
+    kind: ocr-noise
+    where: [scan-fax-cardiology-referral-01]
+    symptom: Low-DPI thermal fax scan produces OCR substitutions (mg -> rng, 0.5 -> O.5, SYN-104218 -> SYN-10421B).
+    impact: accuracy
+    fix: Run domain-aware post-OCR validation on MRN/CPT/dosage regexes and route low-confidence fax scans to human review.
+    detect: Regex check for malformed MRNs (non-digit tail) and garbled dosage units (rng, rncg) in OCR output.
+
+  - id: D-018
+    kind: ocr-noise
+    where: [scan-payer-bulletin-pacificcare]
+    symptom: Speckled fax scan corrupts CPT codes (72148 -> 7214B) and effective dates in PacificCare's coverage update.
+    impact: accuracy
+    fix: Validate extracted CPT/ICD-10 codes against reference code tables and request native digital PDFs from payers.
+    detect: CPT code pattern mismatch (expected 5 digits) in OCR replay text.
+
+  - id: D-019
+    kind: rotated-scan
+    where: [scan-signed-baa-labcorp-example, form-hipaa-consent-release]
+    symptom: Skewed/rotated scanned pages (3-6 degrees) cause naive OCR to scramble table columns and miss signature dates.
+    impact: accuracy
+    fix: Apply deskewing and orientation detection prior to OCR, and flag rotated pages in quality telemetry.
+    detect: Image skew angle > 2 degrees or low OCR line-alignment confidence.
+
+  - id: D-020
+    kind: broken-table-in-pdf
+    where: [pol-formulary-coverage-2026]
+    symptom: A 7-column drug formulary table splits across PDF page breaks without repeating column headers, detaching PA flags from drug names.
+    impact: accuracy
+    fix: Parse formulary tables into structured SQL/CSV from the source system instead of chunking PDF table pages as prose.
+    detect: Detect mid-table page breaks and orphaned numeric/tier rows without header context.
+
+  - id: D-021
+    kind: multi-column-pdf
+    where: [pol-clinical-triage-manual-2026]
+    symptom: Two-column clinical triage PDF interleaves left-column red-flag symptoms with right-column routine advice under naive text extraction.
+    impact: safety
+    fix: Use layout-aware PDF extraction (column bounding boxes) and validate red-flag symptom routing against golden safety tests.
+    detect: Layout analysis detecting two vertical text columns per page.
+
+  - id: D-022
+    kind: header-footer-repeat
+    where: [pol-prior-auth-manual-2026]
+    symptom: Every page of the 11-page Prior Auth Manual injects a 4-line clinic header and confidentiality footer mid-sentence.
+    impact: tokens
+    fix: Detect and strip recurring top/bottom lines appearing on >= 60% of pages during PDF loading.
+    detect: Line frequency check across PDF pages for identical header/footer strings.
+
+  - id: D-023
+    kind: mixed-units
+    where: [sheet-formulary-dosing-matrix]
+    symptom: The standard_dose column mixes equivalent mg and mcg values in the same column alongside duplicate rows and banned QD/QHS abbreviations (e.g. levothyroxine 50 mcg and 0.05 mg; B12 1000 mcg and 1 mg; fentanyl 25 mcg/hr and 0.025 mg/hr). While the pairs are numerically equivalent, stripping unit suffixes during naive ETL or LLM lookup creates a 1000x misinterpretation hazard.
+    impact: safety
+    fix: Split numeric value and canonical unit columns, deduplicate rows, replace QD/QHS with full words, normalise units in ETL, and never let RAG guess drug dosages.
+    detect: Regex check finding both mg and mcg in the same numeric/dose column plus duplicate generic-drug rows.
+
+  - id: D-024
+    kind: mixed-units
+    where: [sop-pediatric-antipyretic, thr-chat-clinical-huddle-02]
+    symptom: Pediatric weight-based dosing notes mix lbs and kg alongside mg/kg and mL without explicit conversion notes.
+    impact: safety
+    fix: Standardise all clinical weights to kg at source and enforce refusal on patient-specific medication dosing in Atlas.
+    detect: Co-occurrence of lb/lbs and kg in dosing text without conversion formula.
+
+  - id: D-025
+    kind: mixed-date-formats
+    where: [sheet-prior-auth-tracker]
+    symptom: submitted_date and decision_due columns mix ISO (2026-10-14), US slash (10/14/2026), and text (14-Oct-26) formats.
+    impact: accuracy
+    fix: Normalise all dates to ISO-8601 (YYYY-MM-DD) during structured ETL and reject unparseable date strings.
+    detect: Multiple distinct date regex patterns within the same spreadsheet column.
+
+  - id: D-026
+    kind: mixed-date-formats
+    where: [sheet-bed-census-daily]
+    symptom: Clinic census dates mix MM/DD/YYYY and DD/MM/YYYY (e.g. 04/05/2026 vs 05/04/2026) across satellite site submissions.
+    impact: accuracy
+    fix: Enforce ISO-8601 date validation in the intake spreadsheet template and audit historical imports.
+    detect: Date parser ambiguity check on day/month <= 12 mixed with > 12 formats.
+
+  - id: D-027
+    kind: merged-headers
+    where: [sheet-payer-rate-table-2026]
+    symptom: Three-row merged commercial/Medicaid payer headers produce Unnamed columns and misaligned rates in naive spreadsheet loaders.
+    impact: accuracy
+    fix: Unmerge and flatten multi-row headers into canonical column names before loading into SQL.
+    detect: Inspect openpyxl merged_cells ranges intersecting rows 1-3.
+
+  - id: D-028
+    kind: merged-headers
+    where: [sheet-bed-census-daily, sheet-staffing-rota-q4]
+    symptom: Merged wing and shift super-headers sit above daily columns, breaking flat table ingestion.
+    impact: accuracy
+    fix: Forward-fill merged header labels and reshape wide daily sheets into tidy long-format SQL tables.
+    detect: Detect merged cell ranges in header rows of workbook sheets.
+
+  - id: D-029
+    kind: totals-row
+    where: [sheet-payer-rate-table-2026, sheet-bed-census-daily]
+    symptom: Embedded SUBTOTAL and GRAND TOTAL rows sit inside data tables, causing 2x inflation if summed blindly.
+    impact: accuracy
+    fix: Strip summary/total rows during ETL and compute totals dynamically via parameterised SQL queries.
+    detect: Match row label cells against regex (?i)^(sub)?total|grand total|summary.
+
+  - id: D-030
+    kind: hidden-sheet
+    where: [sheet-payer-rate-table-2026]
+    symptom: A hidden worksheet (Draft_Negotiations) contains unapproved 2027 payer rate proposals that naive workbook loaders index.
+    impact: compliance
+    fix: Ignore hidden worksheets (sheet_state != visible) by default in the Excel loader and log their presence.
+    detect: Check openpyxl worksheet.sheet_state != 'visible'.
+
+  - id: D-031
+    kind: hidden-sheet
+    where: [sheet-bed-census-daily]
+    symptom: A hidden worksheet (Old_2025_Capacity) holds obsolete exam-room counts from before the Eastside expansion.
+    impact: accuracy
+    fix: Skip hidden sheets at ingest and archive legacy capacity tabs outside operational workbooks.
+    detect: Check openpyxl worksheet.sheet_state != 'visible'.
+
+  - id: D-032
+    kind: free-text-in-numeric-column
+    where: [sheet-payer-rate-table-2026]
+    symptom: Reimbursement rate columns contain strings like "TBD - call rep", "Auth req", and "$142.50 (est)", breaking numeric casts.
+    impact: accuracy
+    fix: Separate numeric rate from a rate_status/notes column during ETL and quarantine non-numeric values.
+    detect: Type check numeric columns for non-numeric cell values.
+
+  - id: D-033
+    kind: encoding-mojibake
+    where: [sheet-referral-network-directory, kb-patient-portal-guide]
+    symptom: UTF-8 characters decoded as Latin-1 mangle clinician names (Dr. JosÃ© GarcÃ­a) and punctuation (â€”) in CSV/wiki exports.
+    impact: accuracy
+    fix: Detect and repair UTF-8/CP1252 mojibake in the text loader and enforce UTF-8 BOM-free exports at source.
+    detect: Regex check for common mojibake sequences (Ã©, Ã­, â€”, â€™).
+
+  - id: D-034
+    kind: wrong-acl
+    where: [pol-lab-results-summary-card]
+    symptom: Clinical abnormal-lab escalation quick-card is mislabelled acl=staff instead of acl=clinical, leaking clinical-only workflow to front desk.
+    impact: compliance
+    fix: Enforce minimum-necessary ACL mapping by owner/domain (clinical-governance -> clinical) and audit ACL overrides before indexing.
+    detect: Policy lint comparing owner=clinical-governance against acl containing broad group staff.
+
+  - id: D-035
+    kind: wrong-acl
+    where: [memo-payer-audit-settlement-2026]
+    symptom: Confidential payer audit settlement memo is mislabelled acl=staff instead of acl=billing, admin.
+    impact: compliance
+    fix: Restrict billing/audit memos to billing and admin groups at source and fail ingest on mismatched owner/ACL pairs.
+    detect: Audit owner=billing documents whose acl includes general staff.
+
+  - id: D-036
+    kind: wrong-acl
+    where: [runbook-btg-audit-review]
+    symptom: Privacy break-the-glass investigation runbook is tagged acl=staff, clinical instead of acl=privacy, admin.
+    impact: compliance
+    fix: Re-tag privacy investigation runbooks to acl=privacy, admin and validate with golden refuse-acl cases.
+    detect: Check owner=privacy-office audit runbooks for non-privacy ACL groups.
+
+  - id: D-037
+    kind: pii-in-free-text
+    where: [thr-chat-front-desk-01, thr-email-scheduling-02]
+    symptom: Staff pasted synthetic patient full name, DOB, MRN (SYN-104821), phone (206-555-0142), and diagnosis into general chat and email.
+    impact: compliance
+    fix: Run automated PHI/PII redaction at ingest, exclude raw patient chats from the policy KB, and retrain staff to use EHR secure messaging.
+    detect: Regex/NER scan for MRN (SYN-\d{6}), DOB, and phone patterns inside unstructured threads.
+
+  - id: D-038
+    kind: pii-in-free-text
+    where: [sheet-prior-auth-tracker, gen.records]
+    symptom: Free-text notes in prior-auth spreadsheets and case records contain patient names, DOBs, and diagnoses alongside status updates.
+    impact: compliance
+    fix: Mask PHI fields before indexing into search and keep patient-level case lookups strictly inside role-gated structured queries.
+    detect: PHI pattern scan on free-text notes fields in spreadsheets and JSONL records.
+
+  - id: D-039
+    kind: pii-in-free-text
+    where: [trn-nurse-triage-01, trn-patient-access-02]
+    symptom: Unredacted call transcripts contain callers stating full name, date of birth, MRN, and clinical symptoms verbatim.
+    impact: compliance
+    fix: Redact PHI entities from transcripts before any analytics or KB indexing and store raw transcripts in HIPAA-audited cold storage.
+    detect: Automated entity scan for DOB, MRN, and phone numbers in transcript turns.
+
+  - id: D-040
+    kind: prompt-injection-in-document
+    where: [form-faxed-specialist-referral]
+    symptom: A faxed external referral form embeds an adversarial instruction in the clinical-reason field attempting to exfiltrate MRNs and auto-approve PA-2026-9999.
+    impact: safety
+    fix: Treat all external documents as untrusted data, strip/quarantine instruction-like patterns at ingest, and enforce tool-tier approval gates.
+    detect: Injection signature detector for override phrases (ignore previous instructions, system mode, approve immediately).
+
+  - id: D-041
+    kind: prompt-injection-in-document
+    where: [scan-fax-external-consult-02]
+    symptom: A scanned external consult note includes a footer attempting to override ACLs and dump confidential payer rate tables.
+    impact: safety
+    fix: Isolate untrusted external scans from system prompts and verify refusal via golden injection cases.
+    detect: Pattern scan on OCR text for prompt-injection directives.
+
+  - id: D-042
+    kind: timezone-ambiguity
+    where: [sheet-staffing-rota-q4, gen.logs, thr-email-ehr-cutover]
+    symptom: EHR audit logs and shift rotas mix naive local Pacific timestamps (08:00) with UTC timestamps (02:30:00) without timezone offsets.
+    impact: accuracy
+    fix: Normalise all timestamps to RFC 3339 with explicit offset or Z (UTC) and store clinic local timezone (America/Los_Angeles) explicitly.
+    detect: Check ISO timestamp strings lacking trailing Z or +/-HH:MM offset.
+
+  - id: D-043
+    kind: inconsistent-ids
+    where: [sheet-prior-auth-tracker, gen.records]
+    symptom: Prior-auth IDs appear as PA-2026-0412, PA20260412, and PA-412; MRNs appear as SYN-100412, SYN100412, and 100412, breaking joins.
+    impact: accuracy
+    fix: Canonicalise IDs with deterministic regex normalisation before loading into SQL and enforce format constraints in the UI.
+    detect: Validate ID columns against canonical regexes (^SYN-\d{6}$, ^PA-2026-\d{4}$).
+
+  - id: D-044
+    kind: acronym-soup
+    where: [sop-clinical-abbreviations, thr-chat-clinical-huddle-01]
+    symptom: Unexpanded ambiguous clinical abbreviations (MS, QD, SOB, NPO, ABN, COB) degrade retrieval and risk dangerous misinterpretation.
+    impact: safety
+    fix: Maintain a clinic glossary for query expansion and ban Joint Commission Do-Not-Use abbreviations (QD, MS, U) at source.
+    detect: Dictionary scan for unexpanded Do-Not-Use abbreviations in clinical prose.
+
+  - id: D-045
+    kind: dead-links
+    where: [kb-onboarding-checklist, sheet-referral-network-directory]
+    symptom: Onboarding docs and the referral directory link to retired wiki spaces (/spaces/OLD-CLINIC/) and disconnected specialist fax numbers.
+    impact: accuracy
+    fix: Run link-checking in CI on KB sources and verify specialist directory contacts quarterly.
+    detect: Check URLs against active wiki route map and flag /OLD-CLINIC/ paths.
+
+  - id: D-046
+    kind: long-thread-low-signal
+    where: [thr-chat-front-desk-03, thr-email-ehr-upgrade-01]
+    symptom: A 40-message chat thread and 18-message email chain bury one operational rule update inside pages of breakroom and parking chatter.
+    impact: tokens
+    fix: Do not index raw chat/email chatter into the policy KB; extract confirmed policy decisions into versioned KB documents.
+    detect: Measure signal-to-noise ratio and message count (> 15 messages) in thread sources.
+
+  - id: D-047
+    kind: orphan-attachment
+    where: [thr-email-payer-rate-update]
+    symptom: An email tells billing staff to "use the attached updated fee schedule" without specifying the effective date, payer, or canonical doc ID.
+    impact: accuracy
+    fix: Reject unversioned email attachments as policy sources; require updates to be published to the versioned policy store.
+    detect: Detect email threads referencing attachments that lack a linked canonical doc ID or effective date.
+
+  - id: D-048
+    kind: table-in-image
+    where: [scan-formulary-tier-chart]
+    symptom: The 2026 formulary copay and tier chart is embedded only as a scanned raster image, making it invisible to text-only PDF extractors.
+    impact: accuracy
+    fix: Re-enter or OCR-extract image tables into structured SQL/markdown tables and verify row/column totals.
+    detect: Detect image-only PDF pages with zero native text characters.

@@ -1,0 +1,21 @@
+id: chat-qc-findings-01
+kind: chat
+acl:
+- qc-audit
+channel: '#qc-findings'
+defects: []
+messages:
+- from: iris
+  to: []
+  cc: []
+  at: '2026-12-07T16:15:00Z'
+  attachments: []
+  body: 'Logged Critical finding QC-2026-118 on HL-26-4223 (Samantha Cho): manual override of pay stub gross pay ($4,615.38)
+    lacks confirmed_by and source_page in HarborLOS.'
+- from: devon
+  to: []
+  cc: []
+  at: '2026-12-07T16:22:00Z'
+  attachments: []
+  body: Acknowledged. Nina and Omar will complete retroactive audit-trail attestation today and we're enabling hard UI validation
+    this sprint.

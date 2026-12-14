@@ -1,0 +1,140 @@
+id: cost-allocation
+file: cost-allocation.xlsx
+author: Quillstone operations desk
+sheets:
+- name: Allocation
+  header_rows: 1
+  columns:
+  - service
+  - period
+  - allocated_usd
+  rows:
+  - - checkout-api
+    - Nov 2026
+    - 420
+  - - search-gateway
+    - Nov 2026
+    - 452
+  - - orders-db
+    - Nov 2026
+    - 484
+  - - payment-gateway
+    - Nov 2026
+    - 516
+  - - login-service
+    - Nov 2026
+    - 548
+  - - token-service
+    - Nov 2026
+    - 580
+  - - report-worker
+    - Nov 2026
+    - 612
+  - - status-publisher
+    - Nov 2026
+    - 644
+- name: Invoice controls
+  header_rows: 1
+  columns:
+  - period
+  - region
+  - line_type
+  - cloud_usd
+  - support_usd
+  rows:
+  - - 2026-06
+    - west
+    - detail
+    - 1290
+    - 115
+  - - 2026-06
+    - east
+    - detail
+    - 1239
+    - 118
+  - - 2026-06
+    - central
+    - detail
+    - 1028
+    - 121
+  - - 2026-07
+    - west
+    - detail
+    - 1313
+    - 115
+  - - 2026-07
+    - east
+    - detail
+    - 1262
+    - 118
+  - - 2026-07
+    - central
+    - detail
+    - 1051
+    - 121
+  - - 2026-08
+    - west
+    - detail
+    - 1336
+    - 115
+  - - 2026-08
+    - east
+    - detail
+    - 1285
+    - 118
+  - - 2026-08
+    - central
+    - detail
+    - 1074
+    - 121
+  - - 2026-09
+    - west
+    - detail
+    - 1359
+    - 115
+  - - 2026-09
+    - east
+    - detail
+    - 1308
+    - 118
+  - - 2026-09
+    - central
+    - detail
+    - 1097
+    - 121
+  - - 2026-10
+    - west
+    - detail
+    - 1382
+    - 115
+  - - 2026-10
+    - east
+    - detail
+    - 1331
+    - 118
+  - - 2026-10
+    - central
+    - detail
+    - 1120
+    - 121
+  - - 2026-11
+    - west
+    - detail
+    - 1405
+    - 115
+  - - 2026-11
+    - east
+    - detail
+    - 1354
+    - 118
+  - - 2026-11
+    - central
+    - detail
+    - 1143
+    - 121
+messy:
+- totals-row
+acl:
+- engineering
+defects:
+- D-043

@@ -1,0 +1,30 @@
+id: transcript-02-4118-dti-exception
+title: Underwriting Desk Review - HL-26-4118 Marcus Vance 44.4% DTI Sign-Off
+acl:
+- underwriting
+at: '2026-11-22T18:45:00Z'
+speakers:
+- Omar Reyes
+- Devon Cho
+defects: []
+turns:
+- speaker: Omar Reyes
+  t: 0
+  text: Devon, got two minutes for a DTI exception on Marcus Vance, jumbo purchase in Seattle, HL-26-4118?
+- speaker: Devon Cho
+  t: 7
+  text: Sure, pull it up. Wait — is this the one where someone cited the 47% jumbo memo?
+- speaker: Omar Reyes
+  t: 14
+  text: No, no, his DTI is 44.4 percent — right inside the 43 to 45 exception band under Policy v2.1. Credit score 762, LTV
+    80%.
+- speaker: Devon Cho
+  t: 25
+  text: Okay, what's the compensating factor?
+- speaker: Omar Reyes
+  t: 29
+  text: Rainier Private Bank October statement verifies $306,120. After $241,850 cash to close he still has $64,270 left,
+    which is 8.0 months of PITI reserves — well above the 6-month requirement.
+- speaker: Devon Cho
+  t: 45
+  text: Clean file. I'll enter my senior underwriter sign-off in HarborLOS right now.

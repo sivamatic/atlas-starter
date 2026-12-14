@@ -1,0 +1,29 @@
+id: transcript-01-4102-income-call
+title: Processor Call - HL-26-4102 Elena Morales Pay Stub vs VOE Discrepancy
+acl:
+- loan-staff
+- underwriting
+at: '2026-11-20T17:00:00Z'
+speakers:
+- Nina Castell
+- Elena Morales
+defects: []
+turns:
+- speaker: Nina Castell
+  t: 0
+  text: Hi Elena, thanks for picking up — this is Nina at Harbor Lending calling about your purchase loan HL-26-4102.
+- speaker: Elena Morales
+  t: 9
+  text: Oh hi Nina! Everything okay with the underwriting file?
+- speaker: Nina Castell
+  t: 15
+  text: Mostly great, uh, one quick item our extraction check flagged. Your November 15 pay stub shows $4,820 biweekly — which
+    annualizes to $125,320 — while Willamette Robotics HR wrote $118,400 base salary on the VOE.
+- speaker: Elena Morales
+  t: 33
+  text: Ah right, yes! That extra $265 per paycheck is my lab-controls shift differential. I've gotten it every pay period
+    for two years.
+- speaker: Nina Castell
+  t: 44
+  text: 'Got it, that makes total sense. Action item: I''ll ask payroll to send a quick addendum confirming the shift differential
+    is ongoing, and please don''t re-upload the Nov pay stub — we already have two copies in the portal.'

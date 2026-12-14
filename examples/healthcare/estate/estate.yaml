@@ -1,0 +1,81 @@
+name: healthcare
+company: Larchmere Community Clinic
+domain: Outpatient community health clinic and regional care network (patient access, clinical operations, prior authorization, referrals, billing/claims, pharmacy/formulary, HIPAA privacy & compliance)
+story: >
+  Larchmere Community Clinic operates three outpatient sites (Main Clinic, Eastside Annex, and Harborview Satellite)
+  serving 18,000 active patients across primary care, behavioural health, and chronic disease management.
+  Staff rely on an aging Confluence wiki, shared network drives full of PDFs and scanned faxes, messy Excel trackers,
+  and an EHR with strict HIPAA minimum-necessary rules. An FDE has been brought in to turn this messy production estate
+  into a clean, ACL-enforced, PHI-safe Atlas assistant for front desk, clinical, billing, prior-auth, pharmacy, and
+  privacy teams.
+seed: 20261103
+as_of: 2026-11-03
+
+default_acl: {email: staff, chat: staff, records: [clinical, prior-auth]}   # generated items with no acl of their own
+acl_groups:
+  - staff
+  - clinical
+  - billing
+  - prior-auth
+  - pharmacy
+  - privacy
+  - admin
+
+personas:
+  - id: maria
+    name: Maria Santos
+    role: Front desk coordinator
+    groups: [staff]
+  - id: devon
+    name: Devon Price
+    role: Billing specialist
+    groups: [staff, billing]
+  - id: okoye
+    name: Dr. Ada Okoye
+    role: Physician
+    groups: [staff, clinical]
+  - id: lin
+    name: Lin Zhou
+    role: Practice nurse
+    groups: [staff, clinical]
+  - id: temp
+    name: Jordan Blake
+    role: Agency temp, not yet credentialed
+    groups: []
+  - id: priya_nair
+    name: Priya Nair, PharmD
+    role: Clinical pharmacist
+    groups: [staff, clinical, pharmacy]
+  - id: carlos
+    name: Carlos Mendez
+    role: Prior authorization and referrals coordinator
+    groups: [staff, billing, prior-auth]
+  - id: hannah
+    name: Hannah Osei
+    role: Privacy and compliance officer
+    groups: [staff, privacy, admin]
+  - id: samir
+    name: Samir Haddad
+    role: EHR and clinical informatics analyst
+    groups: [staff, admin]
+  - id: elena
+    name: Dr. Elena Kowalski
+    role: Medical director
+    groups: [staff, clinical, admin]
+
+targets:
+  docs: 66
+  threads: 28
+  generated_emails: 160
+  generated_chat_messages: 340
+  transcripts: 14
+  scanned_pages: 18
+  form_instances: 24
+  workbooks: 6
+  db_rows: 13500
+  records: 1800
+  logs: 12000
+  defects: 48
+  golden_qa: 110
+  golden_tasks: 44
+  golden_actions: 36

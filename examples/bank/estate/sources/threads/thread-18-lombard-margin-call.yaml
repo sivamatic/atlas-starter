@@ -1,0 +1,15 @@
+kind: email
+subject: Lombard Margin Alert (+5.4% LTV) — CUST-00029
+acl: private-banking
+defects: []
+messages:
+- from: pb-credit@corvane.example
+  to:
+  - ruth.baptiste@corvane.example
+  cc: []
+  at: '2026-10-30T08:45:00Z'
+  attachments: []
+  body: Ruth, CUST-00029's pledged equity portfolio dipped overnight, pushing Lombard LTV +5.4 percentage
+    points above lending value. Formal 3-business-day margin call issued per `private-banking-lombard`.
+    Please contact the client today to pledge cash or reduce debt before the +10% forced-liquidation trigger.
+id: thread-18-lombard-margin-call

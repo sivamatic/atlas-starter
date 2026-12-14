@@ -1,0 +1,192 @@
+id: sheet-bed-census-daily
+file: bed-census-daily.xlsx
+title: Larchmere Outpatient Observation Bay & Exam Room Daily Census (Q4 2026)
+acl:
+- staff
+- clinical
+- admin
+messy:
+- merged-headers
+- totals-row
+- hidden-sheet
+- date-formats
+- trailing-spaces
+defects:
+- D-026
+- D-028
+- D-029
+- D-031
+sheets:
+- name: Oct_Nov_Census
+  header_rows:
+  - - Larchmere Community Clinic - Daily Room & Observation Bay Census
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  - - Site & Date
+    - ''
+    - Main Clinic (14 rooms)
+    - ''
+    - Eastside Annex (8 rooms)
+    - ''
+    - Harborview Satellite (6 rooms)
+    - ''
+  - - Census Date
+    - Day
+    - Exam Occupied
+    - Obs Bays Used
+    - Exam Occupied
+    - Obs Bays Used
+    - Exam Occupied
+    - Notes
+  columns:
+  - census_date
+  - day
+  - main_exam
+  - main_obs
+  - eastside_exam
+  - eastside_obs
+  - harborview_exam
+  - notes
+  rows:
+  - - '2026-10-19'
+    - Mon
+    - 13
+    - 3
+    - 7
+    - 1
+    - 5
+    - Flu clinic afternoon surge
+  - - 10/20/2026
+    - Tue
+    - 12
+    - 2
+    - 8
+    - 2
+    - 6
+    - Eastside at 100% exam capacity
+  - - 21/10/2026
+    - Wed
+    - 14
+    - 4
+    - 7
+    - 1
+    - 5
+    - Main Clinic obs bay 4 hold - chest pain ED transfer
+  - - '2026-10-22'
+    - Thu
+    - 11
+    - 2
+    - 6
+    - 1
+    - 4
+    - 'Normal operations '
+  - - 10/23/2026
+    - Fri
+    - 13
+    - 3
+    - 7
+    - 2
+    - 5
+    - Two interpreter visits ran +20 min
+  - - '2026-10-26'
+    - Mon
+    - 14
+    - 3
+    - 8
+    - 2
+    - 6
+    - Full booking across all 3 sites
+  - - 10/27/2026
+    - Tue
+    - 12
+    - 2
+    - 7
+    - 1
+    - 5
+    - Room 6 Main Clinic AC maintenance AM
+  - - 28/10/2026
+    - Wed
+    - 13
+    - 3
+    - 7
+    - 1
+    - 5
+    - Normal operations
+  - - '2026-10-29'
+    - Thu
+    - 12
+    - 2
+    - 6
+    - 1
+    - 5
+    - Harborview nurse float covered
+  - - 10/30/2026
+    - Fri
+    - 11
+    - 1
+    - 6
+    - 1
+    - 4
+    - Pre-weekend lower volume
+  - - 04/05/2026
+    - Mon
+    - 13
+    - 3
+    - 7
+    - 2
+    - 6
+    - Date typo from Harborview export (meant 2026-11-02)
+  - - '2026-11-03'
+    - Tue
+    - 14
+    - 3
+    - 8
+    - 2
+    - 5
+    - Current as_of snapshot
+  - - SUBTOTAL
+    - ''
+    - 152
+    - 31
+    - 84
+    - 17
+    - 61
+    - Do not sum with rows above
+  - - GRAND TOTAL
+    - ''
+    - 152
+    - 31
+    - 84
+    - 17
+    - 61
+    - All sites combined
+- name: Old_2025_Capacity
+  hidden: true
+  header_rows:
+  - - Site
+    - Exam Rooms (2025)
+    - Obs Bays (2025)
+    - Status
+  columns:
+  - site
+  - exam_rooms
+  - obs_bays
+  - status
+  rows:
+  - - Main Clinic
+    - 12
+    - 2
+    - Pre-renovation 2025
+  - - Eastside Annex
+    - 5
+    - 1
+    - Pre-expansion 2025
+  - - Harborview Satellite
+    - 4
+    - 0
+    - Opened Q3 2025

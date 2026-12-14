@@ -1,0 +1,25 @@
+kind: email
+subject: 'CONFIDENTIAL: Wall-Cross Approval — Project Helios (HLES.DE)'
+acl: compliance
+defects: []
+messages:
+- from: henrik.lindholm@corvane.example
+  to:
+  - omar.haddad@corvane.example
+  cc:
+  - compliance@corvane.example
+  at: '2026-10-22T09:10:00Z'
+  attachments: []
+  body: Omar, requesting wall-cross approval for Nadia Kowalski (Senior Credit Officer) on Project Helios
+    (Helios Energy SE, HLES.DE) bridge facility underwriting.
+- from: omar.haddad@corvane.example
+  to:
+  - henrik.lindholm@corvane.example
+  cc:
+  - compliance@corvane.example
+  at: '2026-10-22T09:42:00Z'
+  attachments:
+  - insider-list-project-helios
+  body: Approved and logged on the Project Helios insider list within the 1-hour MAR requirement. Written
+    acknowledgement sent to Nadia (24h deadline). HLES.DE hard-blocked in OMS.
+id: thread-15-compliance-insider-wallcross

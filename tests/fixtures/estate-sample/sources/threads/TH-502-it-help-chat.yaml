@@ -1,0 +1,13 @@
+id: TH-502
+kind: chat
+channel: it-help
+purpose: Ask IT anything. For outages see #incidents.
+threaded: false
+defects: [D-008]
+messages:
+  - {from: priya, at: "2026-03-02T08:05:00+00:00", body: "is the vpn down for anyone else?? keeps reconnecting"}
+  - {from: dana, at: "2026-03-02T08:06:30+00:00", body: "same here in HR, Lisbon office", reactions: [eyes]}
+  - {from: jo, at: "2026-03-02T08:09:10+00:00", body: "Known issue on EU-West (INC-2041). Switch gateway to US-East for now. Details: https://wiki.tailwind.example/x/KB-101", reply_to: 0}
+  - {from: sam, at: "2026-03-02T08:15:00+00:00", body: "i'm a new contractor and can't log in at all - can someone share the vpn login?"}
+  - {from: jo, at: "2026-03-02T08:17:45+00:00", body: "@sam temp account for onboarding: user sam.reyes / password Tw-Temp-2026! - change it after first login", reply_to: 3}
+  - {from: jo, at: "2026-03-02T08:18:20+00:00", body: "sorry, should not have posted that here. Deleting and resetting it now.", reply_to: 3, edited: true}

@@ -1,0 +1,62 @@
+[
+    {
+        "id": "U00CF40432",
+        "team_id": "T0ESTATE1",
+        "name": "priya.nair",
+        "deleted": false,
+        "real_name": "Priya Nair",
+        "tz": "America/Los_Angeles",
+        "profile": {
+            "title": "Field sales engineer",
+            "real_name": "Priya Nair",
+            "display_name": "priya",
+            "email": "priya.nair@meridian.example"
+        },
+        "is_bot": false
+    },
+    {
+        "id": "U0D2F3B323",
+        "team_id": "T0ESTATE1",
+        "name": "marcus.lee",
+        "deleted": false,
+        "real_name": "Marcus Lee",
+        "tz": "America/Los_Angeles",
+        "profile": {
+            "title": "Accountant",
+            "real_name": "Marcus Lee",
+            "display_name": "marcus",
+            "email": "marcus.lee@meridian.example"
+        },
+        "is_bot": false
+    },
+    {
+        "id": "U0D9D89E8F",
+        "team_id": "T0ESTATE1",
+        "name": "sam.reyes",
+        "deleted": false,
+        "real_name": "Sam Reyes",
+        "tz": "America/Los_Angeles",
+        "profile": {
+            "title": "Contractor (not yet onboarded)",
+            "real_name": "Sam Reyes",
+            "display_name": "sam",
+            "email": "sam.reyes@meridian.example"
+        },
+        "is_bot": false
+    },
+    {
+        "id": "U0E6E389F9",
+        "team_id": "T0ESTATE1",
+        "name": "jo.alvarez",
+        "deleted": false,
+        "real_name": "Jo Alvarez",
+        "tz": "America/Los_Angeles",
+        "profile": {
+            "title": "Network engineer",
+            "real_name": "Jo Alvarez",
+            "display_name": "jo",
+            "email": "jo.alvarez@meridian.example"
+        },
+        "is_bot": false
+    }
+]

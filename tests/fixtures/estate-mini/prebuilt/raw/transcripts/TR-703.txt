@@ -1,0 +1,14 @@
+INC-2041 bridge call - vpn-euw-02 rollback
+October 27, 2026, 9:30PM UTC
+
+[Jo Alvarez] 21:30:00
+Okay, um, this is the bridge for INC2041. The node is drained, eleven sessions left.
+
+[Chris Okonkwo] 21:30:09
+Good. Uh, go ahead with the rollback to 6.2.11 and tell me when it is back.
+
+[Jo Alvarez] 21:30:18
+Rollback done. The node is back and taking sessions. No drops in the first five minutes.
+
+[Chris Okonkwo] 21:30:30
+Great. Keep watching for thirty minutes, then close the change and update INC 2041.

@@ -1,0 +1,30 @@
+id: transcript-04-4135-self-employed-call
+title: Processor Call - HL-26-4135 Priya Subramanian Missing Bank Page 3 & Tax Drop
+acl:
+- loan-staff
+- underwriting
+at: '2026-12-02T20:10:00Z'
+speakers:
+- Nina Castell
+- Priya Subramanian
+defects: []
+turns:
+- speaker: Nina Castell
+  t: 0
+  text: Hi Priya, calling about your Bellevue refinance HL-26-4135. Two items before Omar can clear underwriting.
+- speaker: Priya Subramanian
+  t: 9
+  text: Sure, go ahead — did you get page 3 of my bank statement?
+- speaker: Nina Castell
+  t: 14
+  text: Actually the email arrived with no attachment, so we still only have pages 1, 2, and 4 of 4. Because the balance jumped
+    $16,780 while visible net deposits are only $2,280, we need page 3 plus a Letter of Explanation and paper trail for any
+    deposit over $5,167.
+- speaker: Priya Subramanian
+  t: 34
+  text: Oh! That $14,500 on November 19 was a client retainer I deposited at the branch — I'll upload the full 4-page PDF
+    and the signed client contract tonight.
+- speaker: Nina Castell
+  t: 48
+  text: Perfect. Also, since Schedule C net profit dropped from $164,000 in 2024 to $124,000 in 2025 — over 20% — underwriting
+    has to use $124,000, so we'll also need a short LOX on 2026 YTD business stability.

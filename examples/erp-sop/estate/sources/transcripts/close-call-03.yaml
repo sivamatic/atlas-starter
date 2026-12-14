@@ -1,0 +1,28 @@
+id: close-call-03
+title: 'November handoff: Blocked stock'
+at: '2026-11-15T15:00:00Z'
+acl:
+- warehouse
+speakers:
+- Tom Achebe
+- Dock lead
+turns:
+- speaker: Tom Achebe
+  t: 0
+  text: Can we count the damaged cartons as available now?
+- speaker: Dock lead
+  t: 11
+  text: They are physically at the plant, yes. Available, no. Sorry, those are separate questions.
+- speaker: Tom Achebe
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Dock lead
+  t: 44
+  text: Use QA-HOLD until quality signs disposition. Keep the photographs with the receipt.
+- speaker: Tom Achebe
+  t: 67
+  text: Tom will attach the cage label and inspection appointment.
+- speaker: Dock lead
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

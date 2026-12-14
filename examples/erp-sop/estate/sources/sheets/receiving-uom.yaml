@@ -1,0 +1,154 @@
+id: receiving-uom
+file: receiving-uom.xlsx
+acl:
+- warehouse
+sheets:
+- name: Pallet counts
+  header_rows:
+  - - November close | Pallet counts | working copy
+    - ''
+    - ''
+    - ''
+    - ''
+  columns:
+  - PO
+  - SKU
+  - Container
+  - Count
+  - Pieces per container
+  rows:
+  - - NW-PO-00001
+    - MOT-101
+    - case
+    - 2
+    - 12
+  - - NW-PO-00002
+    - CAS-101
+    - piece
+    - 3
+    - 1
+  - - NW-PO-00003
+    - FLU-101
+    - case
+    - 4
+    - 12
+  - - NW-PO-00004
+    - CON-101
+    - piece
+    - 5
+    - 1
+  - - NW-PO-00005
+    - FAS-101
+    - case
+    - 6
+    - 12
+  - - NW-PO-00006
+    - PAC-101
+    - piece
+    - 7
+    - 1
+  - - NW-PO-00007
+    - DRI-101
+    - case
+    - 8
+    - 12
+  - - NW-PO-00008
+    - FIL-101
+    - piece
+    - 9
+    - 1
+  - - NW-PO-00009
+    - MOT-101
+    - case
+    - 10
+    - 12
+  - - NW-PO-00010
+    - CAS-101
+    - piece
+    - 11
+    - 1
+  - - NW-PO-00011
+    - FLU-101
+    - case
+    - 12
+    - 12
+  - - NW-PO-00012
+    - CON-101
+    - piece
+    - 13
+    - 1
+  - - NW-PO-00013
+    - FAS-101
+    - case
+    - 14
+    - 12
+  - - NW-PO-00014
+    - PAC-101
+    - piece
+    - 15
+    - 1
+  - - NW-PO-00015
+    - DRI-101
+    - case
+    - 16
+    - 12
+  - - NW-PO-00016
+    - FIL-101
+    - piece
+    - 17
+    - 1
+  - - NW-PO-00017
+    - MOT-101
+    - case
+    - 18
+    - 12
+  - - NW-PO-00018
+    - CAS-101
+    - piece
+    - 19
+    - 1
+  - - NW-PO-00019
+    - FLU-101
+    - case
+    - 20
+    - 12
+  - - NW-PO-00020
+    - CON-101
+    - piece
+    - 21
+    - 1
+  - - NW-PO-00021
+    - FAS-101
+    - case
+    - 22
+    - 12
+  - - NW-PO-00022
+    - PAC-101
+    - piece
+    - 23
+    - 1
+  - - NW-PO-00023
+    - DRI-101
+    - case
+    - 24
+    - 12
+  - - NW-PO-00024
+    - FIL-101
+    - piece
+    - 25
+    - 1
+  - - NW-PO-00025
+    - MOT-101
+    - case
+    - 26
+    - 12
+  - - NW-PO-00026
+    - CAS-101
+    - piece
+    - 27
+    - 1
+  hidden: false
+messy:
+- mixed-units
+defects:
+- D-038

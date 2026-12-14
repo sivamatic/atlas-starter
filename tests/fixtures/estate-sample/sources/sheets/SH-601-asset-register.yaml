@@ -1,0 +1,24 @@
+id: SH-601
+file: asset-register.xlsx
+author: IT Asset Team
+messy: [merged-headers, totals-row, hidden-sheet, date-formats, notes-in-cells, trailing-spaces, duplicates]
+defects: [D-009]
+sheets:
+  - name: Laptops
+    header_rows: 3
+    title: Laptop register - FY2026 (do not sort!)
+    columns:
+      - {name: Asset tag, group: Device}
+      - {name: Model, group: Device}
+      - {name: Owner, group: Assignment}
+      - {name: Cost centre, group: Assignment}
+      - {name: Purchased, group: Lifecycle, type: date}
+      - {name: Cost, group: Lifecycle, type: money, unit: USD}
+    gen: laptop_rows
+  - name: Old_lookup
+    hidden: true
+    columns: [Code, Meaning]
+    rows:
+      - [CC-4410, IT Operations]
+      - [CC-5120, Finance]
+      - [CC-6030, Sales EMEA]

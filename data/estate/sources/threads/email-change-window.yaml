@@ -1,0 +1,21 @@
+id: email-change-window
+acl: "it-staff, it-network, managers"
+kind: email
+channel: ""
+subject: CHG-4418 window confirmation
+defects: [D-036]
+messages:
+  - from: "jo.alvarez@meridian.example"
+    to: "chris.okonkwo@meridian.example"
+    cc: ""
+    at: "2026-10-20T16:00:00Z"
+    body: |
+      Confirming the window as 10pm to 2am. I will start on vpn-euw-02.
+    attachments: []
+  - from: "chris.okonkwo@meridian.example"
+    to: "jo.alvarez@meridian.example"
+    cc: ""
+    at: "2026-10-20T16:20:00Z"
+    body: |
+      10pm is not a time I can approve. Dublin 10pm and Austin 10pm are different. The window is 22:00 to 02:00 UTC on 26-27 October. Write that on the change. Back-out is a rollback and it is not pre-approved.
+    attachments: []

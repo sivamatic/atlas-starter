@@ -1,0 +1,16 @@
+id: thr-chat-clinical-huddle-01
+kind: chat
+channel: "#clinical-huddle"
+acl: [clinical, pharmacy]
+defects:
+  - D-044
+messages:
+  - from: okoye
+    at: "2026-10-22T07:55:00-07:00"
+    body: "Quick huddle note: saw two external faxes this morning using banned abbreviations — `MS 5.0 mg QD` and `10 U glargine`. Please remind everyone on Do-Not-Use rules!"
+  - from: priya_nair
+    at: "2026-10-22T07:58:00-07:00"
+    body: "Yep, `MS` could be morphine sulfate, magnesium sulfate, or multiple sclerosis, and `QD` gets misread as QID! Always write `once daily`, `units`, and full drug names (`sop-clinical-abbreviations`)."
+  - from: lin
+    at: "2026-10-22T08:01:00-07:00"
+    body: "Also saw `SOB`, `NPO`, `BID`, `HPI`, `HTN`, `T2DM`, `AFib` all packed into one triage note without context — I'll expand those in patient-facing portal messages."

@@ -1,0 +1,14 @@
+id: email-status-wording
+acl: "it-staff, service-desk, managers"
+kind: email
+channel: ""
+subject: Status page text for INC-2041
+defects: []
+messages:
+  - from: "luis.ortega@meridian.example"
+    to: "helen.cho@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      The status page says vpn is degraded. Note: Known incident INC-2041. Workaround is the US-East gateway. Fix expected today. I will not add a clock time. I will not add node names. Email, sso and wifi stay ok.
+    attachments: []

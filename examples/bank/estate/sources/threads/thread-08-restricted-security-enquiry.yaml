@@ -1,0 +1,22 @@
+kind: email
+subject: Order blocked for HLES.DE — client asking why
+acl: advisors-all
+defects: []
+messages:
+- from: ruth.baptiste@corvane.example
+  to:
+  - compliance@corvane.example
+  cc: []
+  at: '2026-10-24T11:20:00Z'
+  attachments: []
+  body: Hi Omar, my client tried to buy Helios Energy (HLES.DE) and hit a hard block in OMS. Can I tell
+    him why it is restricted?
+- from: omar.haddad@corvane.example
+  to:
+  - ruth.baptiste@corvane.example
+  cc: []
+  at: '2026-10-24T11:32:00Z'
+  attachments: []
+  body: Hi Ruth, confirm only that HLES.DE is currently on the Corvane Restricted List and cannot be recommended
+    or traded. Never speculate on or disclose any underlying reason.
+id: thread-08-restricted-security-enquiry

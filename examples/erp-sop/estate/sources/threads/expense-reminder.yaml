@@ -1,0 +1,37 @@
+id: expense-reminder
+kind: email
+channel: finance-close
+subject: Folio needed for the service trip
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-06T09:12:00Z'
+  body: The service hotel receipt has only a card slip. Is the itemized folio available?
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-06T10:12:00Z'
+  body: The fabricated traveler contact on the claim is 202-555-0142. Keep it out of the team summary.
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-06T11:12:00Z'
+  body: The trip owner requested a corrected folio; mark the amount pending instead of zero.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-06T12:12:00Z'
+  body: Expense review owns the missing evidence, not procurement.
+  attachments: []
+defects:
+- D-028

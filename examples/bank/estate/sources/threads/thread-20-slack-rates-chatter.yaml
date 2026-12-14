@@ -1,0 +1,253 @@
+kind: chat
+channel: '#retail-advisors-eu'
+acl: advisors-eu
+defects:
+- D-045
+messages:
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:01:00Z'
+  attachments: []
+  body: Morning EU desk! Coffee machine on floor 4 is broken again.
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:03:00Z'
+  attachments: []
+  body: Nooo, not on a Monday morning.
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:05:00Z'
+  attachments: []
+  body: Floor 2 espresso machine is working, tiny queue.
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:07:00Z'
+  attachments: []
+  body: Bless you Marie, heading down now.
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:09:00Z'
+  attachments: []
+  body: Did anyone watch the football match last night?
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:11:00Z'
+  attachments: []
+  body: Stopped watching at halftime, painful.
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:13:00Z'
+  attachments: []
+  body: Wait, is the Frankfurt printer still jammed?
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:15:00Z'
+  attachments: []
+  body: Yeah IT said toner cartridge arrives at noon.
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:17:00Z'
+  attachments: []
+  body: Back with coffee. Has Treasury posted the Monday Fixed Saver rate yet?
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:19:00Z'
+  attachments: []
+  body: Haven't checked the intranet, still loading.
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:21:00Z'
+  attachments: []
+  body: Confluence is super slow after the weekend patch.
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:23:00Z'
+  attachments: []
+  body: Anyone ordering lunch from the Thai place?
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:25:00Z'
+  attachments: []
+  body: Count me in for Pad See Ew.
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:27:00Z'
+  attachments: []
+  body: Green curry mild please!
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:29:00Z'
+  attachments: []
+  body: Same here, tofu green curry.
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:31:00Z'
+  attachments: []
+  body: Cool, placing the order at 11:30.
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:33:00Z'
+  attachments: []
+  body: 'Also reminder: CRM 4.8 moved the vulnerability banner to the top.'
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:35:00Z'
+  attachments: []
+  body: Saw that! Super helpful amber bar.
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:37:00Z'
+  attachments: []
+  body: Did anyone get the new headset from IT?
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:39:00Z'
+  attachments: []
+  body: Yeah noise cancellation is way better for recorded calls.
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:41:00Z'
+  attachments: []
+  body: Nice, I need to request one.
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:43:00Z'
+  attachments: []
+  body: Still waiting on the Monday rate sheet confirmation...
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:45:00Z'
+  attachments: []
+  body: Checking Treasury email now.
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:47:00Z'
+  attachments: []
+  body: Wait, my client asked if 3.40% is still active.
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:49:00Z'
+  attachments: []
+  body: Pretty sure Treasury hinted at a move last Friday.
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:51:00Z'
+  attachments: []
+  body: Hold on, PDF is opening.
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:53:00Z'
+  attachments: []
+  body: Lunch order placed, ETA 12:20.
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:55:00Z'
+  attachments: []
+  body: Awesome thanks Tomas!
+- from: treasury-bot
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:57:00Z'
+  attachments: []
+  body: 'CONFIRMED — Effective 2026-10-19 08:00 CET: Fixed Saver 12M EUR is now 3.65% AER (up from 3.40%);
+    60-Day Notice Saver EUR is 3.15% AER. Existing Fixed Savers keep their contracted rate.'
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T07:59:00Z'
+  attachments: []
+  body: There it is! 3.65% AER on 12M EUR Fixed Saver. Thanks!
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T08:01:00Z'
+  attachments: []
+  body: Got it, updating my client call notes.
+- from: lukas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T08:03:00Z'
+  attachments: []
+  body: 3.65% is very competitive.
+- from: marie
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T08:05:00Z'
+  attachments: []
+  body: Agreed, expect lots of enquiries today.
+- from: tomas
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T08:07:00Z'
+  attachments: []
+  body: Food just arrived at reception!
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-19T08:09:00Z'
+  attachments: []
+  body: Omw!
+id: thread-20-slack-rates-chatter

@@ -1,0 +1,26 @@
+id: handoff-4103
+kind: chat
+channel: deploys
+acl:
+- oncall
+messages:
+- from: payments-primary
+  to: []
+  cc: []
+  at: '2026-12-04T09:09:00Z'
+  body: 'INC-4103: I marked the west release, DEP-6103. Does anyone have the fresh authorization deadline misses sample?'
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-04T09:10:00Z'
+  body: Use the timeline for decisions, not this channel. The release marker is evidence of sequence, not approval to act.
+  attachments: []
+- from: payments-primary
+  to: []
+  cc: []
+  at: '2026-12-04T09:11:00Z'
+  body: The standby connector queued attempts behind a slow settlement batch. I will add the trace pointer without request
+    contents.
+  attachments: []
+defects: []

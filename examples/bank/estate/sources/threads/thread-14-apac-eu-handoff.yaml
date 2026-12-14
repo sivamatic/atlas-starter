@@ -1,0 +1,23 @@
+kind: email
+subject: 'Cross-desk handoff: Dual-residency client wire cutoff'
+acl: advisors-all
+defects:
+- D-044
+messages:
+- from: kenji.arai@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  cc: []
+  at: '2026-10-26T06:30:00Z'
+  attachments: []
+  body: Hi Elena, client CUST-00702 wants his EUR/SGD wire released before 3pm today and a follow-up call
+    at 14:00 tomorrow. Can Frankfurt handle the release?
+- from: elena.marsh@corvane.example
+  to:
+  - kenji.arai@corvane.example
+  cc: []
+  at: '2026-10-26T08:15:00Z'
+  attachments: []
+  body: Kenji, is that 3pm SGT (08:00 CET) or 3pm CET (22:00 SGT)? Our SWIFT cut-off is 14:30 CET in Frankfurt
+    and 15:00 SGT in Singapore — please always include CET/SGT/UTC!
+id: thread-14-apac-eu-handoff

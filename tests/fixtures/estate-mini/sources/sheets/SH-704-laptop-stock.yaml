@@ -1,0 +1,21 @@
+id: SH-704
+file: laptop-stock.xlsx
+author: IT Asset Team
+messy: [totals-row, merged-headers, date-formats]
+defects: [D-020]
+sheets:
+  - name: Stock
+    header_rows: 2
+    title: Laptop stock - October 2026
+    columns:
+      - {name: Asset tag, group: Device}
+      - {name: Model, group: Device}
+      - {name: Site, group: Location}
+      - {name: Purchased, group: Lifecycle, type: date}
+      - {name: Cost, group: Lifecycle, type: money, unit: USD}
+    rows:
+      - [LT-1001, Latitude 7450, London, 2024-03-12, 1450]
+      - [LT-1002, Latitude 7450, London, 2024-03-12, 1450]
+      - [LT-1003, ThinkPad T14, Lisbon, 2025-01-20, 1320]
+      - [LT-1004, ThinkPad T14, Lisbon, 2025-01-20, 1320]
+      - [LT-1005, MacBook Air 13, Austin, 2026-02-02, 1199]

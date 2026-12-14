@@ -1,0 +1,9 @@
+id: SH-laptop-refresh
+file: laptop-refresh.xlsx
+defects: [D-039, D-041]
+messy: [duplicates, mixed-date-formats]
+sheets:
+  - name: Refresh
+    header_rows: 1
+    columns: [Asset tag, Person, Purchased, Due, State, Site]
+    gen: laptop_refresh_rows

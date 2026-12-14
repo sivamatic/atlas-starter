@@ -1,0 +1,23 @@
+kind: chat
+channel: '#client-care-escalations'
+acl: advisors-all
+defects: []
+messages:
+- from: care-lead
+  to:
+  - '#client-care-escalations'
+  cc: []
+  at: '2026-11-02T08:30:00Z'
+  attachments: []
+  body: 'Morning SLA check: 4 open complaints are approaching the 2-business-day written acknowledgement
+    deadline today. Remember the policy is 2 business days bank-wide — ignore the old EU branch addendum
+    saying 3 days.'
+- from: elena
+  to:
+  - '#client-care-escalations'
+  cc: []
+  at: '2026-11-02T08:42:00Z'
+  attachments: []
+  body: Drafting acknowledgements for CMP-2026-00412 and CMP-2026-00421 now for Tier 2 sign-off before
+    sending (T3).
+id: thread-25-client-care-sla-watch

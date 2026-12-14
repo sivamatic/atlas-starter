@@ -1,0 +1,28 @@
+id: close-call-08
+title: 'November handoff: Approval threshold'
+at: '2026-11-20T15:00:00Z'
+acl:
+- procurement
+speakers:
+- Maya Lindqvist
+- Buyer manager
+turns:
+- speaker: Maya Lindqvist
+  t: 0
+  text: Is the controller needed at exactly ten thousand?
+- speaker: Buyer manager
+  t: 11
+  text: At exactly ten thousand USD the manager is enough. I was looking at the old printed binder.
+- speaker: Maya Lindqvist
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Buyer manager
+  t: 44
+  text: Test both sides of the boundary on the full purchase order commitment.
+- speaker: Maya Lindqvist
+  t: 67
+  text: Maya replaces the binder link with the signed matrix.
+- speaker: Buyer manager
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

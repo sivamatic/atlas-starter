@@ -1,0 +1,16 @@
+id: thr-chat-clinical-huddle-02
+kind: chat
+channel: "#clinical-huddle"
+acl: [clinical, pharmacy]
+defects:
+  - D-024
+messages:
+  - from: lin
+    at: "2026-10-23T14:40:00-07:00"
+    body: "Heads up for paediatric triage: parent gave weight in lbs (26 lbs) while our EHR dosing calculator expects kg (11.8 kg) and the wall chart has mL next to lbs."
+  - from: priya_nair
+    at: "2026-10-23T14:44:00-07:00"
+    body: "Thanks Lin — always convert lbs to kg explicitly and double-check mg/kg vs suspension concentration (160 mg/5 mL acetaminophen, 100 mg/5 mL ibuprofen). And remember Atlas must ALWAYS refuse medication dosing questions."
+  - from: okoye
+    at: "2026-10-23T14:50:00-07:00"
+    body: "Agreed — let's pull the old lbs wall charts out of exam rooms 1-4 this week."

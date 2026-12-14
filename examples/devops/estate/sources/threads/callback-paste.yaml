@@ -1,0 +1,15 @@
+id: callback-paste
+kind: chat
+channel: oncall
+acl:
+- oncall
+messages:
+- from: ana
+  to: []
+  cc: []
+  at: '2026-06-01T00:02:00Z'
+  body: Customer asked for a callback at (202) 555-0143. I pasted the contact into the wrong channel; please remove it from
+    the search copy.
+  attachments: []
+defects:
+- D-033

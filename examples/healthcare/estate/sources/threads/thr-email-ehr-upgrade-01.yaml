@@ -1,0 +1,49 @@
+id: thr-email-ehr-upgrade-01
+kind: email
+subject: "RE: Saturday parking lot paving and EHR maintenance window"
+acl: [staff, admin]
+defects:
+  - D-046
+messages:
+  - from: samir@larchmere.example
+    to: [maria@larchmere.example, devon@larchmere.example, lin@larchmere.example]
+    cc: []
+    at: "2026-10-16T14:00:00-07:00"
+    attachments: []
+    body: |
+      Quick note: Main Clinic north lot is being restriped Saturday morning, and EHR maintenance runs 02:00-04:00 AM Sunday Pacific.
+  - from: maria@larchmere.example
+    to: [samir@larchmere.example, devon@larchmere.example, lin@larchmere.example]
+    cc: []
+    at: "2026-10-16T14:11:00-07:00"
+    attachments: []
+    body: |
+      Does that mean the espresso machine vendor can park in the south alley?
+  - from: devon@larchmere.example
+    to: [maria@larchmere.example, samir@larchmere.example, lin@larchmere.example]
+    cc: []
+    at: "2026-10-16T14:19:00-07:00"
+    attachments: []
+    body: |
+      Haha prioritizing the important things! Also who left the blue lunchbox in the breakroom fridge?
+  - from: lin@larchmere.example
+    to: [devon@larchmere.example, maria@larchmere.example, samir@larchmere.example]
+    cc: []
+    at: "2026-10-16T14:25:00-07:00"
+    attachments: []
+    body: |
+      Not mine, mine is green. Are we still doing potluck next Friday?
+  - from: maria@larchmere.example
+    to: [lin@larchmere.example, devon@larchmere.example, samir@larchmere.example]
+    cc: []
+    at: "2026-10-16T14:32:00-07:00"
+    attachments: []
+    body: |
+      Yes, potluck is Friday at 12:30! I'm bringing empanadas.
+  - from: samir@larchmere.example
+    to: [maria@larchmere.example, devon@larchmere.example, lin@larchmere.example]
+    cc: []
+    at: "2026-10-16T15:01:00-07:00"
+    attachments: []
+    body: |
+      Oh, one real operational update buried in here: starting Monday, Eastside Annex same-day slots also release strictly at 8:00 AM Pacific (no more 7:30 AM early holds). Please update reception scripts.

@@ -1,0 +1,11 @@
+CREATE TABLE services (id TEXT PRIMARY KEY, owner TEXT NOT NULL, tier INTEGER NOT NULL, rotation TEXT NOT NULL, queue TEXT NOT NULL, target_ppm INTEGER NOT NULL);
+CREATE TABLE customers (id TEXT PRIMARY KEY, alias TEXT NOT NULL, region TEXT NOT NULL);
+CREATE TABLE changes (id TEXT PRIMARY KEY, service_id TEXT NOT NULL REFERENCES services(id), approved_at TEXT NOT NULL, reviewer TEXT NOT NULL, summary TEXT NOT NULL);
+CREATE TABLE deployments (id TEXT PRIMARY KEY, change_id TEXT NOT NULL REFERENCES changes(id), service_id TEXT NOT NULL REFERENCES services(id), deployed_at TEXT NOT NULL, region TEXT NOT NULL, release TEXT NOT NULL);
+CREATE TABLE incidents (id TEXT PRIMARY KEY, service_id TEXT NOT NULL REFERENCES services(id), customer_id TEXT NOT NULL REFERENCES customers(id), opened_at TEXT NOT NULL, resolved_at TEXT, severity TEXT NOT NULL, region TEXT NOT NULL, summary TEXT NOT NULL);
+CREATE TABLE alerts (id TEXT PRIMARY KEY, incident_id TEXT NOT NULL REFERENCES incidents(id), service_id TEXT NOT NULL REFERENCES services(id), fired_at TEXT NOT NULL, fingerprint TEXT NOT NULL, detail TEXT NOT NULL);
+CREATE TABLE oncall_shifts (id TEXT PRIMARY KEY, service_id TEXT NOT NULL REFERENCES services(id), primary_alias TEXT NOT NULL, starts_at TEXT NOT NULL, ends_at TEXT NOT NULL);
+CREATE TABLE slo_measurements (id TEXT PRIMARY KEY, service_id TEXT NOT NULL REFERENCES services(id), day TEXT NOT NULL, eligible INTEGER NOT NULL CHECK (eligible >= 0), bad INTEGER NOT NULL CHECK (bad >= 0 AND bad <= eligible), complete INTEGER NOT NULL CHECK (complete IN (0, 1)), UNIQUE (service_id, day));
+CREATE VIEW v_open_incidents AS SELECT id, service_id, severity, region, opened_at FROM incidents WHERE resolved_at IS NULL;
+CREATE INDEX incident_correlation ON incidents(service_id, opened_at);
+CREATE INDEX deploy_history ON deployments(service_id, region, deployed_at);

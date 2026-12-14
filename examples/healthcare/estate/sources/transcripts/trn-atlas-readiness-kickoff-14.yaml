@@ -1,0 +1,22 @@
+id: trn-atlas-readiness-kickoff-14
+title: Atlas FDE Data Readiness kickoff with Larchmere leadership
+at: "2026-11-03T09:00:00-08:00"
+acl: [admin, privacy, clinical]
+defects: []
+speakers:
+  - Dr. Elena Kowalski (Medical Director)
+  - Hannah Osei (Privacy Officer)
+  - Samir Haddad (EHR Analyst)
+turns:
+  - speaker: Dr. Elena Kowalski (Medical Director)
+    t: 0
+    text: "Welcome to our Atlas Data Readiness kickoff. Our goal is a live production staff assistant that answers policy and operational questions without burning tokens on stale wiki junk or leaking a single byte of PHI."
+  - speaker: Hannah Osei (Privacy Officer)
+    t: 16
+    text: "My top three non-negotiables: zero PHI in the unstructured KB, strict deny-by-default ACLs across our seven groups so front desk never sees clinical or billing memos, and `ATLAS_TRACE_CONTENT=0` so staff questions never land in logs."
+  - speaker: Samir Haddad (EHR Analyst)
+    t: 34
+    text: "We also need to route structured questions—like open prior auths by payer, denied claims by CARC code, and no-show rates by site—to named parameterised SQL queries in `queries.yaml`, not RAG over messy Excel exports."
+  - speaker: Dr. Elena Kowalski (Medical Director)
+    t: 52
+    text: "And for agent actions, enforce our T0-T4 autonomy tiers: drafting a prior-auth appeal letter is T1, creating an internal work-queue item is T2 with idempotency, submitting to a payer is T3 requiring human approval, and changing any medication order is T4 hard-refused."

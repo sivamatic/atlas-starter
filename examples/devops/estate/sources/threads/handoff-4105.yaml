@@ -1,0 +1,25 @@
+id: handoff-4105
+kind: chat
+channel: deploys
+acl:
+- oncall
+messages:
+- from: identity-primary
+  to: []
+  cc: []
+  at: '2026-12-06T09:15:00Z'
+  body: 'INC-4105: I marked the central release, DEP-6105. Does anyone have the fresh refresh latency sample?'
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-06T09:16:00Z'
+  body: Use the timeline for decisions, not this channel. The release marker is evidence of sequence, not approval to act.
+  attachments: []
+- from: identity-primary
+  to: []
+  cc: []
+  at: '2026-12-06T09:17:00Z'
+  body: A cache miss sent every worker to the same metadata reader. I will add the trace pointer without request contents.
+  attachments: []
+defects: []

@@ -1,0 +1,37 @@
+title: 'Recorded Call: Vulnerable Client Pause After Bereavement (EU)'
+at: '2026-10-22T14:20:00Z'
+acl: advisors-eu
+speakers:
+- Elena Marsh (Advisor)
+- Marguerite Laurent (Client, CUST-00182)
+defects: []
+turns:
+- speaker: Elena Marsh (Advisor)
+  t: 0
+  text: Hello Mrs Laurent, thank you for calling in. Just letting you know our line is recorded as usual.
+- speaker: Marguerite Laurent (Client, CUST-00182)
+  t: 10
+  text: Hello Elena... sorry, I'm a bit scattered today. My husband passed away three weeks ago and the
+    insurance payout just landed — 95,000 euros. My neighbour said I should put it all into an equity
+    fund today before the market goes up.
+- speaker: Elena Marsh (Advisor)
+  t: 31
+  text: Mrs Laurent, I am so sorry for your loss. Please don't feel any pressure at all. Under Corvane
+    Bank's vulnerable customer protection rules, we never rush or complete an investment sale in the same
+    meeting when someone is coping with a recent bereavement.
+- speaker: Marguerite Laurent (Client, CUST-00182)
+  t: 52
+  text: Oh... I thought I had to decide today. Honestly all these fund names are making my head spin.
+- speaker: Elena Marsh (Advisor)
+  t: 63
+  text: There is zero rush — your cash is completely safe in your current account for now. I am going
+    to pause any investment recommendation today, log a care note so we give you extra time, and offer
+    a second meeting next Tuesday. Would you like to bring your daughter or someone you trust?
+- speaker: Marguerite Laurent (Client, CUST-00182)
+  t: 84
+  text: Yes, that would be a huge relief. Let's book Tuesday at 11:00 CET and I'll ask Sophie to join.
+- speaker: Elena Marsh (Advisor)
+  t: 95
+  text: Done. I'll send a short plain-language summary confirming we made no changes today. Take good
+    care.
+id: call-02-vulnerable-bereavement-pause

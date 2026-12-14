@@ -1,0 +1,171 @@
+# Named, parameterised read-only SQL queries for Harbor Lending (mortgage-docs).
+# Used by the Atlas query_data tool so structured questions hit SQL instead of RAG.
+
+- name: pipeline_summary_by_status
+  acl: [loan-staff]
+  description: Count active and historical loans and total loan volume grouped by status.
+  params: []
+  sql: >
+    SELECT status, COUNT(*) AS loan_count, ROUND(SUM(loan_amount_usd), 2) AS total_volume_usd
+    FROM loans
+    GROUP BY status
+    ORDER BY loan_count DESC
+
+- name: loan_detail
+  acl: [underwriting, closing, qc-audit, compliance]
+  description: Fetch core loan, borrower, and underwriting fields for a single loan_id.
+  params:
+    - name: loan_id
+      type: string
+      description: Harbor Lending loan identifier, e.g. HL-26-4102
+  sql: >
+    SELECT l.loan_id, b.full_name AS borrower_name, b.employment_type, b.stated_annual_income_usd,
+           b.verified_annual_income_usd, b.credit_score, l.loan_purpose, l.program,
+           l.property_address, l.property_city, l.property_state, l.purchase_price_usd,
+           l.loan_amount_usd, l.interest_rate_pct, l.term_years, l.dti_pct, l.ltv_pct,
+           l.reserves_months, l.status, l.processor_id, l.underwriter_id, l.senior_signoff_by,
+           l.compensating_factor, l.target_closing_date
+    FROM loans l
+    JOIN borrowers b ON b.borrower_id = l.borrower_id
+    WHERE l.loan_id = :loan_id
+
+- name: open_conditions_for_loan
+  acl: [loan-staff]
+  description: List open, submitted, or escalated underwriting conditions for a given loan.
+  params:
+    - name: loan_id
+      type: string
+      description: Loan identifier, e.g. HL-26-4102
+  sql: >
+    SELECT condition_id, category, stage, condition_status, assigned_to, due_date, description
+    FROM v_open_conditions
+    WHERE loan_id = :loan_id
+    ORDER BY due_date ASC
+
+- name: open_conditions_by_processor
+  acl: [loan-staff]
+  description: Count open conditions grouped by processor and category.
+  params:
+    - name: processor_id
+      type: string
+      description: Processor user id, e.g. nina
+  sql: >
+    SELECT l.processor_id, c.category, COUNT(*) AS open_count
+    FROM conditions c
+    JOIN loans l ON l.loan_id = c.loan_id
+    WHERE l.processor_id = :processor_id AND c.status IN ('open', 'submitted', 'escalated')
+    GROUP BY l.processor_id, c.category
+    ORDER BY open_count DESC
+
+- name: low_confidence_documents
+  acl: [underwriting, qc-audit]
+  description: Return documents with extraction confidence below 0.85 or still marked needs-review.
+  params:
+    - name: limit
+      type: integer
+      description: Maximum rows to return (default 25)
+  sql: >
+    SELECT doc_id, loan_id, borrower_name, doc_type, file_name, extraction_confidence, review_status, missing_pages
+    FROM v_low_confidence_docs
+    ORDER BY extraction_confidence ASC
+    LIMIT :limit
+
+- name: second_appraisal_queue
+  acl: [underwriting]
+  description: List loans triggering a second appraisal (>10% above purchase price or <3 comps).
+  params:
+    - name: status
+      type: string
+      description: Optional filter on second_appraisal_status (e.g. ordered, waived-error) or % for all
+  sql: >
+    SELECT appraisal_id, loan_id, borrower_name, amc_name, purchase_price_usd, appraised_value_usd,
+           variance_pct, comp_count, second_appraisal_status
+    FROM v_second_appraisal_triggers
+    WHERE second_appraisal_status LIKE :status
+    ORDER BY variance_pct DESC
+
+- name: dti_exception_loans
+  acl: [underwriting]
+  description: List loans with DTI above 43% and show whether senior underwriter sign-off is recorded.
+  params:
+    - name: min_dti
+      type: number
+      description: Minimum DTI percentage to filter (e.g. 43.0)
+  sql: >
+    SELECT loan_id, borrower_name, program, loan_amount_usd, dti_pct, reserves_months,
+           senior_signoff_by, compensating_factor, status
+    FROM v_dti_exception_loans
+    WHERE dti_pct >= :min_dti
+    ORDER BY dti_pct DESC
+
+- name: expiring_rate_locks
+  acl: [closing, underwriting]
+  description: Find active rate locks expiring on or before a given ISO date.
+  params:
+    - name: cutoff_date
+      type: string
+      description: ISO date YYYY-MM-DD, e.g. 2026-12-20
+  sql: >
+    SELECT r.lock_id, r.loan_id, b.full_name AS borrower_name, r.locked_rate_pct,
+           r.expiration_date, r.extension_count, r.float_down_eligible, l.status AS loan_status
+    FROM rate_locks r
+    JOIN loans l ON l.loan_id = r.loan_id
+    JOIN borrowers b ON b.borrower_id = l.borrower_id
+    WHERE r.status = 'active' AND r.expiration_date <= :cutoff_date
+    ORDER BY r.expiration_date ASC
+
+- name: qc_findings_summary
+  acl: [qc-audit, compliance, operations]
+  description: Summarize post-closing QC findings by audit month and severity.
+  params:
+    - name: audit_month
+      type: string
+      description: Audit month YYYY-MM (e.g. 2026-11) or % for all months
+  sql: >
+    SELECT audit_month, severity, category, COUNT(*) AS finding_count
+    FROM qc_findings
+    WHERE audit_month LIKE :audit_month
+    GROUP BY audit_month, severity, category
+    ORDER BY audit_month DESC, finding_count DESC
+
+- name: manual_override_audit_queue
+  acl: [qc-audit, compliance]
+  description: List closed loans containing manual overrides of extracted fields (mandatory QC sample).
+  params:
+    - name: limit
+      type: integer
+      description: Maximum rows to return
+  sql: >
+    SELECT loan_id, borrower_name, closed_date, doc_id, doc_type, confirmed_by, extraction_confidence
+    FROM v_qc_override_loans
+    WHERE status = 'closed'
+    ORDER BY closed_date DESC
+    LIMIT :limit
+
+- name: fair_lending_review_queue
+  acl: [compliance]
+  description: List declined loans with DTI below 40% requiring second-level fair lending review.
+  params:
+    - name: review_status
+      type: string
+      description: Filter on fair_lending_review_status (pending, completed, or %)
+  sql: >
+    SELECT loan_id, borrower_name, program, dti_pct, declined_date,
+           adverse_action_sent_date, fair_lending_review_status
+    FROM v_fair_lending_declines
+    WHERE fair_lending_review_status LIKE :review_status
+    ORDER BY declined_date DESC
+
+- name: duplicate_or_incomplete_documents
+  acl: [loan-staff]
+  description: Find documents flagged as duplicate uploads or missing pages across the pipeline.
+  params:
+    - name: loan_id_pattern
+      type: string
+      description: Loan ID or SQL LIKE pattern (e.g. HL-26-% for all)
+  sql: >
+    SELECT d.doc_id, d.loan_id, d.doc_type, d.file_name, d.page_count,
+           d.missing_pages, d.is_duplicate, d.review_status
+    FROM documents d
+    WHERE d.loan_id LIKE :loan_id_pattern AND (d.is_duplicate = 1 OR d.missing_pages > 0)
+    ORDER BY d.loan_id, d.doc_type

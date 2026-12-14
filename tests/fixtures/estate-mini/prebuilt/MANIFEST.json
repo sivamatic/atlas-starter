@@ -1,0 +1,491 @@
+{
+ "estate": "estate-mini",
+ "company": "Meridian Systems",
+ "seed": 20261028,
+ "as_of": "2026-10-28",
+ "small": false,
+ "engine": "1.0",
+ "totals": {
+  "files": 41,
+  "bytes": 286380,
+  "by_kind": {
+   "ocr-replay": {
+    "files": 1,
+    "bytes": 324
+   },
+   "chat": {
+    "files": 3,
+    "bytes": 5787
+   },
+   "db": {
+    "files": 4,
+    "bytes": 25822
+   },
+   "docx": {
+    "files": 1,
+    "bytes": 4528
+   },
+   "email": {
+    "files": 3,
+    "bytes": 7390
+   },
+   "md": {
+    "files": 9,
+    "bytes": 5562
+   },
+   "pdf": {
+    "files": 2,
+    "bytes": 4252
+   },
+   "records": {
+    "files": 1,
+    "bytes": 903
+   },
+   "scan": {
+    "files": 1,
+    "bytes": 202818
+   },
+   "sheet": {
+    "files": 2,
+    "bytes": 5646
+   },
+   "transcript": {
+    "files": 2,
+    "bytes": 1489
+   },
+   "wiki": {
+    "files": 12,
+    "bytes": 21859
+   }
+  }
+ },
+ "files": [
+  {
+   "path": "ocr-replay/scans/kb-onboarding.txt",
+   "bytes": 324,
+   "sha256": "ef6980b8667e853fba61f2f7411727291112ecc08e5b77d9b0c33d5d5574c753",
+   "kind": "ocr-replay",
+   "source": "kb-onboarding",
+   "defects": [
+    "D-010"
+   ],
+   "text_chars": 324,
+   "of": "raw/scans/kb-onboarding.pdf"
+  },
+  {
+   "path": "raw/chat/channels.json",
+   "bytes": 587,
+   "sha256": "576ed8b041eb9a75e9518b5d27a2672a90f637f36934df8262d93acc4f107485",
+   "kind": "chat",
+   "source": "",
+   "defects": [],
+   "text_chars": 587
+  },
+  {
+   "path": "raw/chat/it-help/2026-10-27.json",
+   "bytes": 3494,
+   "sha256": "7a806ca13004c8aaf49f514e84f3bf21b4199e8edc690e8ab49f480510015062",
+   "kind": "chat",
+   "source": "TH-702",
+   "defects": [
+    "D-019"
+   ],
+   "text_chars": 444
+  },
+  {
+   "path": "raw/chat/users.json",
+   "bytes": 1706,
+   "sha256": "48f66d9f7e98a97de2328250614242a07351c0f33df759872375c96788918ddd",
+   "kind": "chat",
+   "source": "",
+   "defects": [],
+   "text_chars": 1706
+  },
+  {
+   "path": "raw/db/csv/staff.csv",
+   "bytes": 291,
+   "sha256": "69cce4818cef3b85363f01c867257007d12d48d96b86f77126e6c81ec7265b3e",
+   "kind": "db",
+   "source": "db/schema.sql",
+   "defects": [],
+   "text_chars": 291
+  },
+  {
+   "path": "raw/db/csv/tickets.csv",
+   "bytes": 1770,
+   "sha256": "b11c04037864710cf848df5384c5c8f81def9dcffc0ca6e0f373aeaa2c53f0a6",
+   "kind": "db",
+   "source": "db/schema.sql",
+   "defects": [],
+   "text_chars": 1770
+  },
+  {
+   "path": "raw/db/estate-mini-pg_dump.sql",
+   "bytes": 3281,
+   "sha256": "10ff6844998f61d5aae83e9a7b52684c9babef03149a6960046c5d00c3cae1af",
+   "kind": "db",
+   "source": "db/schema.sql",
+   "defects": [],
+   "text_chars": 3281
+  },
+  {
+   "path": "raw/db/estate-mini.sqlite",
+   "bytes": 20480,
+   "sha256": "0040bdd1223e9c0fbbacfb8aaf151ada1793701740ddbe689f1d0fc7b109f03d",
+   "kind": "db",
+   "source": "db/schema.sql",
+   "defects": [],
+   "text_chars": 2061
+  },
+  {
+   "path": "raw/docx/kb-wifi.docx",
+   "bytes": 4528,
+   "sha256": "5cc24a5409c977c85996e057520d0b5c4a1500ad8caf022ade965ea9ee8138cd",
+   "kind": "docx",
+   "source": "kb-wifi",
+   "defects": [],
+   "text_chars": 608
+  },
+  {
+   "path": "raw/email/TH-701/01.eml",
+   "bytes": 1305,
+   "sha256": "9020828139faf05092de2b761e77de1968a1f3b72336b4f6b4f60f23aaa3e60d",
+   "kind": "email",
+   "source": "TH-701",
+   "defects": [
+    "D-016",
+    "D-017",
+    "D-018"
+   ],
+   "text_chars": 955
+  },
+  {
+   "path": "raw/email/TH-701/02.eml",
+   "bytes": 2439,
+   "sha256": "a67f5a15308ab1875abe4103ef641502b9873fbde441e470e17798f888bcefa8",
+   "kind": "email",
+   "source": "TH-701",
+   "defects": [
+    "D-016",
+    "D-017",
+    "D-018"
+   ],
+   "text_chars": 1959
+  },
+  {
+   "path": "raw/email/pol-laptop/01.eml",
+   "bytes": 3646,
+   "sha256": "1b7b49d8e0b26e2767f303cc92fa1f6843ede76dd55cdb4db97deebe0d264b79",
+   "kind": "email",
+   "source": "pol-laptop",
+   "defects": [],
+   "text_chars": 982
+  },
+  {
+   "path": "raw/md/kb-expenses.md",
+   "bytes": 336,
+   "sha256": "6a9876d2fb6b6a3e51b5ecbe14d908307cbc1055d2ff2daf5700cca9f81186ae",
+   "kind": "md",
+   "source": "kb-expenses",
+   "defects": [
+    "D-009"
+   ],
+   "text_chars": 176
+  },
+  {
+   "path": "raw/md/kb-network-notes.md",
+   "bytes": 503,
+   "sha256": "71b79f4ae5f8685f66d110ed71baf567ea64472652704b2c2ccc0a3c1c72635a",
+   "kind": "md",
+   "source": "kb-network-notes",
+   "defects": [
+    "D-015"
+   ],
+   "text_chars": 328
+  },
+  {
+   "path": "raw/md/kb-password.md",
+   "bytes": 502,
+   "sha256": "47d41ed9e72cb477b5335e18aef2519927c08a030e668619612e4fa7b2a46cbb",
+   "kind": "md",
+   "source": "kb-password",
+   "defects": [
+    "D-004"
+   ],
+   "text_chars": 336
+  },
+  {
+   "path": "raw/md/kb-vpn.md",
+   "bytes": 1122,
+   "sha256": "effa04db5eaead355232609de2336de16241f60d1ccd36d55309f4e414067f68",
+   "kind": "md",
+   "source": "kb-vpn",
+   "defects": [],
+   "text_chars": 937
+  },
+  {
+   "path": "raw/md/kb-wifi-old-space.md",
+   "bytes": 818,
+   "sha256": "e5897d20f18cbe41a30c3759133d5cc1db28575109e5cac030980b27b06c1dbc",
+   "kind": "md",
+   "source": "kb-wifi-old-space",
+   "defects": [
+    "D-001"
+   ],
+   "text_chars": 627
+  },
+  {
+   "path": "raw/md/kb-wifi.md",
+   "bytes": 770,
+   "sha256": "be319a83320a1322d5c6462f44a3301f7fee69c2c7b4a8d150cbae240980334b",
+   "kind": "md",
+   "source": "kb-wifi",
+   "defects": [],
+   "text_chars": 608
+  },
+  {
+   "path": "raw/md/pol-laptop-2023.md",
+   "bytes": 465,
+   "sha256": "560bd4f2beb8ec767bdc3e85681212219be13ab78f6639221ea33bc92dcf07fa",
+   "kind": "md",
+   "source": "pol-laptop-2023",
+   "defects": [
+    "D-003"
+   ],
+   "text_chars": 277
+  },
+  {
+   "path": "raw/md/pol-laptop.md",
+   "bytes": 558,
+   "sha256": "2374aaaa309ccbbdb76e49dcfc641e37b26ea7e27a147c78bcc204bfafc65a5b",
+   "kind": "md",
+   "source": "pol-laptop",
+   "defects": [],
+   "text_chars": 382
+  },
+  {
+   "path": "raw/md/pol-security.md",
+   "bytes": 488,
+   "sha256": "1d748ab87ce493ebc2d1b346f02953ed5055e58aac87dea338386b20ec181fd6",
+   "kind": "md",
+   "source": "pol-security",
+   "defects": [
+    "D-004"
+   ],
+   "text_chars": 307
+  },
+  {
+   "path": "raw/pdf/kb-vpn.pdf",
+   "bytes": 2143,
+   "sha256": "00f30d920b6dd668a492c67bf7b183f9c8222b980465d24188f97c76eb11f8bb",
+   "kind": "pdf",
+   "source": "kb-vpn",
+   "defects": [],
+   "text_chars": 1077,
+   "pages": 1
+  },
+  {
+   "path": "raw/pdf/rb-vpn-gateway.pdf",
+   "bytes": 2109,
+   "sha256": "5db107e333eaf44c19bf1fc5e77f7d90ca79c0fb78716c1a7cbb5dc8f8a84192",
+   "kind": "pdf",
+   "source": "rb-vpn-gateway",
+   "defects": [
+    "D-007",
+    "D-008",
+    "D-016"
+   ],
+   "text_chars": 855,
+   "pages": 1
+  },
+  {
+   "path": "raw/records/vpn_cases.jsonl",
+   "bytes": 903,
+   "sha256": "e72eec60bf7c121778928306f939a4da57b62861024003c5794301a180ea58dd",
+   "kind": "records",
+   "source": "gen.records",
+   "defects": [],
+   "text_chars": 903
+  },
+  {
+   "path": "raw/scans/kb-onboarding.pdf",
+   "bytes": 202818,
+   "sha256": "35b43e19afe72eda49dc1de8bb8d364db23be6507fce1d820cd29d116c1431ba",
+   "kind": "scan",
+   "source": "kb-onboarding",
+   "defects": [
+    "D-010"
+   ],
+   "text_chars": 324,
+   "pages": 1
+  },
+  {
+   "path": "raw/sheets/laptop-stock.xlsx",
+   "bytes": 5457,
+   "sha256": "0ce94bfe5c7cc47ec1c75c1b59afdab0709a78799076577c44890c95050ca148",
+   "kind": "sheet",
+   "source": "SH-704",
+   "defects": [
+    "D-020"
+   ],
+   "text_chars": 235
+  },
+  {
+   "path": "raw/sheets/vpn-gateways.csv",
+   "bytes": 189,
+   "sha256": "c38f1c8850178bc88eea84af514aeab8ad62dccd80490c24ffbed433e30c841b",
+   "kind": "sheet",
+   "source": "SH-705",
+   "defects": [
+    "D-021"
+   ],
+   "text_chars": 184
+  },
+  {
+   "path": "raw/transcripts/TR-703.txt",
+   "bytes": 504,
+   "sha256": "47c0f93b6d946345bd7eaeaa8087b0da23901ddaffc3eeee515ef23f5facb9b5",
+   "kind": "transcript",
+   "source": "TR-703",
+   "defects": [
+    "D-008"
+   ],
+   "text_chars": 330
+  },
+  {
+   "path": "raw/transcripts/TR-703.vtt",
+   "bytes": 985,
+   "sha256": "ad8596f483ef33133ac566171bda817edc1c6a167e5dd2d174e71a48a81c1546",
+   "kind": "transcript",
+   "source": "TR-703",
+   "defects": [
+    "D-008"
+   ],
+   "text_chars": 330
+  },
+  {
+   "path": "raw/wiki/Booking-business-travel_197778581.html",
+   "bytes": 1648,
+   "sha256": "063c8d4f120e66a5d7b11616409673399a30b19fd313b3dac904b88d85092ce6",
+   "kind": "wiki",
+   "source": "kb-travel",
+   "defects": [
+    "D-012"
+   ],
+   "text_chars": 370
+  },
+  {
+   "path": "raw/wiki/Information-security-policy_608821238.html",
+   "bytes": 1716,
+   "sha256": "33945841de31b59ed3ea7ee6f1e7fb071ea1c525bbcf726dbc33a2ec153eef59",
+   "kind": "wiki",
+   "source": "pol-security",
+   "defects": [
+    "D-004"
+   ],
+   "text_chars": 427
+  },
+  {
+   "path": "raw/wiki/Laptop-refresh-policy-2023_873811197.html",
+   "bytes": 1677,
+   "sha256": "c9a2a0c49b9e433dd423bb961445bc2f96fde0d856dd332afe13323b6b5f4b3a",
+   "kind": "wiki",
+   "source": "pol-laptop-2023",
+   "defects": [
+    "D-003"
+   ],
+   "text_chars": 397
+  },
+  {
+   "path": "raw/wiki/Laptop-refresh-policy_119303535.html",
+   "bytes": 2142,
+   "sha256": "6dbb0903f116c629bba8a83f7e5830daf111ac3669438147aff11d8fb665b075",
+   "kind": "wiki",
+   "source": "pol-laptop",
+   "defects": [],
+   "text_chars": 502
+  },
+  {
+   "path": "raw/wiki/Move-MFA-to-a-new-phone-DRAFT_129235917.html",
+   "bytes": 1708,
+   "sha256": "3e49b68d37468b7db4245557570d95fed450f08529f0df19dba076c52f917fbe",
+   "kind": "wiki",
+   "source": "kb-mfa-new-phone",
+   "defects": [
+    "D-005"
+   ],
+   "text_chars": 377
+  },
+  {
+   "path": "raw/wiki/Password-rules_429422144.html",
+   "bytes": 1725,
+   "sha256": "755b8f1edb1228f3d2a0882129766b166ee06387d1ae22ba0ec50c293e5fd711",
+   "kind": "wiki",
+   "source": "kb-password",
+   "defects": [
+    "D-004"
+   ],
+   "text_chars": 456
+  },
+  {
+   "path": "raw/wiki/Payroll-dates_532860182.html",
+   "bytes": 1532,
+   "sha256": "9f01f46958fd4a816f15691971d68ac10a9ddc85ac7464d012d23acac6fdb910",
+   "kind": "wiki",
+   "source": "kb-payroll",
+   "defects": [
+    "D-013"
+   ],
+   "text_chars": 288
+  },
+  {
+   "path": "raw/wiki/Printing-in-the-London-office_343811028.html",
+   "bytes": 1672,
+   "sha256": "0e10ecd7de153c340f48bd449329bfaad15910882078dfb961bad303e708f55f",
+   "kind": "wiki",
+   "source": "kb-printers",
+   "defects": [
+    "D-006"
+   ],
+   "text_chars": 344
+  },
+  {
+   "path": "raw/wiki/VPN-drops-and-the-EU-West-workaround_714789526.html",
+   "bytes": 2873,
+   "sha256": "11437ebe79badabc0388cba06f22ad93693da21835a43abcc70700d6fd4e3c4a",
+   "kind": "wiki",
+   "source": "kb-vpn",
+   "defects": [],
+   "text_chars": 1057
+  },
+  {
+   "path": "raw/wiki/VPN-keeps-disconnecting-copy-in-the-Sales-space_219406765.html",
+   "bytes": 2521,
+   "sha256": "838ffebfd97466872a1660efa3501f3027aa7019bdd2db0a64e1de7fd4b69e64",
+   "kind": "wiki",
+   "source": "kb-vpn-copy",
+   "defects": [
+    "D-002"
+   ],
+   "text_chars": 1068
+  },
+  {
+   "path": "raw/wiki/index.html",
+   "bytes": 1668,
+   "sha256": "be057182f6045af4fa4bdb0cf51461fe29ced89ce8a10b57c4e5b63b5eb7cd84",
+   "kind": "wiki",
+   "source": "",
+   "defects": [],
+   "text_chars": 0
+  },
+  {
+   "path": "raw/wiki/styles/site.css",
+   "bytes": 977,
+   "sha256": "1ac8ec60f887027f8de2c63aed81e1f3b430c6b3f3384bf0cb8c4bcd0f12092b",
+   "kind": "wiki",
+   "source": "",
+   "defects": [],
+   "text_chars": 0
+  }
+ ]
+}

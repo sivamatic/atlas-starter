@@ -1,0 +1,36 @@
+id: bank-reject
+kind: email
+channel: controls-private
+subject: Returned transfer notice
+acl:
+- finance-controls
+messages:
+- from: ap@vendors.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-28T09:12:00Z'
+  body: Treasury received a return notice with instructions to use a different destination.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - ap@vendors.example
+  cc: []
+  at: '2026-11-28T10:12:00Z'
+  body: Link the return to the original payment and verify with treasury. Do not take new account details from the notice.
+  attachments: []
+- from: ap@vendors.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-28T11:12:00Z'
+  body: The controls reviewer retained the original return message in the restricted queue.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - ap@vendors.example
+  cc: []
+  at: '2026-11-28T12:12:00Z'
+  body: Existing master is unchanged. No replacement payment is approved.
+  attachments: []
+defects: []

@@ -1,0 +1,103 @@
+id: fee-schedule-global
+file: fee_schedule_global.xlsx
+acl: advisors-all
+messy:
+- mixed-units
+- notes-in-cells
+defects:
+- D-033
+sheets:
+- name: Global_Fees
+  header_rows:
+  - - Service
+    - Segment
+    - Region
+    - Fee Value (Mixed Units)
+    - Billing Frequency
+    - Authoritative Source
+  columns:
+  - service
+  - segment
+  - region
+  - fee_raw
+  - frequency
+  - source_doc
+  rows:
+  - - Corvane Everyday Monthly Fee
+    - Retail
+    - EU
+    - 4.00 EUR
+    - Monthly
+    - current-account-terms
+  - - Corvane Plus Monthly Fee
+    - Affluent
+    - EU
+    - 12.00 EUR
+    - Monthly
+    - current-account-terms
+  - - Outbound SWIFT Wire (Online)
+    - Retail
+    - EU
+    - 25.00 EUR
+    - Per wire
+    - fx-transfers-fees
+  - - Outbound SWIFT Wire (Online)
+    - Retail
+    - APAC
+    - 35.00 SGD
+    - Per wire
+    - fx-transfers-fees
+  - - Outbound SWIFT Wire (Advisor)
+    - Retail
+    - EU
+    - 40.00 EUR
+    - Per wire
+    - fx-transfers-fees
+  - - Outbound SWIFT Wire (USD Desk)
+    - Affluent
+    - ALL
+    - 28.00 USD
+    - Per wire
+    - fx-transfers-fees
+  - - Wire Recall / Trace Fee
+    - Retail
+    - EU
+    - 35.00 EUR
+    - Per request
+    - fx-transfers-fees
+  - - FX Spread (<=25k Major Pairs)
+    - Retail
+    - ALL
+    - 65 bps
+    - Per conversion
+    - fx-transfers-fees
+  - - FX Spread (25k-100k Major Pairs)
+    - Affluent
+    - ALL
+    - 0.45%
+    - Per conversion
+    - fx-transfers-fees
+  - - FX Spread (>100k Major Pairs)
+    - Affluent
+    - ALL
+    - 25 bps
+    - Per conversion
+    - fx-transfers-fees
+  - - Platinum Credit Annual Fee
+    - Retail
+    - EU
+    - 140 EUR
+    - Annual
+    - debit-credit-cards
+  - - Platinum Credit Annual Fee (UK Expat)
+    - Retail
+    - EU
+    - 120 GBP
+    - Annual
+    - debit-credit-cards
+  - - Paper Statement Fee
+    - Retail
+    - EU
+    - 2.50 EUR (waived vulnerable)
+    - Monthly
+    - current-account-terms

@@ -1,0 +1,13 @@
+id: call-dublin-wifi
+acl: "it-staff, service-desk"
+title: Dublin floor 2 Wi-Fi during the bridge
+at: "2026-10-27T09:10:00Z"
+speakers: [Luis Ortega, Tom Brennan]
+defects: []
+turns:
+  - {speaker: Tom Brennan, t: 0, text: "I am in Dublin. Meridian-Corp rejects a password that just worked on VPN."}
+  - {speaker: Luis Ortega, t: 10, text: "That is the cache, not the gateway. Forget the network and join again. Sign out of Windows first if the password changed."}
+  - {speaker: Tom Brennan, t: 18, text: "It did not change. I will forget and join."}
+  - {speaker: Luis Ortega, t: 27, text: "If it still fails, you are on the bridge Wi-Fi and I do not want a controller reboot while the bridge laptops are on it."}
+  - {speaker: Tom Brennan, t: 34, text: "Joined. It was the cache. Sorry for the noise."}
+  - {speaker: Luis Ortega, t: 42, text: "Ticket INC-2202. Response was late because the desk is on the VPN incident. I will mark that honestly."}

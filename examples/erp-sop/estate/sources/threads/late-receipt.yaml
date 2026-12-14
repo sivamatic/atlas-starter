@@ -1,0 +1,36 @@
+id: late-receipt
+kind: email
+channel: dock-handoff
+subject: Dock paperwork landed after shift
+acl:
+- warehouse
+messages:
+- from: tom@northwind.example
+  to:
+  - dock@northwind.example
+  cc: []
+  at: '2026-11-09T09:12:00Z'
+  body: Dispatch brought the signed note back after the dock office closed. The gate stamp shows the truck arrived today.
+  attachments: []
+- from: dock@northwind.example
+  to:
+  - tom@northwind.example
+  cc: []
+  at: '2026-11-09T10:12:00Z'
+  body: Use the actual arrival count and keep the original timestamp. Do not change the date to tomorrow for convenience.
+  attachments: []
+- from: tom@northwind.example
+  to:
+  - dock@northwind.example
+  cc: []
+  at: '2026-11-09T11:12:00Z'
+  body: The clerk found two pallets with the same supplier label. Each has a separate line on the delivery note.
+  attachments: []
+- from: dock@northwind.example
+  to:
+  - tom@northwind.example
+  cc: []
+  at: '2026-11-09T12:12:00Z'
+  body: Add both physical counts to the receiving evidence.
+  attachments: []
+defects: []

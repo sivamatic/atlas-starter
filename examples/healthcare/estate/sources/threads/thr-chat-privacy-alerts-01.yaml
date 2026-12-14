@@ -1,0 +1,15 @@
+id: thr-chat-privacy-alerts-01
+kind: chat
+channel: "#privacy-alerts"
+acl: [privacy, admin]
+defects: []
+messages:
+  - from: hannah
+    at: "2026-10-29T10:15:00-07:00"
+    body: "Monthly ACL audit complete: flagged 3 mislabelled documents (`pol-lab-results-summary-card`, `memo-payer-audit-settlement-2026`, `runbook-btg-audit-review`) where `staff` was accidentally left in the ACL."
+  - from: samir
+    at: "2026-10-29T10:22:00-07:00"
+    body: "Adding an automated owner-to-ACL lint rule in the Atlas ingest pipeline so clinical-governance, billing, and privacy-office docs can never default to `staff`."
+  - from: elena
+    at: "2026-10-29T10:28:00-07:00"
+    body: "Great catch — minimum necessary must be enforced both at source and at ingest."

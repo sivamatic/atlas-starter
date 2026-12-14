@@ -1,0 +1,15 @@
+kind: email
+subject: Monday Deposit Rates Published — 19 Oct 2026 (Fixed Saver 3.65% AER)
+acl: advisors-all
+defects: []
+messages:
+- from: treasury@corvane.example
+  to:
+  - advisors-all@corvane.example
+  cc: []
+  at: '2026-10-19T07:00:00Z'
+  attachments:
+  - memo-q4-rate-change
+  body: Effective 08:00 CET today, Fixed Saver 12M EUR moves from 3.40% to 3.65% AER, and 60-Day Notice
+    Saver EUR moves to 3.15% AER. Existing Fixed Saver balances stay at their contracted rate.
+id: thread-12-monday-rates-update

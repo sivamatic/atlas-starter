@@ -1,0 +1,11 @@
+id: SH-705
+file: vpn-gateways.csv
+messy: [bom, encoding-mojibake]
+defects: [D-021]
+sheets:
+  - name: gateways
+    columns: [gateway, region, city, firmware, max_sessions, status]
+    rows:
+      - [vpn-euw-01, EU-West, Lisboa, 6.2.11, 1200, ok]
+      - [vpn-euw-02, EU-West, Zürich, 6.2.14, 1200, degraded]
+      - [vpn-use-01, US-East, Ashburn, 6.2.11, 2500, ok]

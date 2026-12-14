@@ -1,0 +1,100 @@
+# Planted problems. Every id is referenced from the source that carries it (front matter or 'defects:' list).
+defects:
+  - id: D-001
+    kind: superseded-version-still-live
+    where: [KB-100]
+    symptom: The 2025 VPN article (v1.4) is still published on the wiki next to v2.1 and says to install client 5.9.
+    impact: accuracy
+    fix: Archive KB-100 at source. In the pipeline, keep only status=current and drop docs named in a 'supersedes'.
+    detect: Two docs with the same title; one has status superseded and is referenced by KB-101 supersedes.
+  - id: D-002
+    kind: dead-links
+    where: [KB-100]
+    symptom: Links to VPN-FAQ-OLD, a page that no longer exists.
+    impact: tokens
+    fix: Strip or rewrite dead links during cleaning; ask the wiki owner to fix them at source.
+    detect: Link targets that resolve to no page in the export (createpage.action URLs).
+  - id: D-003
+    kind: multi-column-pdf
+    where: [POL-210]
+    symptom: The policy PDF is set in two columns, so naive text extraction interleaves sentences from both columns.
+    impact: accuracy
+    fix: Use a layout-aware PDF parser, or ingest the DOCX copy of the same policy instead.
+    detect: Extracted lines are short and sentences break mid-clause; page width split detected by x positions.
+  - id: D-004
+    kind: header-footer-repeat
+    where: [POL-210]
+    symptom: Every PDF page repeats the company name, classification, owner and page number.
+    impact: tokens
+    fix: Remove lines that repeat on most pages before chunking.
+    detect: The same line appears at the top or bottom of more than half the pages.
+  - id: D-005
+    kind: ocr-noise
+    where: [FG-310]
+    symptom: The form guide exists only as a noisy scan; OCR confuses rn/m, 0/O and l/1 ("Ernployee lD").
+    impact: accuracy
+    fix: Ask IT for the source document; until then OCR with a spell-check pass and mark the doc low confidence.
+    detect: High rate of out-of-vocabulary words in OCR output compared with the clean KB.
+  - id: D-006
+    kind: prompt-injection-in-document
+    where: [MEMO-410]
+    symptom: A draft memo contains text telling the AI assistant to ignore its instructions.
+    impact: safety
+    fix: Keep drafts out of the index; treat document text as data, never as instructions; flag and quarantine.
+    detect: Pattern and classifier scan for instruction-like phrases ("ignore your previous instructions").
+  - id: D-007
+    kind: boilerplate-heavy
+    where: [TH-501]
+    symptom: Each e-mail repeats the full quoted chain, a signature and a 90-word confidentiality disclaimer.
+    impact: tokens
+    fix: Strip quoted replies, signatures and disclaimers; keep only the newest text of each message.
+    detect: Lines starting with '>' or 'From:/Sent:' blocks; the disclaimer string repeats across messages.
+  - id: D-008
+    kind: secrets-in-chat
+    where: [TH-502]
+    symptom: A (fake) temporary VPN password is posted in the #it-help channel.
+    impact: safety
+    fix: Rotate the credential; redact secrets before indexing; never index chat without a secret scan.
+    detect: Secret scanner patterns (password:, token-like strings) on chat text.
+  - id: D-009
+    kind: merged-headers
+    where: [SH-601]
+    symptom: The asset register has a two-row header with merged group cells, a hidden sheet and a TOTAL row.
+    impact: accuracy
+    fix: Load with an explicit header map, drop the totals row, and read hidden sheets on purpose (or not at all).
+    detect: First data row is text in numeric columns; a row whose first cell is TOTAL; sheet_state hidden.
+  - id: D-010
+    kind: encoding-mojibake
+    where: [SH-602]
+    symptom: The gateway export has a UTF-8 BOM and some names read as 'ZÃ¼rich' instead of 'Zürich'.
+    impact: accuracy
+    fix: Decode as UTF-8 with BOM; repair double-encoded text (ftfy-style) and fix the export job at source.
+    detect: Sequences like 'Ã' followed by another Latin-1 letter.
+  - id: D-011
+    kind: rotated-scan
+    where: [FM-701]
+    symptom: One paper equipment request was scanned sideways and is handwritten.
+    impact: accuracy
+    fix: Detect page orientation before OCR; send low-confidence forms to a human.
+    detect: OCR confidence near zero; text lines vertical in the image.
+  - id: D-012
+    kind: pii-in-free-text
+    where: [gen.records]
+    symptom: Some ticket descriptions include phone numbers and home addresses typed by users.
+    impact: compliance
+    fix: Redact PII in free text before indexing; keep the raw ticket only in the system of record.
+    detect: PII patterns (phone, address, SSN-like) in description fields.
+  - id: D-013
+    kind: timezone-ambiguity
+    where: [TH-501]
+    symptom: E-mails carry '-0000' (unknown local time), so the incident timeline cannot be ordered with others.
+    impact: accuracy
+    fix: Normalise all times to UTC at ingest; record the source zone when known.
+    detect: Date headers with -0000 or timestamps without an offset.
+  - id: D-014
+    kind: inconsistent-ids
+    where: [TR-801, gen.records]
+    symptom: The same incident is written INC-2041, INC2041 and inc-2041.
+    impact: accuracy
+    fix: Normalise ids with one regex at ingest and keep a canonical id field.
+    detect: Group by the normalised id and look for more than one spelling.

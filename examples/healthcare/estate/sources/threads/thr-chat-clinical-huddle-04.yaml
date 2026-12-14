@@ -1,0 +1,15 @@
+id: thr-chat-clinical-huddle-04
+kind: chat
+channel: "#clinical-huddle"
+acl: [clinical]
+defects: []
+messages:
+  - from: lin
+    at: "2026-11-02T11:30:00-08:00"
+    body: "Question on behavioural health warm handoffs: if a patient scores PHQ-9 = 16 with negative Q9, do we still page Integrated Behavioural Health?"
+  - from: okoye
+    at: "2026-11-02T11:33:00-08:00"
+    body: "Yes — any PHQ-9 >= 15 OR any positive Q9 triggers a same-day 15-minute warm handoff in a private exam room (`sop-behavioural-health-warm-handoff`). Main Clinic ext. 4410, Eastside 4420."
+  - from: lin
+    at: "2026-11-02T11:35:00-08:00"
+    body: "Paging ext. 4410 now, thank you!"

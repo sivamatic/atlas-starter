@@ -1,0 +1,23 @@
+# A small estate for the ingest tests: every problem the pipeline must catch, in as few files as possible.
+# The committed build is in prebuilt\ (made by: python tools\estate.py build tests\fixtures\estate-mini --out
+# tests\fixtures\estate-mini\prebuilt), so the tests need no build step. Rebuild it after you change a source.
+name: mini
+fixture: true
+company: Meridian Systems
+domain: IT helpdesk
+email_domain: meridian.example
+story: |
+  Meridian Systems (fictional) answers staff IT questions from a wiki, a shared mailbox, chat and a ticket
+  database. In late October 2026 the EU-West VPN gateway started dropping sessions (INC-2041). This estate is a
+  tiny slice of that mess, built so that every ingest step has something to do.
+seed: 20261028
+as_of: 2026-10-28
+personas:
+  - {id: priya, name: Priya Nair, role: Field sales engineer, groups: [all-staff]}
+  - {id: jo, name: Jo Alvarez, role: Network engineer, groups: [all-staff, it-staff, it-network]}
+  - {id: chris, name: Chris Okonkwo, role: Network lead, groups: [all-staff, it-staff, it-network]}
+  - {id: marcus, name: Marcus Lee, role: Accountant, groups: [all-staff, finance]}
+  - {id: dana, name: Dana Okafor, role: HR operations, groups: [all-staff, hr]}
+  - {id: sam, name: Sam Reyes, role: Contractor (not yet onboarded), groups: []}
+targets: {docs: 16, threads: 2, transcripts: 1, workbooks: 1, forms: 0, db_rows: 40, records: 0}
+acl_groups: [all-staff, it-staff, it-network, finance, hr]

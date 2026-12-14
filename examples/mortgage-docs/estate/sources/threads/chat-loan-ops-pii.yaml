@@ -1,0 +1,21 @@
+id: chat-loan-ops-pii
+kind: chat
+acl:
+- loan-staff
+- operations
+channel: '#loan-ops'
+defects:
+- D-032
+messages:
+- from: nina
+  to: []
+  cc: []
+  at: '2026-11-18T17:02:00Z'
+  attachments: []
+  body: Hey team, can someone check why credit pull failed on HL-26-4102? I typed SSN 900-44-2189 and DOB 1989-07-14.
+- from: devon
+  to: []
+  cc: []
+  at: '2026-11-18T17:04:00Z'
+  attachments: []
+  body: 'Nina please delete that SSN from Slack! Use only loan_id HL-26-4102 in #loan-ops. I''ll check the bureau gateway.'

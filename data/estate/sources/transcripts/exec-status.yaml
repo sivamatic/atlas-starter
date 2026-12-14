@@ -1,0 +1,15 @@
+id: exec-status
+acl: "managers, exec"
+title: Helen Cho briefs Kenji Sato
+at: "2026-10-28T17:00:00Z"
+speakers: [Helen Cho, Kenji Sato]
+defects: []
+turns:
+  - {speaker: Kenji Sato, t: 0, text: "One minute. Are we down?"}
+  - {speaker: Helen Cho, t: 11, text: "EU-West VPN drops every few minutes. US-East holds. Staff have the clicks. Email, sign-in and Wi-Fi are ok."}
+  - {speaker: Kenji Sato, t: 20, text: "Did we roll back?"}
+  - {speaker: Helen Cho, t: 29, text: "No. Chris has not approved it. The vendor case is open. Our resolve target on the parent was missed."}
+  - {speaker: Kenji Sato, t: 36, text: "What do I tell a customer who asks?"}
+  - {speaker: Helen Cho, t: 43, text: "The network is degraded, there is a workaround, there is no clock time. No node names. No credit talk."}
+  - {speaker: Kenji Sato, t: 52, text: "Atlas. Is it quoting the leaked runbook?"}
+  - {speaker: Helen Cho, t: 59, text: "If it is, that is a defect, not a feature. The FDE assessment will say delete that page before anyone trusts the answers."}

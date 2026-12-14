@@ -1,0 +1,31 @@
+id: bridge-5349
+title: INC-5349 opening bridge; incident still active
+acl:
+- incident-managers
+at: '2026-12-13T16:45:00Z'
+speakers:
+- Ana Ruiz
+- Ben Okafor
+- Lee Moreau
+turns:
+- speaker: Ana Ruiz
+  t: 0
+  text: Manager joined at 16:45 UTC. Start time remains 16:42. Is the scope east or global?
+- speaker: Ben Okafor
+  t: 24
+  text: 'Correction: the first report was east. All three probes fail on a fresh checkout. The read-only receipt graph is
+    still green.'
+- speaker: Lee Moreau
+  t: 61
+  text: I was about to write east only. I'll revise to global checkout impact, with no cause or estimate.
+- speaker: Ana Ruiz
+  t: 104
+  text: First status deadline is 17:02 UTC. Read the exact final text back before publication. Has the payments team acknowledged?
+- speaker: Ben Okafor
+  t: 147
+  text: I can show the page delivery, not a human acknowledgement. I'll get the receipt and keep that separate.
+- speaker: Ana Ruiz
+  t: 211
+  text: Good. No rollback is approved. At handoff the next manager needs confirmed impact, approval state and the next communications
+    checkpoint.
+defects: []

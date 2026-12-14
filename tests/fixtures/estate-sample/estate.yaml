@@ -1,0 +1,24 @@
+# A tiny estate that shows every source type the engine understands. It is a test fixture and the worked
+# example for ESTATE.md, so keep it short and keep every file valid.
+name: sample
+fixture: true   # skip volume targets (this is a test fixture, not a course estate)
+company: Tailwind Outfitters
+domain: IT helpdesk
+email_domain: tailwind.example
+story: |
+  Tailwind Outfitters (fictional, 420 staff) runs its IT helpdesk out of a wiki, a shared mailbox and Slack.
+  On 2 March 2026 the EU-West VPN gateway started dropping sessions after a firmware update (INC-2041).
+  Staff found three different answers: the current runbook, an old wiki copy and a PDF policy.
+  The FDE's job is to turn this into clean, permissioned data Atlas can answer from.
+seed: 20260302
+as_of: 2026-03-06
+personas:
+  - {id: priya, name: Priya Nair, role: Field sales engineer, groups: [all-staff]}
+  - {id: jo, name: Jo Alvarez, role: Network engineer, groups: [all-staff, it-staff]}
+  - {id: marcus, name: Marcus Lee, role: Accountant, groups: [all-staff, finance]}
+  - {id: dana, name: Dana Okafor, role: HR operations, groups: [all-staff, hr]}
+  - {id: sam, name: Sam Reyes, role: Contractor (not yet onboarded), groups: []}
+targets: {docs: 5, threads: 2, transcripts: 1, workbooks: 1, forms: 2, db_rows: 120, records: 40}
+acl_groups: [all-staff, it-staff, finance, hr]
+# Generated threads and records with no acl of their own get these groups. Authored sources never do.
+default_acl: {email: it-staff, chat: all-staff, records: it-staff}

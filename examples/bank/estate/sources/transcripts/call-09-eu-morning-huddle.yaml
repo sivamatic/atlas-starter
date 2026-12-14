@@ -1,0 +1,21 @@
+title: EU Retail Advisory Morning Huddle — Q4 Equity House View
+at: '2026-10-19T08:15:00Z'
+acl: advisors-eu
+speakers:
+- Sabine Weber (EU Retail Lead)
+- Elena Marsh (Advisor)
+defects: []
+turns:
+- speaker: Sabine Weber (EU Retail Lead)
+  t: 0
+  text: 'Morning EU team. Two updates: first, Fixed Saver 12M EUR is live at 3.65% AER from 08:00 CET.
+    Second, reminder on Q4 EU equity house view: neutral weight on EU equities, preferring quality dividend
+    payers in utilities and telecoms over cyclicals.'
+- speaker: Elena Marsh (Advisor)
+  t: 24
+  text: Quick reminder — we only quote the EU view via the approved Client Summary and never share it
+    with APAC colleagues, right?
+- speaker: Sabine Weber (EU Retail Lead)
+  t: 35
+  text: Exactly. And check CRM for expired 24-month RPQs before any `CV-EUDIV-EQ` recommendation.
+id: call-09-eu-morning-huddle

@@ -1,0 +1,17 @@
+id: forwarded-bridge-card
+kind: email
+subject: 'Forward: archive this bridge card?'
+acl:
+- engineering
+messages:
+- from: duty-desk@example.com
+  to:
+  - engineering-desk@example.com
+  cc: []
+  at: '2026-12-08T00:00:00Z'
+  body: This message reached the engineering archive during an export. The enclosed manager card keeps its original access
+    restriction. Please quarantine the attachment; a wider mailbox is not an entitlement.
+  attachments:
+  - sev1-bridge
+defects:
+- D-051

@@ -1,0 +1,60 @@
+id: form-gift-letter
+template:
+  title: HARBOR LENDING GIFT LETTER (FORM HL-GL-01)
+  fields:
+  - Loan ID
+  - Borrower
+  - Donor Name
+  - Relationship
+  - Gift Amount
+  - Property Address
+  - Repayment Required
+  - Transfer Method
+quirks:
+  handwriting: true
+  rotation: -3
+  stamp: SIGNED
+defects: []
+instances:
+- Loan ID: HL-26-4102
+  Borrower: Elena Morales
+  Donor Name: Rosa Morales
+  Relationship: Mother
+  Gift Amount: $15,000.00
+  Property Address: 2841 NE Alberta St, Portland, OR 97211
+  Repayment Required: No repayment expected or implied
+  Transfer Method: Wire to Escrow
+  _quirks:
+    handwriting: true
+- Loan ID: HL-26-4174
+  Borrower: Kenneth Park
+  Donor Name: Joon Park
+  Relationship: Father
+  Gift Amount: $12,000.00
+  Property Address: 1108 W Boise Ave, Boise, ID 83706
+  Repayment Required: No repayment expected or implied
+  Transfer Method: Cashier Check
+  _quirks:
+    rotation: -4
+    low_contrast: true
+- Loan ID: HL-26-4208
+  Borrower: Carlos Mendez
+  Donor Name: Lucia Mendez
+  Relationship: Sister
+  Gift Amount: $10,000.00
+  Property Address: 4450 Plumas St, Reno, NV 89509
+  Repayment Required: No repayment expected or implied
+  Transfer Method: Wire to Escrow
+  _quirks:
+    skew: 5
+- Loan ID: HL-26-4159
+  Borrower: Hannah Okafor
+  Donor Name: Samuel Okafor
+  Relationship: Brother
+  Gift Amount: $20,000.00
+  Property Address: 3715 E 17th Ave, Denver, CO 80206
+  Repayment Required: No repayment expected or implied
+  Transfer Method: Wire to Escrow
+  _quirks:
+    handwriting: true
+    crease: true

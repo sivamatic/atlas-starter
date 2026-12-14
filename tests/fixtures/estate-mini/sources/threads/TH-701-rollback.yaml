@@ -1,0 +1,26 @@
+id: TH-701
+kind: email
+subject: Rollback plan for vpn-euw-02
+defects: [D-016, D-017, D-018]
+messages:
+  - from: jo
+    to: [chris]
+    at: 2026-10-27T21:05:00
+    body: |
+      Hi Chris,
+
+      Firmware 6.2.14 on vpn-euw-02 is still dropping sessions (INC-2041). I would like to roll back to 6.2.11
+      in tonight's window. I will drain the node first and keep the session count under 20 before I start.
+
+      Can you approve?
+
+      Jo
+  - from: chris
+    to: [jo]
+    at: 2026-10-27T21:20:00
+    body: |
+      Approved for tonight. Post the session count in the incident channel every 5 minutes for 30 minutes
+      after the change. If anything goes wrong call my mobile, 415-555-0187, or mail my backup
+      lena.fischer@example.com.
+
+      Chris

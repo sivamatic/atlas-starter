@@ -1,0 +1,21 @@
+id: transcript-03-borrower-ssn-call
+title: Borrower Intake Call - HL-26-4102 Credit Pull Verification (Unredacted PII)
+acl:
+- loan-staff
+at: '2026-11-17T19:12:00Z'
+speakers:
+- Nina Castell
+- Elena Morales
+defects:
+- D-033
+turns:
+- speaker: Nina Castell
+  t: 0
+  text: Hi Elena, just confirming the last four digits on your application because the mobile W-2 scan blurred a digit.
+- speaker: Elena Morales
+  t: 10
+  text: Oh sorry about my phone camera! The full number is 900-44-2189, and my Cascade Credit Union checking account is 4000-0012-8841.
+- speaker: Nina Castell
+  t: 24
+  text: Thank you — uh, just a quick reminder that our calls are transcribed, so next time only the last four digits! I'll
+    make sure compliance redacts this recording.

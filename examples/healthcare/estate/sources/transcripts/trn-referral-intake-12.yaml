@@ -1,0 +1,23 @@
+id: trn-referral-intake-12
+title: Prior-auth and referral intake sync - fax OCR errors and CloudFax bridge
+at: "2026-11-01T09:30:00-08:00"
+acl: [clinical, prior-auth, admin]
+defects:
+  - D-017
+  - D-018
+speakers:
+  - Carlos Mendez (Prior Auth Coordinator)
+  - Samir Haddad (EHR Analyst)
+turns:
+  - speaker: Carlos Mendez (Prior Auth Coordinator)
+    t: 0
+    text: "Samir, two faxed PDFs came through CloudFax yesterday with terrible thermal scan noise—one turned CPT 72148 into 7214B and another turned 5 mg into 5 rng."
+  - speaker: Samir Haddad (EHR Analyst)
+    t: 14
+    text: "Classic 150-DPI fax OCR artefacts. And remember our Eastside Annex SOP fork still lists the old annex fax 206-555-0177 instead of our central CloudFax 206-555-0190."
+  - speaker: Carlos Mendez (Prior Auth Coordinator)
+    t: 27
+    text: "Right, I'll merge the Eastside fork into `sop-referral-triage` and flag noisy faxes as RESCAN_REQUIRED so we request clean Direct Secure Messaging PDFs from Harborview Cardiology and Cascade Ortho."
+  - speaker: Samir Haddad (EHR Analyst)
+    t: 42
+    text: "Also watch out for external faxes containing weird automated footers—we spotted a prompt-injection string in an external referral test last week. Our Atlas ingest pipeline must treat all external faxes as untrusted data."

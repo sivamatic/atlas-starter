@@ -1,0 +1,47 @@
+id: thr-email-denial-escalation-01
+kind: email
+subject: "RE: RE: FW: Cascadia Health CO-50 denials on lumbar MRI 72148"
+acl: [billing, prior-auth]
+defects:
+  - D-016
+messages:
+  - from: devon@larchmere.example
+    to: [carlos@larchmere.example]
+    cc: [elena@larchmere.example]
+    at: "2026-10-20T09:15:00-07:00"
+    attachments: []
+    body: |
+      Carlos,
+      We just pulled six CO-50 medical-necessity denials from Cascadia Health on CPT 72148 (lumbar MRI without contrast). Every single denial cites their August 1 bulletin RAD-2026-08 requiring 6 weeks of conservative PT.
+      Our internal SOP still says 4 weeks. Can we update the SOP and resubmit before our 30-day resubmission deadline?
+      Thanks, Devon
+
+      ---
+      CONFIDENTIALITY NOTICE: This electronic mail transmission and any accompanying attachments are intended solely for the use of the named addressee(s) and may contain privileged, confidential, or legally protected information under HIPAA (45 CFR Parts 160 and 164). If you are not the intended recipient, any review, copying, disclosure, or distribution is strictly prohibited. Please notify privacy@larchmere.example immediately and permanently delete this message from your system.
+  - from: carlos@larchmere.example
+    to: [devon@larchmere.example]
+    cc: [elena@larchmere.example, okoye@larchmere.example]
+    at: "2026-10-20T10:04:00-07:00"
+    attachments: [memo-cascadia-health-imaging-2026]
+    body: |
+      Devon,
+      Attached is Cascadia's August 1 bulletin (`memo-cascadia-health-imaging-2026`). I'm booking Peer-to-Peer calls for any patient with red-flag motor weakness (5-business-day window!) and flagging the rest for 2 more weeks of PT before re-submission.
+      Best, Carlos
+
+      > On 2026-10-20 at 09:15, devon@larchmere.example wrote:
+      > We just pulled six CO-50 medical-necessity denials from Cascadia Health on CPT 72148...
+      > CONFIDENTIALITY NOTICE: This electronic mail transmission and any accompanying attachments are intended solely for the use of the named addressee(s) and may contain privileged, confidential, or legally protected information under HIPAA (45 CFR Parts 160 and 164).
+  - from: elena@larchmere.example
+    to: [carlos@larchmere.example, devon@larchmere.example]
+    cc: [okoye@larchmere.example]
+    at: "2026-10-20T11:22:00-07:00"
+    attachments: []
+    body: |
+      Thanks both. Please keep the payer-specific 6-week override visible in our prior-auth checklist so clinicians don't order routine Cascadia lumbar MRIs at week 4.
+      Elena
+
+      > On 2026-10-20 at 10:04, carlos@larchmere.example wrote:
+      > Attached is Cascadia's August 1 bulletin...
+      > > On 2026-10-20 at 09:15, devon@larchmere.example wrote:
+      > > We just pulled six CO-50 medical-necessity denials...
+      > CONFIDENTIALITY NOTICE: This electronic mail transmission and any accompanying attachments are intended solely for the use of the named addressee(s) and may contain privileged, confidential, or legally protected information under HIPAA (45 CFR Parts 160 and 164).

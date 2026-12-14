@@ -1,0 +1,22 @@
+kind: chat
+channel: '#compliance-alerts'
+acl: compliance
+defects: []
+messages:
+- from: omar
+  to:
+  - '#compliance-alerts'
+  cc: []
+  at: '2026-10-29T08:05:00Z'
+  attachments: []
+  body: Added Pacific Port Holdings (PPH.SI) to the Restricted List effective 08:00 UTC (confidential
+    credit restructuring). OMS hard block verified.
+- from: fcu-lead
+  to:
+  - '#compliance-alerts'
+  cc: []
+  at: '2026-10-29T08:19:00Z'
+  attachments: []
+  body: Confirmed. Also filed 2 goAML SARs this morning within 24h SLA; zero advisor-visible CRM notes
+    created.
+id: thread-24-compliance-alerts-chat

@@ -1,0 +1,133 @@
+kind: email
+subject: 'FW: RE: PB AMF Discount Approval — CUST-00018 (FW-2026-088)'
+acl: private-banking
+defects:
+- D-023
+messages:
+- from: ruth.baptiste@corvane.example
+  to:
+  - sabine.richter@corvane.example
+  cc: []
+  at: '2026-10-16T08:30:00Z'
+  body: 'Sabine, Claire Beaumont-Vasseur (CUST-00018, 4.2M EUR AUM) is consolidating another 1.5M EUR
+    into DPM Balanced. Requesting 12 bps off tier 1 (0.85% -> 0.73%) and 10 bps off tier 2 (0.60% -> 0.50%).
+
+
+    --
+
+    CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH
+
+    This email and any attachments are confidential and may be legally privileged under MiFID II, MAS
+    Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example
+    immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly
+    prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and
+    electronic communications are recorded and archived for 5 to 7 years for regulatory compliance.'
+  attachments:
+  - private-banking-fees
+- from: sabine.richter@corvane.example
+  to:
+  - ruth.baptiste@corvane.example
+  cc: []
+  at: '2026-10-16T10:12:00Z'
+  body: "Ruth, both tiers are within my 15 bps (0.15%) desk-head authority. Please confirm her Lombard\
+    \ cross-sell and 12-month revenue projection.\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG\
+    \ S.A. / SINGAPORE BRANCH\nThis email and any attachments are confidential and may be legally privileged\
+    \ under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify\
+    \ postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance.\n\n-----Original Message-----\n> Sabine, Claire Beaumont-Vasseur (CUST-00018,\
+    \ 4.2M EUR AUM) is consolidating another 1.5M EUR into DPM Balanced. Requesting 12 bps off tier 1\
+    \ (0.85% -> 0.73%) and 10 bps off tier 2 (0.60% -> 0.50%).\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE\
+    \ BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n> This email and any attachments are confidential and may\
+    \ be legally privileged under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient,\
+    \ please notify postmaster@corvane.example immediately and delete all copies. Any unauthorised review,\
+    \ forwarding, copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated\
+    \ by the CSSF (B-194820). Telephone calls and electronic communications are recorded and archived\
+    \ for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: ruth.baptiste@corvane.example
+  to:
+  - sabine.richter@corvane.example
+  cc: []
+  at: '2026-10-16T11:40:00Z'
+  body: "She is opening a 600k EUR Lombard facility at Euribor + 115 bps. Net annualised fee concession\
+    \ is 4,600 EUR against ~18,000 EUR new revenue.\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG\
+    \ S.A. / SINGAPORE BRANCH\nThis email and any attachments are confidential and may be legally privileged\
+    \ under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify\
+    \ postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance.\n\n-----Original Message-----\n> Ruth, both tiers are within my 15 bps\
+    \ (0.15%) desk-head authority. Please confirm her Lombard cross-sell and 12-month revenue projection.\n\
+    > \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n> This email\
+    \ and any attachments are confidential and may be legally privileged under MiFID II, MAS Notice 626\
+    \ and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example immediately\
+    \ and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly prohibited.\
+    \ Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and electronic\
+    \ communications are recorded and archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: sabine.richter@corvane.example
+  to:
+  - ruth.baptiste@corvane.example
+  cc:
+  - pb-ops@corvane.example
+  at: '2026-10-18T09:05:00Z'
+  body: "Approved for 12 months (1 Nov 2026 to 31 Oct 2027). PB Ops please log FW-2026-088 in `fee_waivers`.\n\
+    \n--\nCONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\nThis email and any\
+    \ attachments are confidential and may be legally privileged under MiFID II, MAS Notice 626 and EU\
+    \ GDPR. If you are not the intended recipient, please notify postmaster@corvane.example immediately\
+    \ and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly prohibited.\
+    \ Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and electronic\
+    \ communications are recorded and archived for 5 to 7 years for regulatory compliance.\n\n-----Original\
+    \ Message-----\n> She is opening a 600k EUR Lombard facility at Euribor + 115 bps. Net annualised\
+    \ fee concession is 4,600 EUR against ~18,000 EUR new revenue.\n> \n> --\n> CONFIDENTIALITY NOTICE\
+    \ — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n> This email and any attachments are confidential\
+    \ and may be legally privileged under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended\
+    \ recipient, please notify postmaster@corvane.example immediately and delete all copies. Any unauthorised\
+    \ review, forwarding, copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is\
+    \ regulated by the CSSF (B-194820). Telephone calls and electronic communications are recorded and\
+    \ archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: pb-ops@corvane.example
+  to:
+  - ruth.baptiste@corvane.example
+  - sabine.richter@corvane.example
+  cc: []
+  at: '2026-10-18T14:22:00Z'
+  body: "Logged FW-2026-088 and scanned the signed waiver grid into the Private Banking vault.\n\n--\n\
+    CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\nThis email and any attachments\
+    \ are confidential and may be legally privileged under MiFID II, MAS Notice 626 and EU GDPR. If you\
+    \ are not the intended recipient, please notify postmaster@corvane.example immediately and delete\
+    \ all copies. Any unauthorised review, forwarding, copying or reliance is strictly prohibited. Corvane\
+    \ Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and electronic communications\
+    \ are recorded and archived for 5 to 7 years for regulatory compliance.\n\n-----Original Message-----\n\
+    > Approved for 12 months (1 Nov 2026 to 31 Oct 2027). PB Ops please log FW-2026-088 in `fee_waivers`.\n\
+    > \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n> This email\
+    \ and any attachments are confidential and may be legally privileged under MiFID II, MAS Notice 626\
+    \ and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example immediately\
+    \ and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly prohibited.\
+    \ Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and electronic\
+    \ communications are recorded and archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: ruth.baptiste@corvane.example
+  to:
+  - pb-ops@corvane.example
+  cc:
+  - sabine.richter@corvane.example
+  at: '2026-10-18T15:01:00Z'
+  body: "Confirmed, thank you both.\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE\
+    \ BRANCH\nThis email and any attachments are confidential and may be legally privileged under MiFID\
+    \ II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example\
+    \ immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly\
+    \ prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and\
+    \ electronic communications are recorded and archived for 5 to 7 years for regulatory compliance.\n\
+    \n-----Original Message-----\n> Logged FW-2026-088 and scanned the signed waiver grid into the Private\
+    \ Banking vault.\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n\
+    > This email and any attachments are confidential and may be legally privileged under MiFID II, MAS\
+    \ Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example\
+    \ immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly\
+    \ prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and\
+    \ electronic communications are recorded and archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+id: thread-02-pb-fee-discount-chain

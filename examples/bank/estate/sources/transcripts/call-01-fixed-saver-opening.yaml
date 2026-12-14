@@ -1,0 +1,38 @@
+title: 'Recorded Call: Fixed Saver 12-Month Opening & Penalty Disclosure (EU)'
+at: '2026-10-20T10:15:00Z'
+acl: advisors-all
+speakers:
+- Elena Marsh (Advisor)
+- Stefan Lindner (Client, CUST-00112)
+defects: []
+turns:
+- speaker: Elena Marsh (Advisor)
+  t: 0
+  text: Good morning Mr Lindner, Elena Marsh calling from Corvane Bank Luxembourg. Just to confirm, this
+    call is being recorded for regulatory purposes — is that alright?
+- speaker: Stefan Lindner (Client, CUST-00112)
+  t: 12
+  text: Yes, yes, that's fine. Look, I saw the rate went up to 3.65 percent yesterday and I'd like to
+    move 50,000 euros from my current account into the 12-month Fixed Saver.
+- speaker: Elena Marsh (Advisor)
+  t: 26
+  text: Great, 50,000 EUR is well within our 1,000 EUR minimum and 500,000 EUR maximum per client. Because
+    this is a cash deposit, we don't need a full MiFID suitability assessment, uh, but I do need to walk
+    through the early withdrawal rules clearly.
+- speaker: Stefan Lindner (Client, CUST-00112)
+  t: 45
+  text: Right — if I need say 10,000 euros in six months, can I just take a bit out?
+- speaker: Elena Marsh (Advisor)
+  t: 54
+  text: No, partial withdrawals are not allowed. You can only close the Fixed Saver early once, for the
+    full balance, and the penalty is 90 days of interest — on 50,000 euros at 3.65%, that's 450 euros.
+    If you might need part of the cash, the 60-Day Notice Saver at 3.15% variable allows partial withdrawals.
+- speaker: Stefan Lindner (Client, CUST-00112)
+  t: 78
+  text: Oh, good thing you told me! Let's put 35,000 in the Fixed Saver and keep 15,000 in my current
+    account.
+- speaker: Elena Marsh (Advisor)
+  t: 89
+  text: Makes complete sense. I will send the 35,000 EUR Fixed Saver confirmation and FGDL deposit-protection
+    sheet to your secure inbox now.
+id: call-01-fixed-saver-opening

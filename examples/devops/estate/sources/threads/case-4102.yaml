@@ -1,0 +1,32 @@
+id: case-4102
+kind: email
+subject: 'Cloud relay case CR-722: central observation window'
+acl:
+- engineering
+messages:
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-03T09:06:00Z'
+  body: During INC-4102 customers in central could not reliably read the latest order. Please compare your interval with our
+    UTC window; do not send tenant payloads.
+  attachments: []
+- from: cloud-care@example.com
+  to:
+  - vendor-desk@example.com
+  cc: []
+  at: '2026-12-03T09:19:00Z'
+  body: We are checking the upstream edge, not the application. Is replica lag from a customer operation or a transport probe?
+  attachments: []
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-03T10:06:00Z'
+  body: Confirmed in the customer path. A report held its snapshot while new orders continued to commit. The deployment under
+    review was DEP-6102. The attached release identifies the affected ring.
+  attachments:
+  - release-orders-db
+defects:
+- D-052

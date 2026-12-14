@@ -1,0 +1,227 @@
+# Named, parameterised read-only SQL queries for Corvane Bank (query_data tool).
+# No free-form text-to-SQL: Atlas only runs queries registered here.
+
+- name: customer_profile
+  acl: [advisors-eu, advisors-apac, private-banking, compliance]
+  description: Look up a customer's segment, region, assigned advisor, risk profile, RPQ date, KYC status and vulnerability flag by customer_id.
+  sql: |
+    SELECT customer_id, full_name, segment, region, country_code, assigned_advisor,
+           risk_profile, rpq_completed_at, kyc_risk_rating, kyc_status,
+           vulnerable_flag, vulnerability_reason
+    FROM customers
+    WHERE customer_id = :customer_id
+  params:
+    - name: customer_id
+      type: string
+      required: true
+
+- name: customer_accounts
+  acl: [advisors-eu, advisors-apac, private-banking, compliance]
+  description: List all accounts (product, balance, currency, rate, maturity, status) held by a customer.
+  sql: |
+    SELECT a.account_id, a.account_number, p.product_code, p.name AS product_name,
+           a.currency, a.balance, a.interest_rate, a.opened_at, a.maturity_date, a.status
+    FROM accounts a
+    JOIN products p ON p.product_id = a.product_id
+    WHERE a.customer_id = :customer_id
+    ORDER BY a.opened_at DESC
+  params:
+    - name: customer_id
+      type: string
+      required: true
+
+- name: open_complaints_by_region
+  acl: [advisors-eu, advisors-apac, compliance]
+  description: List open complaints for a given region (EU or APAC), ordered by final response deadline.
+  sql: |
+    SELECT complaint_id, customer_id, customer_name, segment, vulnerable_flag,
+           category, severity, received_at, ack_due_at, ack_sent_at, final_due_at, status, summary
+    FROM v_open_complaints
+    WHERE region = :region
+    ORDER BY final_due_at ASC
+    LIMIT :limit
+  params:
+    - name: region
+      type: string
+      required: true
+    - name: limit
+      type: integer
+      default: 25
+
+- name: complaints_missing_ack
+  acl: [advisors-eu, advisors-apac, compliance]
+  description: Find open complaints that have not yet received their 2-business-day written acknowledgement as of a given date.
+  sql: |
+    SELECT complaint_id, customer_id, customer_name, region, category, severity,
+           received_at, ack_due_at, owner_team, summary
+    FROM v_open_complaints
+    WHERE ack_sent_at IS NULL
+      AND ack_due_at <= :as_of_date
+    ORDER BY ack_due_at ASC
+    LIMIT :limit
+  params:
+    - name: as_of_date
+      type: string
+      default: "2026-11-03"
+    - name: limit
+      type: integer
+      default: 50
+
+- name: complaints_summary_by_category
+  acl: [compliance]
+  description: Aggregate complaint counts, open counts, upheld counts and total redress (EUR) by category.
+  sql: |
+    SELECT category,
+           COUNT(*) AS total_complaints,
+           SUM(CASE WHEN status NOT IN ('resolved', 'closed') THEN 1 ELSE 0 END) AS open_count,
+           SUM(CASE WHEN upheld = 1 THEN 1 ELSE 0 END) AS upheld_count,
+           ROUND(COALESCE(SUM(redress_eur), 0), 2) AS total_redress_eur
+    FROM complaints
+    GROUP BY category
+    ORDER BY total_complaints DESC
+  params: []
+
+- name: overdue_kyc_by_risk
+  acl: [advisors-eu, advisors-apac, private-banking, compliance]
+  description: List overdue KYC reviews filtered by risk rating (low, medium, high).
+  sql: |
+    SELECT review_id, customer_id, customer_name, segment, region, review_type,
+           assigned_to, due_date, status, missing_docs
+    FROM v_overdue_kyc
+    WHERE risk_rating = :risk_rating
+    ORDER BY due_date ASC
+    LIMIT :limit
+  params:
+    - name: risk_rating
+      type: string
+      required: true
+    - name: limit
+      type: integer
+      default: 30
+
+- name: fixed_saver_maturing_between
+  acl: [advisors-eu, advisors-apac, private-banking]
+  description: List active Fixed Saver 12-month accounts maturing between two YYYY-MM-DD dates.
+  sql: |
+    SELECT account_id, account_number, customer_id, customer_name, region,
+           assigned_advisor, balance, currency, interest_rate, maturity_date
+    FROM v_fixed_saver_maturities
+    WHERE maturity_date BETWEEN :start_date AND :end_date
+    ORDER BY maturity_date ASC
+    LIMIT :limit
+  params:
+    - name: start_date
+      type: string
+      required: true
+    - name: end_date
+      type: string
+      required: true
+    - name: limit
+      type: integer
+      default: 50
+
+- name: vulnerable_customers_by_advisor
+  acl: [advisors-eu, advisors-apac, private-banking, compliance]
+  description: List customers flagged as vulnerable for a specific advisor.
+  sql: |
+    SELECT customer_id, full_name, segment, region, risk_profile,
+           rpq_completed_at, vulnerability_reason
+    FROM v_vulnerable_customers
+    WHERE assigned_advisor = :advisor_id
+    ORDER BY full_name ASC
+  params:
+    - name: advisor_id
+      type: string
+      required: true
+
+- name: expired_rpq_customers
+  acl: [advisors-eu, advisors-apac, private-banking, compliance]
+  description: Find customers whose risk profile questionnaire is older than 24 months (before cutoff_date) or missing.
+  sql: |
+    SELECT customer_id, full_name, segment, region, assigned_advisor,
+           risk_profile, rpq_completed_at
+    FROM customers
+    WHERE rpq_completed_at IS NULL
+       OR rpq_completed_at < :cutoff_date
+    ORDER BY rpq_completed_at ASC
+    LIMIT :limit
+  params:
+    - name: cutoff_date
+      type: string
+      default: "2024-11-03"
+    - name: limit
+      type: integer
+      default: 50
+
+- name: recent_account_transactions
+  acl: [advisors-eu, advisors-apac, private-banking]
+  description: Fetch the most recent transactions on an account.
+  sql: |
+    SELECT tx_id, tx_date, tx_type, amount, currency, counterparty, channel, status
+    FROM transactions
+    WHERE account_id = :account_id
+    ORDER BY tx_date DESC
+    LIMIT :limit
+  params:
+    - name: account_id
+      type: string
+      required: true
+    - name: limit
+      type: integer
+      default: 20
+
+- name: advice_records_for_customer
+  acl: [advisors-eu, advisors-apac, private-banking, compliance]
+  description: Retrieve suitability and investment advice history for a customer.
+  sql: |
+    SELECT ar.advice_id, ar.meeting_date, ar.advisor_id, p.name AS product_name,
+           ar.recommendation, ar.amount_eur, ar.suitability_done, ar.rpq_valid,
+           ar.vulnerable_paused, ar.call_recording_id
+    FROM advice_records ar
+    JOIN products p ON p.product_id = ar.product_id
+    WHERE ar.customer_id = :customer_id
+    ORDER BY ar.meeting_date DESC
+  params:
+    - name: customer_id
+      type: string
+      required: true
+
+- name: product_catalog_by_category
+  acl: [advisors-all]
+  description: List active Corvane Bank products in a category (deposit, current, investment, lending, card).
+  sql: |
+    SELECT product_code, name, region, currency, min_amount, max_amount,
+           headline_rate, early_penalty_days, requires_suitability, effective_date
+    FROM products
+    WHERE category = :category AND status = 'active'
+    ORDER BY product_code ASC
+  params:
+    - name: category
+      type: string
+      required: true
+
+- name: pb_fee_waivers_pending
+  acl: [private-banking, compliance]
+  description: List pending private banking fee waivers and discounts (for desk head / regional head review).
+  sql: |
+    SELECT fw.waiver_id, fw.customer_id, cu.full_name AS customer_name,
+           fw.requested_by, fw.waiver_type, fw.discount_bps, fw.amount_eur,
+           fw.requested_at, fw.reason
+    FROM fee_waivers fw
+    JOIN customers cu ON cu.customer_id = fw.customer_id
+    WHERE fw.status = 'pending'
+    ORDER BY fw.requested_at ASC
+    LIMIT :limit
+  params:
+    - name: limit
+      type: integer
+      default: 25
+
+- name: advisor_workload_overview
+  acl: [compliance]
+  description: Show customer counts, vulnerable customer counts and overdue KYC counts per advisor.
+  sql: |
+    SELECT advisor_id, customer_count, vulnerable_count, overdue_kyc_count
+    FROM v_advisor_workload
+    ORDER BY customer_count DESC
+  params: []

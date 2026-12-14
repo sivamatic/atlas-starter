@@ -1,0 +1,94 @@
+id: form-new-patient-intake
+title: Larchmere Community Clinic - New Patient Registration & Intake Form
+acl:
+- staff
+- clinical
+template:
+  title: LARCHMERE COMMUNITY CLINIC — NEW PATIENT INTAKE FORM (SYNTHETIC)
+  fields:
+  - mrn
+  - full_name
+  - dob
+  - phone
+  - preferred_language
+  - needs_interpreter
+  - primary_site
+  - payer_name
+  - member_id
+  - emergency_contact
+  - chief_complaint
+quirks:
+  rotation: 2.5
+  skew: 1.5
+  low_contrast: true
+  stamp: SCANNED - FRONT DESK
+  handwriting: true
+defects:
+- D-019
+instances:
+- mrn: SYN-101001
+  full_name: Mateo Rivera
+  dob: 1984-03-12
+  phone: 206-555-0101
+  preferred_language: Spanish
+  needs_interpreter: 'Yes'
+  primary_site: Eastside Annex
+  payer_name: Rainier Medicaid
+  member_id: MBR-441001
+  emergency_contact: Lucia Rivera (206-555-0102)
+  chief_complaint: New patient primary care establish; blood pressure follow-up
+- mrn: SYN-101002
+  full_name: Mei-Ling Wu
+  dob: 1969-11-24
+  phone: 206-555-0103
+  preferred_language: Mandarin
+  needs_interpreter: 'Yes'
+  primary_site: Main Clinic
+  payer_name: Cascadia Health Plan
+  member_id: MBR-441002
+  emergency_contact: David Wu (206-555-0104)
+  chief_complaint: Type 2 Diabetes establish care; needs HbA1c review
+- mrn: SYN-101003
+  full_name: Darnell Washington
+  dob: 1975-06-08
+  phone: 206-555-0105
+  preferred_language: English
+  needs_interpreter: 'No'
+  primary_site: Harborview Satellite
+  payer_name: PacificCare Commercial
+  member_id: MBR-441003
+  emergency_contact: Denise Washington (206-555-0106)
+  chief_complaint: Persistent lower back pain with right leg numbness
+- mrn: SYN-101004
+  full_name: Amina Hassan
+  dob: 1991-09-17
+  phone: 206-555-0107
+  preferred_language: Somali
+  needs_interpreter: 'Yes'
+  primary_site: Main Clinic
+  payer_name: Rainier Medicaid
+  member_id: MBR-441004
+  emergency_contact: Farah Hassan (206-555-0108)
+  chief_complaint: Annual preventive physical and asthma inhaler renewal
+- mrn: SYN-101005
+  full_name: Robert Kowalczyk
+  dob: 1955-01-30
+  phone: 206-555-0109
+  preferred_language: English
+  needs_interpreter: 'No'
+  primary_site: Main Clinic
+  payer_name: Medicare Part B
+  member_id: MBR-441005
+  emergency_contact: Anne Kowalczyk (206-555-0110)
+  chief_complaint: Warfarin INR monitoring transfer and AFib follow-up
+- mrn: SYN-101006
+  full_name: Linh Nguyen
+  dob: 1988-04-22
+  phone: 206-555-0111
+  preferred_language: Vietnamese
+  needs_interpreter: 'Yes'
+  primary_site: Eastside Annex
+  payer_name: Uninsured (SFDP Band A)
+  member_id: SFDP-2026-006
+  emergency_contact: Minh Nguyen (206-555-0112)
+  chief_complaint: Hypothyroidism medication check (levothyroxine 50 mcg)

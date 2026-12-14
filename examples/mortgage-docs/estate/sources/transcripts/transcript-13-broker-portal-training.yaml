@@ -1,0 +1,22 @@
+id: transcript-13-broker-portal-training
+title: Wholesale Desk Call - Cleaning Up Broker PDF Uploads
+acl:
+- loan-staff
+- operations
+at: '2026-12-06T20:00:00Z'
+speakers:
+- Nina Castell
+- Val Ito
+defects: []
+turns:
+- speaker: Nina Castell
+  t: 0
+  text: 'Val, quick favor for your broker team: when uploading W-2s and pay stubs, please avoid 90-degree rotated phone photos
+    and fax cover banners — they trigger OCR errors and duplicate flags.'
+- speaker: Val Ito
+  t: 15
+  text: Fair point, we'll switch our processors to native PDF downloads from payroll portals. By the way, the TRID link in
+    your Broker Portal Guide is a 404.
+- speaker: Nina Castell
+  t: 27
+  text: Thanks for flagging that — logging a ticket to fix the dead links in sop-broker-portal-guide.

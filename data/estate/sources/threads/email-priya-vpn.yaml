@@ -1,0 +1,21 @@
+id: email-priya-vpn
+acl: "it-staff, service-desk"
+kind: email
+channel: ""
+subject: "Re: VPN drops before the 15:00 call"
+defects: []
+messages:
+  - from: "priya.nair@meridian.example"
+    to: "itsm@meridian.example"
+    cc: ""
+    at: "2026-10-27T13:42:00Z"
+    body: |
+      Laptop LT-2041, Austin, 13:42 UTC. GlobalConnect drops every few minutes. I restarted once. Customer call at 15:00 local. Client shows ERR_TUN_0x52. I am on Automatic.
+    attachments: []
+  - from: "luis.ortega@meridian.example"
+    to: "priya.nair@meridian.example"
+    cc: "priya.nair@meridian.example"
+    at: "2026-10-27T13:55:00Z"
+    body: |
+      This is INC-2188, linked to INC-2041. You are on 6.2.1, which is current enough. Settings, Gateway, US-East, disconnect, connect. Switch back to Automatic when the status page clears the incident. We will not ask for your password.
+    attachments: []

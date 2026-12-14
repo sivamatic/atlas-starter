@@ -1,0 +1,17 @@
+id: email-condo-hoa-4240
+kind: email
+acl:
+- loan-staff
+- underwriting
+subject: Condo Questionnaire Review - Pearl District Lofts (HOA Reserves 12%)
+defects: []
+messages:
+- from: nina.castell@harborlending.example
+  to:
+  - omar.reyes@harborlending.example
+  cc: []
+  at: '2026-12-10T16:40:00Z'
+  attachments:
+  - memo-condo-warrantability-untagged
+  body: Omar, HOA questionnaire shows 12% replacement reserve allocation, 14% single-entity ownership, 18% commercial sq ft,
+    and zero structural litigation. Meets warrantability guidelines.

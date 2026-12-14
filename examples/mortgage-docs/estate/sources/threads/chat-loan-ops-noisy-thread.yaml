@@ -1,0 +1,130 @@
+id: chat-loan-ops-noisy-thread
+kind: chat
+acl:
+- loan-staff
+- operations
+channel: '#loan-ops'
+defects:
+- D-041
+messages:
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:01:00Z'
+  attachments: []
+  body: Anyone free to cover the 11am intake queue?
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:02:00Z'
+  attachments: []
+  body: Coffee machine on 3rd floor is out again.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:03:00Z'
+  attachments: []
+  body: I can take intake from 11 to 11:30.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:04:00Z'
+  attachments: []
+  body: Thanks! Also did the printer toner arrive?
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:05:00Z'
+  attachments: []
+  body: Facilities said Tuesday afternoon.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:06:00Z'
+  attachments: []
+  body: Cool, scanning on floor 2 until then.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:07:00Z'
+  attachments: []
+  body: 'Quick poll: Thai or sandwiches for team lunch?'
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:08:00Z'
+  attachments: []
+  body: Vote for Thai!
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:09:00Z'
+  attachments: []
+  body: Sandwiches for me.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:10:00Z'
+  attachments: []
+  body: Either is fine.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:11:00Z'
+  attachments: []
+  body: Wait, who left a folder on scanner B?
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:12:00Z'
+  attachments: []
+  body: That's mine, grabbing it now.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:13:00Z'
+  attachments: []
+  body: Is the parking garage gate working today?
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:14:00Z'
+  attachments: []
+  body: Yeah fixed around 9am.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:15:00Z'
+  attachments: []
+  body: Awesome.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:16:00Z'
+  attachments: []
+  body: Back to loans — reminder to check HL-26-4102.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:17:00Z'
+  attachments: []
+  body: 'DECISION: Secondary Marketing confirmed we will NOT adopt the 47% jumbo DTI memo; hard cap remains 45% with senior
+    underwriter sign-off per Policy v2.1.'
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:18:00Z'
+  attachments: []
+  body: Got it, thanks for confirming!
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:19:00Z'
+  attachments: []
+  body: Thai order is going in at 11:45.
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-05T16:20:00Z'
+  attachments: []
+  body: Count me in for pad see ew.

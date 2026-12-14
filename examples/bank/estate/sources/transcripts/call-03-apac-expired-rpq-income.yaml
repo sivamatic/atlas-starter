@@ -1,0 +1,34 @@
+title: 'Recorded Call: APAC Short-Duration Bond Fund & Expired RPQ Refresh'
+at: '2026-10-23T05:10:00Z'
+acl: advisors-apac
+speakers:
+- Kenji Arai (Advisor)
+- Daniel Tan (Client, CUST-00511)
+defects: []
+turns:
+- speaker: Kenji Arai (Advisor)
+  t: 0
+  text: Good afternoon Mr Tan, Kenji Arai from Corvane Singapore. This advice call is recorded under MAS
+    guidelines.
+- speaker: Daniel Tan (Client, CUST-00511)
+  t: 11
+  text: Hi Kenji. I have 80,000 SGD maturing next week and want steady income. What is Corvane's view
+    on APAC bonds?
+- speaker: Kenji Arai (Advisor)
+  t: 24
+  text: From our approved APAC client summary, our research desk expects two rate cuts across major APAC
+    central banks before mid-2027, so we prefer short-duration bond funds like CV-SDB-APAC for income
+    clients.
+- speaker: Daniel Tan (Client, CUST-00511)
+  t: 42
+  text: Sounds great, let's buy 80,000 SGD of CV-SDB-APAC now.
+- speaker: Kenji Arai (Advisor)
+  t: 49
+  text: Before I can recommend or place that order, I checked CRM and your Risk Profile Questionnaire
+    was last completed in August 2024 — that's 26 months ago, past our 24-month validity limit. Let's
+    run through the updated RPQ and suitability check right now on the recorded line, and I'll send the
+    KID and ex-ante cost disclosure before you confirm.
+- speaker: Daniel Tan (Client, CUST-00511)
+  t: 72
+  text: Fair enough, let's do the questionnaire now.
+id: call-03-apac-expired-rpq-income

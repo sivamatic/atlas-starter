@@ -1,0 +1,32 @@
+id: case-4101
+kind: email
+subject: 'Cloud relay case CR-721: east observation window'
+acl:
+- engineering
+messages:
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-02T09:03:00Z'
+  body: During INC-4101 customers in east could not reliably search the catalogue. Please compare your interval with our UTC
+    window; do not send tenant payloads.
+  attachments: []
+- from: cloud-care@example.com
+  to:
+  - vendor-desk@example.com
+  cc: []
+  at: '2026-12-02T09:16:00Z'
+  body: We are checking the upstream edge, not the application. Is TLS negotiation failures from a customer operation or a
+    transport probe?
+  attachments: []
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-02T10:03:00Z'
+  body: Confirmed in the customer path. One edge served the leaf certificate without its intermediate. The deployment under
+    review was DEP-6101. The attached release identifies the affected ring.
+  attachments:
+  - release-search-gateway
+defects: []

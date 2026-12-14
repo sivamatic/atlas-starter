@@ -12,9 +12,14 @@ A confused model that keeps calling tools must stop, and the cost must stay capp
 
 Read-only tools (check_status) run at once. A **write action** (propose_ticket) changes data,
 so it goes through an ApprovalGate: a person says yes or no first, and it runs at most once per request.
+
+Which tool runs how is decided by the **autonomy policy** (atlas/policy.py): T0 read and T1 draft run at once,
+T2 reversible writes run through guardrails, T3 needs a person's approval (the gate), T4 is always refused.
+dispatch() applies it to every tool call, so the model cannot skip a tier.
 """
 import json
 
+from . import policy as policy_mod
 from . import telemetry
 from .budget import cost_usd
 from .tools import PROPOSE_SPEC, SPECS, parse_proposal, run_tool
@@ -26,6 +31,9 @@ SYSTEM = ("You are Atlas, the IT help assistant for Meridian Systems. "
 DECLINED = "declined: the person did not approve this ticket, so nothing was created. Do not ask again in this conversation."
 ONE_TICKET = "only one ticket per request: a ticket was already proposed in this conversation. Tell the person what happened."
 PROPOSE_FAILED = "the ticket draft could not be saved, so nothing was created. Tell the person to try again later."
+REFUSED = "refused: %s is not something Atlas may do (autonomy tier T4). Tell the person who can help instead."
+NEEDS_APPROVAL = "%s needs a person's approval first (autonomy tier T3) and there is no approval step here, so nothing was done."
+BUILTIN_POLICY = policy_mod.load(None)
 
 
 class ApprovalGate:
@@ -68,20 +76,38 @@ class ApprovalGate:
         raise NotImplementedError("TODO(agent): ApprovalGate.call")
 
 
-def dispatch(name: str, raw_args: str, gate: ApprovalGate | None = None) -> dict:
-    """Send one tool call to the right place: gated write actions to the gate, the rest to run_tool().
+def dispatch(name: str, raw_args: str, gate: ApprovalGate | None = None, toolbox=None) -> dict:
+    """Send one tool call to the right place, by its autonomy tier. Provided, not a TODO.
 
-    Provided, not a TODO. A gated call without a gate is an unknown tool, so the model can't skip approval.
+      T4 (or not in the policy at all)  refused. Nothing runs.
+      T3                                the approval gate. No gate means refused: the model can't skip approval.
+      T0, T1, T2                        the toolbox (T2 goes through policy.Guardrails there), else run_tool().
+    The policy is the toolbox's (built-in tiers + <data_dir>/policy.yaml), or the built-in one without a toolbox.
     """
-    if gate is not None and name in gate.names:
-        with telemetry.span("tool.call", {"gen_ai.tool.name": name, "atlas.tool.approval": True}) as sp:
-            out = gate.call(name, raw_args)
+    rules = toolbox.policy if toolbox is not None else BUILTIN_POLICY
+    tier = rules.tier(name)
+    if tier == "T4":
+        known = name in rules.rules
+        with telemetry.span("tool.call", {"gen_ai.tool.name": name, "atlas.tool.tier": tier}) as sp:
+            out = {"ok": False, "error": REFUSED % name if known else
+                   "unknown tool %r: it is not in the autonomy policy, so it is refused (deny by default)" % name}
+            sp.update({"atlas.tool.ok": False, "atlas.tool.error": out["error"]})
+            return out
+    if tier == "T3":
+        with telemetry.span("tool.call", {"gen_ai.tool.name": name, "atlas.tool.approval": True, "atlas.tool.tier": tier}) as sp:
+            out = gate.call(name, raw_args) if gate is not None and name in gate.names else \
+                {"ok": False, "error": NEEDS_APPROVAL % name}
+            sp.update({"atlas.tool.ok": out["ok"], "atlas.tool.error": out.get("error")})
+            return out
+    if toolbox is not None and name in toolbox.names:
+        with telemetry.span("tool.call", {"gen_ai.tool.name": name, "atlas.tool.tier": tier}) as sp:
+            out = toolbox.call(name, raw_args)
             sp.update({"atlas.tool.ok": out["ok"], "atlas.tool.error": out.get("error")})
             return out
     return run_tool(name, raw_args)
 
 
-def run(message: str, adapter, budget, settings, gate: ApprovalGate | None = None) -> dict:
+def run(message: str, adapter, budget, settings, gate: ApprovalGate | None = None, toolbox=None) -> dict:
     """Run one request through the loop and return a dict like this:
 
     {"answer": str | None,
@@ -95,9 +121,10 @@ def run(message: str, adapter, budget, settings, gate: ApprovalGate | None = Non
         stop_reason "max_steps" and answer None.
       - Call budget.authorize(settings.max_tokens_per_call) before every model call
         and budget.record(cost) after it.
-      - The tools you offer the model are SPECS, plus gate.specs when there is a gate.
-        Without a gate, send SPECS exactly: the recordings in recordings/tape.json match on it.
-      - Run every tool call with dispatch(name, arguments, gate).
+      - The tools you offer the model are SPECS, plus gate.specs when there is a gate, plus toolbox.specs
+        when there is a toolbox (a tools.Toolbox). Without either, send SPECS exactly: the recordings in
+        recordings/tape.json match on it.
+      - Run every tool call with dispatch(name, arguments, gate, toolbox). It applies the autonomy policy.
       - A failing tool call is returned to the model as a result, never raised.
 
     Optional stretch. It is not graded. Run it with pytest -m stretch, after the agent tests pass.
@@ -112,14 +139,14 @@ def run(message: str, adapter, budget, settings, gate: ApprovalGate | None = Non
     # TODO(agent): write the loop. In each step:
     #   1. Call budget.authorize(...).
     #      Then call adapter.complete({"model", "messages", "tools", "max_tokens"}).
-    #      "tools" is SPECS, or SPECS + gate.specs when gate is not None.
+    #      "tools" is SPECS, + gate.specs when gate is not None, + toolbox.specs when toolbox is not None.
     #   2. Add 1 to steps. Work out cost = cost_usd(res["usage"], prices from settings).
     #      Then call budget.record(cost).
     #   3. If the response has no tool_calls, return the answer with stop_reason "answered".
     #   4. Otherwise:
     #      a. Append the assistant message to messages. Use the OpenAI format:
     #         tool_calls with id, type "function" and function {name, arguments}.
-    #      b. Run each tool with dispatch(name, arguments, gate) and add {"name", "ok"} to calls.
+    #      b. Run each tool with dispatch(name, arguments, gate, toolbox) and add {"name", "ok"} to calls.
     #      c. For each tool, append {"role": "tool", "tool_call_id": id, "content": json.dumps(result)}.
     # After max_steps model calls, return stop_reason "max_steps" with answer None.
     raise NotImplementedError("TODO(agent): agent loop")

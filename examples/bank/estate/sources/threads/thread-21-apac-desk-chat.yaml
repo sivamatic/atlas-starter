@@ -1,0 +1,28 @@
+kind: chat
+channel: '#retail-advisors-apac'
+acl: advisors-apac
+defects: []
+messages:
+- from: kenji
+  to:
+  - '#retail-advisors-apac'
+  cc: []
+  at: '2026-10-20T01:15:00Z'
+  attachments: []
+  body: 'Morning Singapore desk! Quick check: SGD Fixed Saver 12M stayed at 3.20% p.a. this week, right?'
+- from: mei-ling
+  to:
+  - '#retail-advisors-apac'
+  cc: []
+  at: '2026-10-20T01:18:00Z'
+  attachments: []
+  body: Confirmed — 3.20% p.a. for 12M SGD, minimum 1,500 SGD equivalent, same 90-day interest early penalty.
+- from: kenji
+  to:
+  - '#retail-advisors-apac'
+  cc: []
+  at: '2026-10-20T01:22:00Z'
+  attachments: []
+  body: 'Great. Also reminding everyone: do not quote Q3 APAC rates note anymore — Q4 expects two rate
+    cuts before mid-2027 and favours short-duration bond funds.'
+id: thread-21-apac-desk-chat

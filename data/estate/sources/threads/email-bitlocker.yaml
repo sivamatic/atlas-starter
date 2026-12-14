@@ -1,0 +1,14 @@
+id: email-bitlocker
+acl: "it-staff, it-endpoint"
+kind: email
+channel: ""
+subject: Key read for a locked laptop
+defects: []
+messages:
+  - from: "aisha.rahman@meridian.example"
+    to: "itsm@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      Caller has a BitLocker prompt and asset tag LT-1882. We will read the key on a call to the directory number after they read the first eight characters of the key id. The key will not be typed into this mail or into Slack.
+    attachments: []

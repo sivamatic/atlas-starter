@@ -1,0 +1,31 @@
+id: trn-patient-access-02
+title: Patient access scheduling call - new patient with Spanish interpreter
+at: "2026-10-21T08:06:00-07:00"
+acl: [staff]
+defects:
+  - D-039
+speakers:
+  - Maria Santos (Front Desk Coordinator)
+  - Mateo Rivera (Patient - synthetic)
+turns:
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 0
+    text: "Good morning, Larchmere Community Clinic scheduling, this is Maria. How can I help you today?"
+  - speaker: Mateo Rivera (Patient - synthetic)
+    t: 7
+    text: "Hi Maria, I want to book my first visit at Eastside Annex. My name is Mateo Rivera, born March 12, 1984. Phone is 206-555-0101, and I have Rainier Medicaid member ID MBR-441001."
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 24
+    text: "Thank you, Mr. Rivera. Would you like a qualified Spanish medical interpreter for your visit? It is completely free of charge."
+  - speaker: Mateo Rivera (Patient - synthetic)
+    t: 33
+    text: "Oh yes please, that would help a lot—my cousin offered to translate, actually, is that okay?"
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 41
+    text: "We always use a qualified medical interpreter rather than family members so nothing clinical gets missed. Because you are a new patient—which is a 40-minute slot—and we add 20 minutes for an interpreter, I'm booking you a 60-minute slot with Dr. Garcia on Thursday at 10:00 AM and reserving LanguageBridge video interpretation right now."
+  - speaker: Mateo Rivera (Patient - synthetic)
+    t: 64
+    text: "Wait—is there a copay or a fee if my bus runs late?"
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 71
+    text: "With Rainier Medicaid your copay is zero dollars, and Larchmere does not charge any no-show fee. Just try to call us if you are running more than 15 minutes late so we don't mark it as a missed visit. I'll send an SMS reminder 48 hours before."

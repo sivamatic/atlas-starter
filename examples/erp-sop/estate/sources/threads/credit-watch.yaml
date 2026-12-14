@@ -1,0 +1,49 @@
+id: credit-watch
+kind: email
+channel: finance-close
+subject: Credit advice missing the original line
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-05T09:12:00Z'
+  body: The supplier sent a credit memo against two filter shipments, but the reference only names the truck.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-05T10:12:00Z'
+  body: 'Our parked invoice points to one PO. A different currency appears on the other delivery.
+
+
+    ----- Forwarded correspondence; older evidence follows -----
+
+    > The supplier sent a credit memo against two filter shipments, but the reference only names the truck.'
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-05T11:12:00Z'
+  body: "Freight advised they were separate consignments. I asked the supplier for a line-level reference.\n\n----- Forwarded\
+    \ correspondence; older evidence follows -----\n> Our parked invoice points to one PO. A different currency appears on\
+    \ the other delivery.\n> \n> ----- Forwarded correspondence; older evidence follows -----\n> > The supplier sent a credit\
+    \ memo against two filter shipments, but the reference only names the truck."
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-05T12:12:00Z'
+  body: "Hold the credit unapplied. A revised statement is not a new credit.\n\n----- Forwarded correspondence; older evidence\
+    \ follows -----\n> Freight advised they were separate consignments. I asked the supplier for a line-level reference.\n\
+    > \n> ----- Forwarded correspondence; older evidence follows -----\n> > Our parked invoice points to one PO. A different\
+    \ currency appears on the other delivery.\n> > \n> > ----- Forwarded correspondence; older evidence follows -----\n> >\
+    \ > The supplier sent a credit memo against two filter shipments, but the reference only names the truck."
+  attachments: []
+defects:
+- D-043

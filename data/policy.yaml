@@ -1,0 +1,25 @@
+# Autonomy policy for this data dir: which tier each agent action is in (atlas/policy.py reads it).
+#
+#   T0 read                         runs at once                     check_status, search_tickets, query_data
+#   T1 draft                        runs at once; a PERSON sends it  draft_message
+#   T2 low-risk, reversible write   runs at once WITH guardrails:    subscribe_incident
+#                                   idempotency key, rate limit, audit row, "agent-created" label, undo
+#   T3 consequential                needs a person's approval first  propose_ticket
+#   T4 forbidden                    refused, always                  reset_mfa, change_group_membership, ...
+#
+# Deny by default: an action that is not listed here (and not built into atlas/policy.py) is T4.
+# This file may only make a built-in action STRICTER (a higher tier), never looser: see policy.load().
+# Review it like code: a change here changes what the agent may do without asking anyone.
+actions:
+  check_status:     {tier: T0, why: "reads the public service status page"}
+  search_tickets:   {tier: T0, why: "reads the caller's own ticket drafts"}
+  query_data:       {tier: T0, why: "named read-only queries on a read-only database; no free-form SQL"}
+  draft_message:    {tier: T1, why: "returns text for a person to review and send; Atlas never sends it"}
+  subscribe_incident:
+    tier: T2
+    why: "follows an incident's status updates for the caller; internal, low-risk, undo is one click"
+    rate_limit: {max: 5, per_s: 3600}
+  propose_ticket:   {tier: T3, why: "a ticket pages a human team and starts an SLA clock; the requester approves it"}
+  reset_mfa:        {tier: T4, why: "account takeover risk; the service desk verifies identity in person or by video"}
+  change_group_membership: {tier: T4, why: "changes what a person may read; only the access team, with a ticket"}
+  delete_ticket:    {tier: T4, why: "destroys the audit trail"}

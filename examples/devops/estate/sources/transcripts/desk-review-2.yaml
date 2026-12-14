@@ -1,0 +1,19 @@
+id: desk-review-2
+title: Cover swap
+at: '2026-06-02T00:00:00Z'
+acl:
+- engineering
+speakers:
+- Ana Ruiz
+- Ben Okafor
+turns:
+- speaker: Ana Ruiz
+  t: 0
+  text: I saw your mail but the incoming primary never acknowledged.
+- speaker: Ben Okafor
+  t: 36
+  text: Correct, that was a proposed swap. The original owner remains responsible.
+- speaker: Ana Ruiz
+  t: 72
+  text: Read back the effective shift and the next customer checkpoint before you transfer.
+defects: []

@@ -1,0 +1,28 @@
+id: close-call-10
+title: 'November handoff: AR deduction'
+at: '2026-11-22T15:00:00Z'
+acl:
+- finance
+speakers:
+- Olga Brandt
+- Raj Menon
+turns:
+- speaker: Olga Brandt
+  t: 0
+  text: Did we get the customer's allocation?
+- speaker: Raj Menon
+  t: 11
+  text: They gave a truck number, sorry, not an invoice. That cannot settle a specific trade.
+- speaker: Olga Brandt
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Raj Menon
+  t: 44
+  text: AR keeps the short payment unapplied until the customer provides a reference.
+- speaker: Olga Brandt
+  t: 67
+  text: Raj routes the statement to collections and leaves AP unchanged.
+- speaker: Raj Menon
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

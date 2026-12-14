@@ -1,0 +1,21 @@
+id: transcript-08-fair-lending-review
+title: Compliance Second-Level Fair Lending Review - HL-26-4231
+acl:
+- compliance
+at: '2026-12-09T19:00:00Z'
+speakers:
+- Felix Grant
+- Devon Cho
+defects: []
+turns:
+- speaker: Felix Grant
+  t: 0
+  text: Devon, reviewing declined loan HL-26-4231 — borrower's DTI was 36.2%, which is under our 40% fair lending review trigger.
+- speaker: Devon Cho
+  t: 11
+  text: Right, that one was declined for unverified self-employed business existence and credit score 564, below our 580 FHA
+    floor.
+- speaker: Felix Grant
+  t: 22
+  text: I compared it against 14 similarly situated Q4 applications. Consistent with policy — no disparate treatment. I'll
+    sign off on the second-level review so the adverse action notice goes out well before the 30-day deadline.

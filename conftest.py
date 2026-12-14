@@ -7,7 +7,7 @@ import pytest
 
 LIVE_WEEKS = {
     "live1": ("week0", "task"),
-    "live2": ("week3", "pg"),
+    "live2": ("week3", "ingest", "pg"),
     "live3": ("agent",),
     "live4": ("week4", "week6"),
     "live5": ("week5", "deploy"),

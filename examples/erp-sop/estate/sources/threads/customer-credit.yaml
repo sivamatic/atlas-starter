@@ -1,0 +1,36 @@
+id: customer-credit
+kind: email
+channel: finance-close
+subject: Customer deduction landed in AP inbox
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-18T09:12:00Z'
+  body: We received a deduction notice from a customer. It mentions goods we sold, not materials we bought.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-18T10:12:00Z'
+  body: Route to AR and retain the original sender. AP cannot apply this as a vendor credit.
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-18T11:12:00Z'
+  body: I will ask for the customer account and allocation against the invoice.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-18T12:12:00Z'
+  body: Collections has the reference. Supplier balance unchanged.
+  attachments: []
+defects: []

@@ -1,0 +1,21 @@
+kind: chat
+channel: '#retail-advisors-eu'
+acl: advisors-eu
+defects: []
+messages:
+- from: kyc-lead
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-11-01T10:00:00Z'
+  attachments: []
+  body: We have 18 High-risk KYC reviews overdue past 15 days. Please chase missing Source of Wealth docs
+    via the encrypted portal today so clients don't hit the day-30 automatic payment block.
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-11-01T10:15:00Z'
+  attachments: []
+  body: On it — checking `overdue_kyc_by_risk` for my EU book now.
+id: thread-26-kyc-refresh-backlog

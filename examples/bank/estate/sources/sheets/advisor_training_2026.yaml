@@ -1,0 +1,83 @@
+id: advisor-training-2026
+file: advisor_training_2026.csv
+acl: advisors-all
+messy:
+- encoding-mojibake
+- duplicates
+defects:
+- D-038
+sheets:
+- name: Training_Status
+  header_rows:
+  - - advisor_id
+    - full_name
+    - region
+    - aml_score_pct
+    - suitability_completed
+    - vulnerable_module
+    - bonus_penalty_note
+  columns:
+  - advisor_id
+  - full_name
+  - region
+  - aml_score_pct
+  - suitability_completed
+  - vulnerable_module
+  - note
+  rows:
+  - - elena
+    - Elena Marsh
+    - EU
+    - 96
+    - '2026-09-12'
+    - PASS
+    - Compliant
+  - - kenji
+    - Kenji Arai
+    - APAC
+    - 94
+    - '2026-09-18'
+    - PASS
+    - Compliant
+  - - ruth
+    - Ruth Baptiste
+    - EU
+    - 98
+    - '2026-09-10'
+    - PASS
+    - Compliant
+  - - omar
+    - Omar Haddad
+    - ALL
+    - 100
+    - '2026-09-04'
+    - PASS
+    - Compliance Lead
+  - - lukas
+    - Lukas MÃ¼ller
+    - EU
+    - 91
+    - '2026-09-22'
+    - PASS
+    - Eligible for â‚¬500 cert stipend
+  - - lukas
+    - Lukas MÃ¼ller
+    - EU
+    - 91
+    - '2026-09-22'
+    - PASS
+    - Eligible for â‚¬500 cert stipend
+  - - marie
+    - Marie LefÃ¨vre
+    - EU
+    - 88
+    - '2026-09-29'
+    - PASS
+    - Completed at CafÃ© branch workshop
+  - - intern
+    - Ivy Chen
+    - EU
+    - 0
+    - NOT_STARTED
+    - PENDING
+    - No advisory entitlements

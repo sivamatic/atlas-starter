@@ -1,0 +1,9 @@
+id: SH-vendor-sla
+file: vendor-sla.xlsx
+defects: []
+messy: []
+sheets:
+  - name: Cases
+    header_rows: 1
+    columns: [Vendor, Case, Severity, Response minutes, Resolve hours, State, Opened]
+    gen: vendor_sla_rows

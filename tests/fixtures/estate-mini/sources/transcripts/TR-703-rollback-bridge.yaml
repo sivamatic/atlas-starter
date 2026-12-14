@@ -1,0 +1,12 @@
+id: TR-703
+title: INC-2041 bridge call - vpn-euw-02 rollback
+at: 2026-10-27T21:30:00+00:00
+speakers:
+  - {id: jo, name: Jo Alvarez}
+  - {id: chris, name: Chris Okonkwo}
+defects: [D-008]
+turns:
+  - {speaker: jo, t: 0, text: "Okay, um, this is the bridge for INC2041. The node is drained, eleven sessions left."}
+  - {speaker: chris, t: 9, text: "Good. Uh, go ahead with the rollback to 6.2.11 and tell me when it is back."}
+  - {speaker: jo, t: 18, text: "Rollback done. The node is back and taking sessions. No drops in the first five minutes."}
+  - {speaker: chris, t: 30, text: "Great. Keep watching for thirty minutes, then close the change and update INC 2041."}

@@ -1,0 +1,22 @@
+kind: email
+subject: 'OMS Block: Expired RPQ for CUST-00511 before CV-SDB-APAC order'
+acl: advisors-apac
+defects: []
+messages:
+- from: kenji.arai@corvane.example
+  to:
+  - advice-standards@corvane.example
+  cc: []
+  at: '2026-10-23T04:15:00Z'
+  attachments: []
+  body: Client CUST-00511 last completed an RPQ on 2024-08-19 (26 months ago). OMS blocked the CV-SDB-APAC
+    recommendation. Confirming 24-month validity still applies with no grace period?
+- from: advice-standards@corvane.example
+  to:
+  - kenji.arai@corvane.example
+  cc: []
+  at: '2026-10-23T04:50:00Z'
+  attachments: []
+  body: Correct — strict 24-month validity (`suitability`). Complete a fresh RPQ on a recorded line before
+    recommending any fund.
+id: thread-06-rpq-expired-block

@@ -1,0 +1,15 @@
+id: thr-chat-ehr-support-01
+kind: chat
+channel: "#ehr-support"
+acl: [staff, admin]
+defects: []
+messages:
+  - from: maria
+    at: "2026-10-28T08:20:00-07:00"
+    body: "CloudFax inbound queue looks slow — two Harborview Cardiology faxes haven't landed in the EHR inbox yet."
+  - from: samir
+    at: "2026-10-28T08:26:00-07:00"
+    body: "Checking `CFX-INBOUND-01` now per `runbook-cloudfax-ehr-bridge`. Restarted `cloudfax-bridge-worker`; both faxes just delivered with clean webhook receipts."
+  - from: maria
+    at: "2026-10-28T08:29:00-07:00"
+    body: "Seeing them now, thanks Samir! Also please delete that ancient 2022 RightFax v10 wiki page — a new coordinator almost tried to open Windows Server 2016."

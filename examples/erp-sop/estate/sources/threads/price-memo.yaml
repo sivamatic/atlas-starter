@@ -1,0 +1,36 @@
+id: price-memo
+kind: chat
+channel: buyer-desk
+subject: Price amendment before delivery
+acl:
+- procurement
+messages:
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-12T09:12:00Z'
+  body: The supplier rounded each unit price on the replacement quote. Is the revised order still in the same approval band?
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-12T10:12:00Z'
+  body: Calculate the entire commitment, not just the line difference.
+  attachments: []
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-12T11:12:00Z'
+  body: The rate at the end of the month is not the order-day rate. I'll recover the order record.
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-12T12:12:00Z'
+  body: Send the revised USD basis and the dated approval chain.
+  attachments: []
+defects: []

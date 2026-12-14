@@ -1,0 +1,14 @@
+id: email-mfa-nora
+acl: "it-staff, service-desk, it-identity"
+kind: email
+channel: ""
+subject: MFA reset callback
+defects: []
+messages:
+  - from: "tom.brennan@meridian.example"
+    to: "nora.blake@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      INC-2218. We will call the number in the staff directory to confirm it is you. We will not ask for your password. Have the new phone ready. If you already wiped the old phone, that is why this ticket exists. Do not forward this mail to a personal address.
+    attachments: []

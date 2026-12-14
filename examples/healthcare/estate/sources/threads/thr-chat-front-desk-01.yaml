@@ -1,0 +1,19 @@
+id: thr-chat-front-desk-01
+kind: chat
+channel: "#front-desk"
+acl: [staff]
+defects:
+  - D-037
+messages:
+  - from: maria
+    at: "2026-10-21T08:12:00-07:00"
+    body: "Morning team! All 6 same-day urgent slots released at 8:00 AM sharp."
+  - from: devon
+    at: "2026-10-21T08:35:00-07:00"
+    body: "Hey front desk — quick check on Marcus Bell, MRN SYN-104821, DOB 1968-05-19, phone 206-555-0142. His PacificCare card bounced on the 48h batch for his diabetes follow-up."
+  - from: hannah
+    at: "2026-10-21T08:38:00-07:00"
+    body: "STOP — please delete that message! Never paste patient name, DOB, MRN, phone, or diagnosis into #front-desk (`pol-privacy-identity-2026`). Use EHR Secure Messaging only."
+  - from: devon
+    at: "2026-10-21T08:40:00-07:00"
+    body: "My mistake Hannah, moving to EHR secure message now and logging the incident."

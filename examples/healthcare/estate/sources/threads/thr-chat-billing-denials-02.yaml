@@ -1,0 +1,12 @@
+id: thr-chat-billing-denials-02
+kind: chat
+channel: "#billing-denials"
+acl: [billing, admin]
+defects: []
+messages:
+  - from: devon
+    at: "2026-10-31T14:00:00-07:00"
+    body: "Quick reminder on charity care write-offs (`sop-charity-care-writeoff`): balances under $500 go to Billing Lead, $500-$2,499 need Clinic Operations Director, >= $2,500 need Director + CFO."
+  - from: elena
+    at: "2026-10-31T14:12:00-07:00"
+    body: "And remember we never send balances under $250 to collections and never report medical debt to credit bureaus."

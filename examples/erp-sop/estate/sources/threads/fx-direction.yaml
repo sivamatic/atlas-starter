@@ -1,0 +1,36 @@
+id: fx-direction
+kind: email
+channel: finance-close
+subject: Currency quote direction for consolidation
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-11T09:12:00Z'
+  body: I have a 1.08 rate beside EUR. Do we divide to get USD?
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-11T10:12:00Z'
+  body: The sheet says USD per unit. Multiply the EUR amount; keep the quote date with the workpaper.
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-11T11:12:00Z'
+  body: I found a trailing space on EUR. Will retain the raw key and normalize the join field.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-11T12:12:00Z'
+  body: Controller approved the USD-per-EUR direction, not the old reverse quote.
+  attachments: []
+defects: []

@@ -1,0 +1,24 @@
+id: notice-4102
+kind: email
+subject: Draft only | INC-4102 | read the latest order
+acl:
+- support
+- incident-managers
+messages:
+- from: support@example.com
+  to:
+  - comms@example.com
+  cc: []
+  at: '2026-12-03T09:11:00Z'
+  body: 'Draft: Customers in central may have difficulty when they read the latest order. We are investigating. Please review
+    the scope before publication.'
+  attachments: []
+- from: comms@example.com
+  to:
+  - support@example.com
+  cc: []
+  at: '2026-12-03T09:14:00Z'
+  body: Approved wording only. Do not promise restoration or name a provider. The next update is due 30 minutes after publication;
+    this email does not publish it.
+  attachments: []
+defects: []

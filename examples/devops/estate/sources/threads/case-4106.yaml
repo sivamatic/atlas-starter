@@ -1,0 +1,32 @@
+id: case-4106
+kind: email
+subject: 'Cloud relay case CR-726: west observation window'
+acl:
+- engineering
+messages:
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-07T09:18:00Z'
+  body: During INC-4106 customers in west could not reliably download an order report. Please compare your interval with our
+    UTC window; do not send tenant payloads.
+  attachments: []
+- from: cloud-care@example.com
+  to:
+  - vendor-desk@example.com
+  cc: []
+  at: '2026-12-07T09:31:00Z'
+  body: We are checking the upstream edge, not the application. Is oldest queued job age from a customer operation or a transport
+    probe?
+  attachments: []
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-07T10:18:00Z'
+  body: Confirmed in the customer path. Large backfills occupied the small interactive work slots. The deployment under review
+    was DEP-6106. The attached release identifies the affected ring.
+  attachments:
+  - release-report-worker
+defects: []

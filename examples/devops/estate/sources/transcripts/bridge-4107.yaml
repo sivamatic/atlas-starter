@@ -1,0 +1,38 @@
+id: bridge-4107
+title: INC-4107 status-publisher incident bridge
+acl:
+- incident-managers
+at: '2026-12-08T09:21:00Z'
+speakers:
+- Ana Ruiz
+- Ben Okafor
+- Lee Moreau
+turns:
+- speaker: Ana Ruiz
+  t: 0
+  text: Starting INC-4107. Lee, who cannot read an incident update? The graph alone isn't an impact statement.
+- speaker: Lee Moreau
+  t: 18
+  text: Reports are from east. I can see the same failure on the customer path.
+- speaker: Ben Okafor
+  t: 47
+  text: The last marker says DEP-6107. Wait, that's the deploy time, not the impact time.
+- speaker: Ana Ruiz
+  t: 63
+  text: Right. Start impact at 2026-12-08T09:21:00Z. Record the old time as a marker. What do the traces say?
+- speaker: Ben Okafor
+  t: 109
+  text: A draft acknowledgement was counted as a public write.
+- speaker: Lee Moreau
+  t: 155
+  text: Sorry, you're breaking up. I heard a hypothesis, not a confirmed public cause. I'll draft the impact only.
+- speaker: Ana Ruiz
+  t: 192
+  text: Correct. Before we say recovered, read the published revision from a clean session. Make the read-back independent.
+- speaker: Ben Okafor
+  t: 1920
+  text: The independent check succeeded. Impact was 32 minutes. communications duty steward will own the follow-up.
+- speaker: Lee Moreau
+  t: 1952
+  text: I have a recovery draft, not a posted notice. Please approve the audience and the wording.
+defects: []

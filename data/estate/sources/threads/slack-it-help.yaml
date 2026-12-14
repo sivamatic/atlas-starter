@@ -1,0 +1,91 @@
+id: slack-it-help
+acl: "all-staff, it-staff, service-desk"
+kind: chat
+channel: "#it-help"
+subject: ""
+defects: [D-042]
+messages:
+  - from: "priya.nair@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T13:44:00Z"
+    body: |
+      VPN dropping every few minutes on LT-2041. Customer call at 15:00 Austin. Restarted once.
+    attachments: []
+  - from: "luis.ortega@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T13:46:00Z"
+    body: |
+      Use Settings, Gateway, US-East. That is INC-2041. I will link a ticket.
+    attachments: []
+  - from: "marcus.lee@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T14:02:00Z"
+    body: |
+      Wi-Fi is fine here. This is not my Excel issue. Different ticket.
+    attachments: []
+  - from: "amina.adler@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T14:20:00Z"
+    body: |
+      Please call my personal mobile 512-555-0177 instead of the directory. I am in a lobby.
+    attachments: []
+  - from: "luis.ortega@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T14:22:00Z"
+    body: |
+      We use the directory number. I am not copying that mobile into the ticket.
+    attachments: []
+  - from: "nora.blake@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T15:28:00Z"
+    body: |
+      Printer on floor 3 jammed. Not the VPN. Badge did nothing.
+    attachments: []
+  - from: "aisha.rahman@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T15:33:00Z"
+    body: |
+      PR-AUS-3E is the jam. Use the west printer. Do not pull the amber tray.
+    attachments: []
+  - from: "ben.berg@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T16:01:00Z"
+    body: |
+      Is the guest password still on the wiki? A visitor is at reception.
+    attachments: []
+  - from: "luis.ortega@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T16:04:00Z"
+    body: |
+      No shared password. I will issue a voucher. Ignore any page that says Welcome2024.
+    attachments: []
+  - from: "dana.okafor@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T16:40:00Z"
+    body: |
+      HR question, not for this channel. I will use the HR queue.
+    attachments: []
+  - from: "owen.grant@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T17:05:00Z"
+    body: |
+      Loaner collected. Signed the form. Charger was in the bag.
+    attachments: []
+  - from: "luis.ortega@meridian.example"
+    to: "#it-help"
+    cc: ""
+    at: "2026-10-27T17:12:00Z"
+    body: |
+      Thanks. After 18:00 this channel is not a page. Phone 512-555-0190 for a sev1.
+    attachments: []

@@ -1,0 +1,21 @@
+id: email-marcus-excel
+acl: "it-staff, service-desk"
+kind: email
+channel: ""
+subject: Excel add-in blocked on LT-1882
+defects: []
+messages:
+  - from: "marcus.lee@meridian.example"
+    to: "itsm@meridian.example"
+    cc: ""
+    at: "2026-10-28T14:10:00Z"
+    body: |
+      The month-end add-in will not load on LT-1882. The popup says application control blocked it. I need it before the October close pack on 30 October. This is not a VPN drop. Wi-Fi is fine.
+    attachments: []
+  - from: "aisha.rahman@meridian.example"
+    to: "marcus.lee@meridian.example"
+    cc: ""
+    at: "2026-10-28T14:40:00Z"
+    body: |
+      Ticket INC-2233. The block is policy APP-EXCEL-ADDIN, not malware. I have asked your manager to approve the software request. Do not download the add-in from a mail link.
+    attachments: []

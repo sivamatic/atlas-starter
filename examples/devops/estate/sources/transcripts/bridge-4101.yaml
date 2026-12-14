@@ -1,0 +1,38 @@
+id: bridge-4101
+title: INC-4101 search-gateway incident bridge
+acl:
+- incident-managers
+at: '2026-12-02T09:03:00Z'
+speakers:
+- Ana Ruiz
+- Ben Okafor
+- Lee Moreau
+turns:
+- speaker: Ana Ruiz
+  t: 0
+  text: Starting INC-4101. Lee, who cannot search the catalogue? The graph alone isn't an impact statement.
+- speaker: Lee Moreau
+  t: 18
+  text: Reports are from east. I can see the same failure on the customer path.
+- speaker: Ben Okafor
+  t: 47
+  text: The last marker says DEP-6101. Wait, that's the deploy time, not the impact time.
+- speaker: Ana Ruiz
+  t: 63
+  text: Right. Start impact at 2026-12-02T09:03:00Z. Record the old time as a marker. What do the traces say?
+- speaker: Ben Okafor
+  t: 109
+  text: One edge served the leaf certificate without its intermediate.
+- speaker: Lee Moreau
+  t: 155
+  text: Sorry, you're breaking up. I heard a hypothesis, not a confirmed public cause. I'll draft the impact only.
+- speaker: Ana Ruiz
+  t: 192
+  text: Correct. Before we say recovered, verify both chain and expiry from outside the edge. Make the read-back independent.
+- speaker: Ben Okafor
+  t: 1200
+  text: The independent check succeeded. Impact was 20 minutes. discovery release steward will own the follow-up.
+- speaker: Lee Moreau
+  t: 1232
+  text: I have a recovery draft, not a posted notice. Please approve the audience and the wording.
+defects: []

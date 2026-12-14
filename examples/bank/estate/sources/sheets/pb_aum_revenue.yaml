@@ -1,0 +1,69 @@
+id: pb-aum-revenue
+file: pb_aum_revenue.xlsx
+acl: private-banking
+messy:
+- free-text-in-numeric-column
+- notes-in-cells
+defects:
+- D-037
+sheets:
+- name: PB_EU_Book_Q3
+  header_rows:
+  - - Customer ID
+    - Client Name
+    - RM
+    - AUM (EUR)
+    - Net AMF %
+    - Q3 Fee Billed (EUR)
+    - Lombard Drawn (EUR)
+  columns:
+  - customer_id
+  - client_name
+  - rm
+  - aum_eur
+  - net_amf_pct
+  - q3_fee_eur
+  - lombard_eur
+  rows:
+  - - CUST-00018
+    - Claire Beaumont-Vasseur
+    - ruth
+    - 4200000
+    - 0.73
+    - 6825.0
+    - 600000
+  - - CUST-00029
+    - Jean-Luc Delacroix
+    - ruth
+    - 3150000
+    - 0.85
+    - 6187.5
+    - 950000
+  - - CUST-00041
+    - Astrid Lindholm-Berg
+    - ruth
+    - 8500000
+    - 0.70% (pending Reg Head)
+    - TBD
+    - 0
+  - - CUST-00055
+    - Dr. Henrik Lindqvist
+    - ruth
+    - ~3.2M
+    - waived Q3 onboarding
+    - 0
+    - N/A
+  - - CUST-00062
+    - Matteo Conti
+    - ruth
+    - 2400000
+    - 0.8
+    - 4600.0
+    - 400000
+  - - CUST-00074
+    - Helene Vandamme
+    - ruth
+    - 1850000
+    - 0.85
+    - 3931.25
+    - none

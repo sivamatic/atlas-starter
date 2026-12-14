@@ -1,0 +1,19 @@
+id: desk-review-1
+title: Budget council
+at: '2026-06-01T00:00:00Z'
+acl:
+- engineering
+speakers:
+- Ana Ruiz
+- Ben Okafor
+turns:
+- speaker: Ana Ruiz
+  t: 0
+  text: The average of daily percentages passed. Why did the freeze fire?
+- speaker: Ben Okafor
+  t: 36
+  text: Wait, those days had different volumes. Sum the eligible and failed operations first.
+- speaker: Ana Ruiz
+  t: 72
+  text: I'll record the 28 complete UTC days; today's partial row stays out.
+defects: []

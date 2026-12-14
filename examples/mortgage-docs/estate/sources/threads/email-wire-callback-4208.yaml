@@ -1,0 +1,16 @@
+id: email-wire-callback-4208
+kind: email
+acl:
+- loan-staff
+- closing
+subject: HL-26-4208 Carlos Mendez - Title Wire Callback Verified
+defects: []
+messages:
+- from: tessa.kowalski@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-12-11T18:30:00Z'
+  attachments: []
+  body: Completed independent wire callback for HL-26-4208 with Sierra Nevada Title using our Title Registry phone (775) 555-0184.
+    ABA routing and escrow account verified. Ready for Dec 15 funding.

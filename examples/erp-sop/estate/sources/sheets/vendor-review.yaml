@@ -1,0 +1,166 @@
+id: vendor-review
+file: vendor-review.xlsx
+acl:
+- procurement
+sheets:
+- name: Supplier checkpoints
+  header_rows:
+  - - November close | Supplier checkpoints | working copy
+    - ''
+    - ''
+    - ''
+    - ''
+  columns:
+  - Vendor
+  - Legal name
+  - Currency
+  - State
+  - Checkpoint
+  rows:
+  - - V-0001
+    - Alder Motion Works
+    - USD
+    - active
+    - verified
+  - - V-0002
+    - Alder Castings Works
+    - EUR
+    - active
+    - verified
+  - - V-0003
+    - Alder Fluid Works
+    - GBP
+    - active
+    - verified
+  - &id001
+    - V-0004
+    - Alder Controls Works
+    - CAD
+    - active
+    - verified
+  - - V-0005
+    - Alder Fastener Works
+    - USD
+    - active
+    - verified
+  - - V-0006
+    - Alder Packing Works
+    - EUR
+    - active
+    - verified
+  - - V-0007
+    - Alder Drive Works
+    - GBP
+    - active
+    - verified
+  - - V-0008
+    - Alder Filtration Works
+    - CAD
+    - active
+    - verified
+  - - V-0009
+    - Cobalt Motion Works
+    - EUR
+    - active
+    - verified
+  - - V-0010
+    - Cobalt Castings Works
+    - GBP
+    - active
+    - verified
+  - - V-0011
+    - Cobalt Fluid Works
+    - CAD
+    - active
+    - verified
+  - - V-0012
+    - Cobalt Controls Works
+    - USD
+    - active
+    - verified
+  - - V-0013
+    - Cobalt Fastener Works
+    - EUR
+    - active
+    - verified
+  - - V-0014
+    - Cobalt Packing Works
+    - GBP
+    - active
+    - verified
+  - - V-0015
+    - Cobalt Drive Works
+    - CAD
+    - active
+    - verified
+  - - V-0016
+    - Cobalt Filtration Works
+    - USD
+    - active
+    - verified
+  - - V-0017
+    - Elm Motion Works
+    - GBP
+    - active
+    - verified
+  - - V-0018
+    - Elm Castings Works
+    - CAD
+    - active
+    - verified
+  - - V-0019
+    - Elm Fluid Works
+    - USD
+    - active
+    - verified
+  - - V-0020
+    - Elm Controls Works
+    - EUR
+    - active
+    - verified
+  - - V-0021
+    - Elm Fastener Works
+    - GBP
+    - active
+    - verified
+  - - V-0022
+    - Elm Packing Works
+    - CAD
+    - active
+    - verified
+  - - V-0023
+    - Elm Drive Works
+    - USD
+    - active
+    - verified
+  - - V-0024
+    - Elm Filtration Works
+    - EUR
+    - active
+    - verified
+  - - V-0025
+    - Fir Motion Works
+    - CAD
+    - active
+    - verified
+  - - V-0026
+    - Fir Castings Works
+    - USD
+    - active
+    - verified
+  - - V-0027
+    - Fir Fluid Works
+    - EUR
+    - active
+    - verified
+  - - V-0028
+    - Fir Controls Works
+    - GBP
+    - active
+    - verified
+  - *id001
+  hidden: false
+messy:
+- duplicates
+defects:
+- D-037

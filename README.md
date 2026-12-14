@@ -16,12 +16,12 @@ Use **synthetic data only**: made-up names, made-up tickets, made-up numbers tha
 
 ## The six live weeks
 
-The repo grows by one milestone per live week. A **marker** is a label on a group of tests. Each live week has its own marker, so `pytest -m live2` runs exactly the tests for live week 2. The name in brackets is the marker inside the test files (the week sections below use it): `live2` is the same tests as `week3` plus `pg`.
+The repo grows by one milestone per live week. A **marker** is a label on a group of tests. Each live week has its own marker, so `pytest -m live2` runs exactly the tests for live week 2. The name in brackets is the marker inside the test files (the week sections below use it): `live2` is the same tests as `week3` and `ingest`, plus `pg`.
 
 | Live week | Theme | Run | What you build | Core time |
 |---|---|---|---|---|
 | 1 | How AI apps work | `pytest -m live1` (`week0`, `task`) | **Hello Atlas.** Health and readiness checks. A provider adapter with record and replay. A budget guardrail and a kill switch. **Your own task:** one job from your work, with structured output through `POST /v1/task` | 6-8 h |
-| 2 | Retrieval | `pytest -m live2` (`week3`, and `pg`, optional) | **Answers with sources.** Hybrid search: keyword + vector, fused with RRF, on Postgres + pgvector. Permissions inside the search. Answers that cite their sources, or refuse | 6-8 h |
+| 2 | Retrieval | `pytest -m live2` (`week3`, `ingest`, and `pg`, optional) | **From a messy estate to AI-ready data:** load, clean, deduplicate, redact and chunk a customer's documents; structured data to a read-only database; a report with tokens and cost before and after. **Answers with sources.** Hybrid search: keyword + vector, fused with RRF, on Postgres + pgvector. Permissions inside the search. Answers that cite their sources, or refuse | 6-8 h |
 | 3 | Agents | `pytest -m live3` (`agent`) | **A bounded agent.** The agent loop with a read-only tool. A `propose_ticket` tool behind an approval step. A small MCP server that other AI tools can call | 6-8 h |
 | 4 | Evals and observability | `pytest -m live4` (`week4`, `week6`) | **Evals and a merge gate.** A golden set, recall, citation precision, refusal accuracy and a permission-leak count. A reranker that measurably helps. **Tracing:** one trace per request, OpenTelemetry export, a `/metrics` endpoint | 6-8 h |
 | 5 | Local models, fine-tuning and deployment | `pytest -m live5` (`week5`, `deploy`) | **Approved tickets, exactly once**, even with double clicks, races and a flaky ticket system. **Deploy:** a Dockerfile, Azure Container Apps, optional Kubernetes | 6-8 h |
@@ -259,6 +259,37 @@ Three lessons:
 2. Retrieval quality needs its own eval (Unit 3 · Recall).
 3. Small models are inconsistent. That is why the evals in Unit 4 run many times.
 
+## Week 2: from a messy estate to AI-ready data (live week 2)
+
+A real customer does not hand you clean markdown. They hand you an **estate**: wiki exports, PDFs, scans, Word files, email threads, chat exports, spreadsheets, a database and logs. Some copies are old, some contradict each other, and some contain personal data. This week you turn an estate into data Atlas can safely use, and you measure what that saves.
+
+1. Build the estate. An estate is committed as sources; the raw files are generated (`build/` is not in git):
+   ```
+   python tools/estate.py build core
+   ```
+2. Run `pytest -m ingest`. The tests use a small committed estate (`tests/fixtures/estate-mini`), so they need no build step. The new TODOs:
+
+   | File | What to write |
+   |---|---|
+   | `atlas/ingest/clean.py` | `dedupe()`: one copy of each document, exact and near duplicates |
+   | `atlas/ingest/clean.py` | `resolve_versions()`: only the version in force (superseded, draft, stale) |
+   | `atlas/ingest/clean.py` | `redact()`: personal data and secrets out before anything is embedded |
+   | `atlas/ingest/chunk.py` | `chunk()`: token-budgeted chunks that keep their heading and ACL |
+
+   Provided, worth reading: the loaders for every format (`loaders.py`), the OCR adapter (`ocr.py`), ACL checks (deny by default), injection scanning, the SQLite store for structured data (`store.py`) and the report (`report.py`).
+3. Run the pipeline and read its report:
+   ```
+   python -m atlas.ingest core --out var/curated/core
+   ```
+   It writes the KB, `db.sqlite` (tables, read-only) and `ingest-report.md`: what was kept, dropped and quarantined and why, the planted defects it found, and the tokens and cost per 1,000 questions before and after. OCR uses recorded text by default (`--ocr replay`). `--ocr tesseract` and `--ocr vision` are optional.
+4. Point Atlas at the result:
+   ```
+   $env:ATLAS_DATA_DIR="var\curated\core"     # macOS/Linux: export ATLAS_DATA_DIR=var/curated/core
+   ```
+   Numbers questions go to the `query_data` tool. It runs only the named, parameterised queries in the estate's `queries.yaml`, on a read-only connection, with a row limit. There is no free-form text-to-SQL.
+
+Stuck? Worked solutions are in `solutions/ingest/`.
+
 ## Agents (live week 3)
 
 An **agent** is a model that can call tools in a loop. This week you write that loop, and you let the agent take one action that changes data, but only after a person says yes.
@@ -302,6 +333,18 @@ An **agent** is a model that can call tools in a loop. This week you write that 
      Then ask the chat to search Priya's ticket drafts. Drafts come from `ATLAS_DB_URL`. With no database set, the list is empty.
 
    Never give an MCP server a tool that writes without the same approval step.
+
+5. **Autonomy tiers.** Every tool has a tier in `policy.yaml` (in the data folder; `atlas/policy.py` reads it):
+
+   | Tier | Meaning | Example |
+   |---|---|---|
+   | T0 | read only | `check_status`, `search_tickets`, `query_data` |
+   | T1 | a draft; a person sends it | `draft_message` |
+   | T2 | small, reversible writes, without asking, behind guardrails | `subscribe_incident` |
+   | T3 | writes that need a person's approval | `propose_ticket` |
+   | T4 | never, whatever the model asks. Anything not listed is T4 (deny by default) | `reset_mfa`, `delete_ticket` |
+
+   T2 runs only through `Guardrails.run()` (a TODO in `policy.py`): an idempotency key, a rate limit, an audit row, an `agent-created` label and a way to undo. `policy.yaml` can only make an action stricter, never looser. Check it with `pytest -m agent -k "policy or tier"`.
 
 Stuck? Worked solutions are in `solutions/agent/`.
 
@@ -648,7 +691,7 @@ gitleaks scans the commits of each push and pull request, so a key that was adde
 
 How solutions are applied:
 
-- They stack up, in the order week0, week3, agent, week4, week5, week6, then any other folder (such as `task`) by name. The order is `ORDER` in `tools/apply_solutions.py`.
+- They stack up, in the order week0, week3, ingest, agent, week4, week5, week6, then any other folder (such as `task`) by name. The order is `ORDER` in `tools/apply_solutions.py`.
 - `python tools/apply_solutions.py <dir>` builds a solved copy anywhere. `--upto week4` stops early.
 - A new TODO must not sit on an earlier week's code path. If it did, that week's tests would fail too. That is why `rerank.DEFAULT` is `"off"` in the starter.
 

@@ -1,0 +1,50 @@
+id: customer-checkpoints
+file: customer-checkpoints.xlsx
+author: Quillstone operations desk
+sheets:
+- name: Draft queue
+  header_rows: 1
+  columns:
+  - incident
+  - draft_revision
+  - state
+  - published_receipt
+  rows:
+  - - INC-4100
+    - R-10
+    - draft
+    - not published
+  - - INC-4101
+    - R-11
+    - 'draft '
+    - not published
+  - - INC-4102
+    - R-12
+    - draft
+    - not published
+  - - INC-4103
+    - R-13
+    - 'draft '
+    - not published
+  - - INC-4104
+    - R-14
+    - draft
+    - not published
+  - - INC-4105
+    - R-15
+    - 'draft '
+    - not published
+  - - INC-4106
+    - R-16
+    - draft
+    - not published
+  - - INC-4107
+    - R-17
+    - 'draft '
+    - not published
+messy:
+- trailing-spaces
+acl:
+- support
+- incident-managers
+defects: []

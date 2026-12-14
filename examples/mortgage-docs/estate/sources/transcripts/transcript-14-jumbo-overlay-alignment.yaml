@@ -1,0 +1,18 @@
+id: transcript-14-jumbo-overlay-alignment
+title: Credit Policy Alignment - Retracting Conflicting 47% Jumbo DTI Memo
+acl:
+- underwriting
+- operations
+at: '2026-12-05T16:15:00Z'
+speakers:
+- Devon Cho
+- Omar Reyes
+defects: []
+turns:
+- speaker: Omar Reyes
+  t: 0
+  text: Devon, branch managers are still forwarding that Secondary Marketing memo saying jumbo DTI can go to 47%.
+- speaker: Devon Cho
+  t: 9
+  text: 'Credit Committee confirmed this morning: hard cap stays 45% with senior underwriter sign-off across ALL programs
+    including jumbo. I posted the final decision in #loan-ops and we''re flagging the memo as a conflict in Atlas.'

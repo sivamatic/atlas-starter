@@ -1,0 +1,55 @@
+id: sheet-fee-tolerance-audit
+file: fee-tolerance-audit.csv
+messy:
+- encoding-mojibake
+- mixed-units
+defects:
+- D-021
+- D-027
+sheets:
+- name: TRID_Tolerance_Q4
+  header_rows:
+  - - Loan ID
+    - Fee Name
+    - Tolerance Bucket
+    - LE Amount
+    - CD Amount
+    - Variance
+    - Cure Required
+  columns:
+  - loan_id
+  - fee_name
+  - tolerance_bucket
+  - le_amount
+  - cd_amount
+  - variance
+  - cure_required
+  rows:
+  - - HL-26-4208
+    - Underwriting Fee â€” Origination
+    - 0%
+    - $1,195.00
+    - $1,195.00
+    - '0.00'
+    - 'No'
+  - - HL-26-4208
+    - Title Settlement Fee
+    - 10%
+    - '1250'
+    - $1,250.00
+    - 0%
+    - 'No'
+  - - HL-26-4223
+    - Title Settlement Fee
+    - 10%
+    - $1,105.00
+    - $1,250.00
+    - +$145 (6.2%)
+    - 'No'
+  - - HL-26-4099
+    - Underwriting Fee â€” Origination
+    - 0%
+    - $1,195.00
+    - $1,345.00
+    - +$150.00
+    - YES - $150 Lender Credit

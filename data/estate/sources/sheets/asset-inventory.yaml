@@ -1,0 +1,9 @@
+id: SH-asset-inventory
+file: asset-inventory.xlsx
+defects: [D-018, D-020, D-023, D-038, D-040]
+messy: [merged-headers, mixed-units, totals-row, duplicates, trailing-spaces, notes-in-cells, date-formats]
+sheets:
+  - name: Assets
+    header_rows: 3
+    columns: [Site, Floor, Asset tag, Type, Model, Assigned, Weight, Screen, Purchase date, Cost]
+    gen: asset_inventory_rows

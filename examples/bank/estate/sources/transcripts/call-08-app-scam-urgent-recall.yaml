@@ -1,0 +1,25 @@
+title: 'Recorded Call: Urgent APP Scam Report & 15-Minute Wire Recall'
+at: '2026-10-27T12:58:00Z'
+acl: advisors-all
+speakers:
+- Elena Marsh (Advisor)
+- Beatrice Meyer (Client, CUST-00614)
+defects: []
+turns:
+- speaker: Beatrice Meyer (Client, CUST-00614)
+  t: 0
+  text: Elena, please help! Ten minutes ago I wired 18,400 euros to what I thought was my builder's new
+    IBAN, and he just called saying his email was hacked!
+- speaker: Elena Marsh (Advisor)
+  t: 14
+  text: Stay calm Mrs Meyer, we are inside our 15-minute urgent recall window. I am freezing your online
+    banking and beneficiary templates right now and triggering a SWIFT camt.056 recall with Fraud Ops
+    on transaction TX-009841.
+- speaker: Beatrice Meyer (Client, CUST-00614)
+  t: 31
+  text: Will I get my money back?
+- speaker: Elena Marsh (Advisor)
+  t: 35
+  text: Fraud Ops is contacting the receiving bank immediately, and please file a police report today.
+    Eligible retail APP scam claims are also covered up to 85,000 EUR under our reimbursement policy.
+id: call-08-app-scam-urgent-recall

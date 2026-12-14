@@ -1,0 +1,13 @@
+id: call-loaner
+acl: "it-staff, service-desk"
+title: "Loaner desk, Owen Grant"
+at: "2026-10-26T18:40:00Z"
+speakers: [Aisha Rahman, Owen Grant]
+defects: []
+turns:
+  - {speaker: Owen Grant, t: 0, text: "I cracked the screen on floor 4. Photo is in the ticket."}
+  - {speaker: Aisha Rahman, t: 8, text: "INC-2210. Loaner is here on floor 3. You are two years into a four-year cycle. This is not a refresh."}
+  - {speaker: Owen Grant, t: 16, text: "Can I just keep the loaner as the replacement?"}
+  - {speaker: Aisha Rahman, t: 24, text: "Not without your manager on the ticket. Sign the handover. Charger count is one. Tag goes on the form before you leave."}
+  - {speaker: Owen Grant, t: 35, text: "Signed. The photo is ugly. Sorry."}
+  - {speaker: Aisha Rahman, t: 45, text: "The photo is the record. You are done."}

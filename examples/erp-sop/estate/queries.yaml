@@ -1,0 +1,68 @@
+- name: invoices_on_hold
+  description: Open payment holds by vendor. Amounts in minor units.
+  sql: SELECT invoice_id, po_id, currency, gross_minor, reason FROM invoices WHERE vendor_id=:vendor_id AND status='hold'
+    ORDER BY invoice_id
+  params:
+  - vendor_id
+  acl:
+  - finance
+- name: period_match_exceptions
+  description: Three-way match exceptions issued within a half-open date interval.
+  sql: SELECT invoice_id, vendor_id, po_id, currency, gross_minor FROM v_match_exceptions WHERE issued_on>=:start_date AND
+    issued_on<:end_date ORDER BY invoice_id
+  params:
+  - start_date
+  - end_date
+  acl:
+  - finance
+- name: po_approval_chain
+  description: Order value in USD minor units and the recorded approval sequence.
+  sql: SELECT p.po_id,p.usd_minor,a.sequence_no,a.approver_role,a.decision FROM purchase_orders p JOIN approvals a ON a.po_id=p.po_id
+    WHERE p.po_id=:po_id ORDER BY a.sequence_no
+  params:
+  - po_id
+  acl:
+  - procurement
+  - finance
+- name: invoice_status
+  description: Posting and settlement status for one invoice. Null payment means no settlement.
+  sql: SELECT i.invoice_id,i.po_id,i.status,i.reason,i.currency,i.net_minor,i.tax_minor,i.gross_minor,i.due_on,p.payment_id,p.settled_on
+    FROM invoices i LEFT JOIN payments p ON p.invoice_id=i.invoice_id WHERE i.invoice_id=:invoice_id
+  params:
+  - invoice_id
+  acl:
+  - finance
+- name: po_receipt_lines
+  description: Line-by-line ordered and received quantity, location and delivery note.
+  sql: SELECT l.po_id,l.line_no,l.sku,l.ordered_qty,r.received_qty,l.uom,r.location,r.delivery_note FROM po_lines l LEFT JOIN
+    goods_receipts r ON r.po_id=l.po_id AND r.line_no=l.line_no WHERE l.po_id=:po_id ORDER BY l.line_no
+  params:
+  - po_id
+  acl:
+  - warehouse
+  - procurement
+  - finance
+- name: journal_evidence
+  description: Signed ledger lines for an invoice and its settlement journal if paid.
+  sql: SELECT journal_id,account,center_id,posted_on,currency,signed_minor FROM gl_entries WHERE invoice_id=:invoice_id ORDER
+    BY journal_id,entry_id
+  params:
+  - invoice_id
+  acl:
+  - finance
+- name: vendor_terms
+  description: Approved legal name, currency and payment terms; no restricted master fields.
+  sql: SELECT vendor_id,legal_name,currency,payment_terms_days FROM vendors WHERE vendor_id=:vendor_id
+  params:
+  - vendor_id
+  acl:
+  - procurement
+  - finance
+- name: open_ap_by_currency
+  description: Control total for open AP in one currency, including holds and scheduled items, in minor units.
+  sql: SELECT currency, COUNT(*) AS open_count, SUM(gross_minor) AS open_gross_minor FROM invoices WHERE status IN ('hold','scheduled')
+    AND currency=:currency GROUP BY currency
+  params:
+  - currency
+  acl:
+  - finance

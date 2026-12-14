@@ -1,0 +1,15 @@
+id: case-alias
+kind: chat
+channel: deploys
+acl:
+- oncall
+messages:
+- from: ana
+  to: []
+  cc: []
+  at: '2026-06-01T00:03:00Z'
+  body: The spreadsheet labels INC-4102 as inc 4102 and another copy says ICM4102. They refer to the same incident; not three
+    incidents.
+  attachments: []
+defects:
+- D-034

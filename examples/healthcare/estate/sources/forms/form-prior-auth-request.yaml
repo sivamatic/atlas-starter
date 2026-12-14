@@ -1,0 +1,98 @@
+id: form-prior-auth-request
+title: Outpatient Prior Authorization Submission Form
+acl:
+- billing
+- prior-auth
+- clinical
+template:
+  title: PRIOR AUTHORIZATION REQUEST FORM — LARCHMERE COMMUNITY CLINIC
+  fields:
+  - pa_id
+  - mrn
+  - full_name
+  - dob
+  - payer_name
+  - member_id
+  - cpt_or_hcpcs
+  - icd10_code
+  - urgency
+  - clinical_justification
+  - submitted_date
+quirks:
+  rotation: 1.5
+  low_contrast: true
+  stamp: PENDING PAYER REVIEW
+defects: []
+instances:
+- pa_id: PA-2026-0412
+  mrn: SYN-100412
+  full_name: Daniel Park
+  dob: 1974-08-03
+  payer_name: Cascadia Health Plan
+  member_id: MBR-440412
+  cpt_or_hcpcs: '72148'
+  icd10_code: M54.16
+  urgency: Routine
+  clinical_justification: Right L5 radiculopathy; 4 weeks PT completed (payer requires
+    6 weeks)
+  submitted_date: 2026-10-14
+- pa_id: PA-2026-0419
+  mrn: SYN-104821
+  full_name: Marcus Bell
+  dob: 1968-05-19
+  payer_name: PacificCare Commercial
+  member_id: MBR-444821
+  cpt_or_hcpcs: J3490 (Semaglutide)
+  icd10_code: E11.65
+  urgency: Routine
+  clinical_justification: T2DM HbA1c 8.1% (drawn 2026-10-02); 4 months metformin 2000
+    mg daily
+  submitted_date: 2026-10-14
+- pa_id: PA-2026-0431
+  mrn: SYN-108934
+  full_name: Evelyn Morales
+  dob: 1972-11-09
+  payer_name: Cascadia Health Plan
+  member_id: MBR-448934
+  cpt_or_hcpcs: '72148'
+  icd10_code: M54.16
+  urgency: Routine
+  clinical_justification: 7 weeks supervised PT at Cascade Ortho; positive SLR 35
+    deg; L5 numbness
+  submitted_date: 2026-10-23
+- pa_id: PA-2026-0438
+  mrn: SYN-104218
+  full_name: Thomas Alvarez
+  dob: 1958-07-14
+  payer_name: Cascadia Health Plan
+  member_id: MBR-444218
+  cpt_or_hcpcs: '93247'
+  icd10_code: I48.0
+  urgency: Urgent
+  clinical_justification: Paroxysmal AFib with breakthrough palpitations; Harborview
+    Cardiology consult attached
+  submitted_date: 2026-10-25
+- pa_id: PA-2026-0455
+  mrn: SYN-107740
+  full_name: Hannah Lind
+  dob: 1983-03-21
+  payer_name: Rainier Medicaid
+  member_id: MBR-447740
+  cpt_or_hcpcs: J0135 (Adalimumab biosimilar)
+  icd10_code: M05.79
+  urgency: Routine
+  clinical_justification: Rheumatoid arthritis failed 16 weeks methotrexate 15 mg
+    weekly; TB/HepB screening pending attachment
+  submitted_date: 2026-10-29
+- pa_id: PA-2026-0461
+  mrn: SYN-109112
+  full_name: Gregory Vance
+  dob: 1961-10-11
+  payer_name: Cascadia Health Plan
+  member_id: MBR-449112
+  cpt_or_hcpcs: E0601 (CPAP)
+  icd10_code: G47.33
+  urgency: Routine
+  clinical_justification: Obstructive sleep apnoea; home sleep test AHI 22.4 events/hr;
+    daytime somnolence
+  submitted_date: 2026-10-30

@@ -1,0 +1,114 @@
+id: sheet-prior-auth-tracker
+file: prior-auth-tracker.xlsx
+title: Off-System Prior Authorization Follow-Up Tracker (Messy Legacy Workbook)
+acl:
+- billing
+- prior-auth
+messy:
+- date-formats
+- duplicates
+defects:
+- D-025
+- D-038
+- D-043
+sheets:
+- name: Active_PAs
+  header_rows:
+  - - PA ID
+    - MRN
+    - Payer
+    - CPT
+    - Submitted Date
+    - Decision Due
+    - Status
+    - Coordinator Notes
+  columns:
+  - pa_id
+  - mrn
+  - payer
+  - cpt
+  - submitted_date
+  - decision_due
+  - status
+  - notes
+  rows:
+  - - PA-2026-0412
+    - SYN-100412
+    - Cascadia Health Plan
+    - '72148'
+    - '2026-10-14'
+    - '2026-10-21'
+    - more_info_requested
+    - PT note only shows 4 wks; Cascadia needs 6 wks per RAD-2026-08
+  - - PA20260412
+    - SYN100412
+    - Cascadia Health Plan
+    - '72148'
+    - 10/14/2026
+    - 10/21/2026
+    - more_info_requested
+    - Duplicate entry pasted by temp
+  - - PA-2026-0419
+    - SYN-104821
+    - PacificCare Commercial
+    - J3490
+    - 14-Oct-26
+    - 21-Oct-26
+    - pending
+    - Patient Marcus Bell DOB 1968-05-19 HbA1c 8.1% on metformin 4m - call 206-555-0142
+  - - PA-425
+    - '105102'
+    - Rainier Medicaid
+    - '70551'
+    - 10.18.26
+    - 10.21.26
+    - approved
+    - 'Brain MRI approved for new focal headache; auth #RM-88210'
+  - - PA-2026-0431
+    - SYN-108934
+    - Cascadia Health Plan
+    - '72148'
+    - '2026-10-23'
+    - '2026-10-30'
+    - in_review
+    - Evelyn Morales DOB 1972-11-09 completed 7 wks PT at Cascade Ortho
+  - - PA-2026-0438
+    - SYN-104218
+    - Cascadia Health Plan
+    - '93247'
+    - 10/25/2026
+    - 11/01/2026
+    - pending
+    - Zio 14-day patch for paroxysmal AFib; attached Harborview Cardiology fax
+  - - PA-2026-0444
+    - SYN-106315
+    - PacificCare Commercial
+    - E2103
+    - 26-Oct-26
+    - 02-Nov-26
+    - denied
+    - CGM denied CO-50; booked Dr. Okoye P2P within 5 business days
+  - - PA-2026-0450
+    - SYN-102991
+    - Evergreen EPO
+    - '71250'
+    - '2026-10-28'
+    - '2026-11-04'
+    - in_review
+    - CT chest for 9mm pulmonary nodule follow-up
+  - - PA-2026-0455
+    - SYN-107740
+    - Rainier Medicaid
+    - J0135
+    - 10/29/2026
+    - 11/03/2026
+    - more_info_requested
+    - Adalimumab biosimilar missing QuantiFERON-TB Gold lab attachment
+  - - PA-2026-0461
+    - SYN-109112
+    - Cascadia Health Plan
+    - E0601
+    - '2026-10-30'
+    - '2026-11-06'
+    - pending
+    - CPAP sleep study AHI 22.4 events/hr attached

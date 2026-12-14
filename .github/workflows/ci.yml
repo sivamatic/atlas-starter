@@ -4,12 +4,13 @@
 # Edit MILESTONES as you go. Use the live-week names; the marker each one stands for is in brackets.
 # Join them with " or ":
 #   live week 1   live1                                              (week0, task)
-#   live week 2   live1 or live2                                     (+ week3, pg)
-#   live week 3   live1 or live2 or live3                            (+ agent)
+#   live week 2   live1 or live2                                     (+ week3, ingest, pg)
+#   live week 3   live1 or live2 or live3                            (+ agent, with the autonomy policy)
 #   live week 4   live1 or live2 or live3 or live4                   (+ week4, week6)
 #   live week 5   live1 or live2 or live3 or live4 or live5          (+ week5, deploy)
 #   live week 6   live1 or live2 or live3 or live4 or live5 or live6 (+ pack)
 # The pg tests skip by themselves here: CI has no Postgres unless you add one.
+# The ingest tests use the committed estate in tests/fixtures/estate-mini: no estate build, no OCR, no network.
 # The eval gate (tools/eval_gate.py) runs by itself once MILESTONES contains live4 (or week4).
 #
 # Never merge a red build. To make GitHub block it, add a ruleset: Settings > Rules > Rulesets > a rule for

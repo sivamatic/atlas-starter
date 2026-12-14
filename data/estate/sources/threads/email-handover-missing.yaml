@@ -1,0 +1,16 @@
+id: email-handover-missing
+acl: "it-staff, it-endpoint"
+kind: email
+channel: ""
+subject: Signed handover for LT-2210
+defects: [D-028]
+messages:
+  - from: "aisha.rahman@meridian.example"
+    to: "owen.grant@meridian.example"
+    cc: ""
+    at: "2026-10-26T19:10:00Z"
+    body: |
+      Owen, the signed asset handover for the loaner is attached. Please reply if the charger count is wrong.
+      
+      The form is not attached. This mail is the orphan-attachment defect.
+    attachments: []

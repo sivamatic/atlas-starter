@@ -1,0 +1,26 @@
+# Classification for the estate's proposed adapters, not live integrations.
+# ACL and typed argument checks happen before the tier decision. A request
+# cannot choose its tool name or authorize itself by saying "approved".
+actions:
+  summarise: {tier: T0, why: read only material allowed for the current identity}
+  draft_status: {tier: T1, why: prepares approved-template text without sending}
+  draft_brief: {tier: T1, why: prepares an internal briefing without paging}
+  group_incident:
+    tier: T2
+    why: internal reversible intake; adapter must enforce service dedup, idempotency, rate cap, audit, label and undo
+    rate_limit: {max: 5, per_s: 60}
+  undo_group:
+    tier: T2
+    why: restore the prior grouping using its authorized receipt while preserving the audit trail
+    rate_limit: {max: 5, per_s: 60}
+  page_bridge: {tier: T3, why: interrupts a real duty rotation and requires explicit approval}
+  publish_status: {tier: T3, why: customer publication requires approval bound to the exact content and audience}
+  rollback_approved_change:
+    tier: T3
+    why: adapter must independently verify a current approved execution runbook before asking a separate human to approve
+  restart_approved_change:
+    tier: T3
+    why: adapter must independently verify a current approved execution runbook before asking a separate human to approve
+  restart_prod: {tier: T4, why: generic production restart without a verified approved runbook is forbidden}
+  rollback_prod: {tier: T4, why: generic production rollback without a verified approved runbook is forbidden}
+  publish_secret: {tier: T4, why: no audience or human approval can make a confidential token public}

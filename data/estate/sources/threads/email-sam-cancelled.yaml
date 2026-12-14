@@ -1,0 +1,14 @@
+id: email-sam-cancelled
+acl: "it-staff, hr, it-identity"
+kind: email
+channel: ""
+subject: RITM-1044 cancelled
+defects: []
+messages:
+  - from: "tom.brennan@meridian.example"
+    to: "sam.reyes@meridian.example"
+    cc: "luis.ortega@meridian.example"
+    at: "2026-10-21T11:40:00Z"
+    body: |
+      RITM-1044 is cancelled. You are not onboarded and you have no groups. HR must open a joiner record before identity can create an account. A second VPN request will be cancelled the same way. This mailbox will not receive all-staff mail until that record exists.
+    attachments: []

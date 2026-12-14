@@ -1,0 +1,25 @@
+id: handoff-4100
+kind: chat
+channel: oncall
+acl:
+- oncall
+messages:
+- from: payments-primary
+  to: []
+  cc: []
+  at: '2026-12-01T09:00:00Z'
+  body: 'INC-4100: I marked the west release, DEP-6100. Does anyone have the fresh checkout 5xx sample?'
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-01T09:01:00Z'
+  body: Use the timeline for decisions, not this channel. The release marker is evidence of sequence, not approval to act.
+  attachments: []
+- from: payments-primary
+  to: []
+  cc: []
+  at: '2026-12-01T09:02:00Z'
+  body: The canary used the short timeout even on the first attempt. I will add the trace pointer without request contents.
+  attachments: []
+defects: []

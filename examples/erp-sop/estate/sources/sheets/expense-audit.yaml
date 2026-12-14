@@ -1,0 +1,114 @@
+id: expense-audit
+file: expense-audit.xlsx
+acl:
+- finance
+sheets:
+- name: Cards pending
+  header_rows:
+  - - November close | Cards pending | working copy
+    - ''
+    - ''
+    - ''
+    - ''
+  columns:
+  - Claim
+  - Center
+  - Currency
+  - Amount minor
+  - Purpose
+  rows:
+  - - TE-001
+    - CC-01
+    - USD
+    - 2320
+    - tool inspection
+  - - TE-002
+    - CC-02
+    - USD
+    - 2390
+    - supplier audit
+  - - TE-003
+    - CC-03
+    - USD
+    - 2460
+    - field service
+  - - TE-004
+    - CC-04
+    - USD
+    - awaiting folio
+    - tool inspection
+  - - TE-005
+    - CC-05
+    - USD
+    - 2600
+    - supplier audit
+  - - TE-006
+    - CC-06
+    - USD
+    - 2670
+    - field service
+  - - TE-007
+    - CC-07
+    - USD
+    - 2740
+    - tool inspection
+  - - TE-008
+    - CC-08
+    - USD
+    - awaiting folio
+    - supplier audit
+  - - TE-009
+    - CC-09
+    - USD
+    - 2880
+    - field service
+  - - TE-010
+    - CC-10
+    - USD
+    - 2950
+    - tool inspection
+  - - TE-011
+    - CC-11
+    - USD
+    - 3020
+    - supplier audit
+  - - TE-012
+    - CC-12
+    - USD
+    - awaiting folio
+    - field service
+  - - TE-013
+    - CC-13
+    - USD
+    - 3160
+    - tool inspection
+  - - TE-014
+    - CC-14
+    - USD
+    - 3230
+    - supplier audit
+  - - TE-015
+    - CC-15
+    - USD
+    - 3300
+    - field service
+  - - TE-016
+    - CC-16
+    - USD
+    - awaiting folio
+    - tool inspection
+  - - TE-017
+    - CC-17
+    - USD
+    - 3440
+    - supplier audit
+  - - TE-018
+    - CC-18
+    - USD
+    - 3510
+    - field service
+  hidden: false
+messy:
+- free-text-in-numeric-column
+defects:
+- D-045

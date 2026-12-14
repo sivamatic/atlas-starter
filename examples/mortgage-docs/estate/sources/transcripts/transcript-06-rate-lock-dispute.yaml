@@ -1,0 +1,26 @@
+id: transcript-06-rate-lock-dispute
+title: Lock Desk Dispute Call - HL-26-4174 Kenneth Park Timezone Cutoff
+acl:
+- loan-staff
+- closing
+at: '2026-11-29T17:15:00Z'
+speakers:
+- Nina Castell
+- Tessa Kowalski
+- Val Ito
+defects:
+- D-040
+turns:
+- speaker: Val Ito
+  t: 0
+  text: We clicked lock at 4:45 PM yesterday on HL-26-4174! The Loan Estimate still says 6.625% instead of 6.375%.
+- speaker: Tessa Kowalski
+  t: 10
+  text: Wait — 4:45 PM Boise Mountain Time is 3:45 PM Pacific, so you actually beat our 5:00 PM Pacific cutoff!
+- speaker: Nina Castell
+  t: 20
+  text: Yeah, the rate_locks table confirms 6.375% locked on November 28. The problem was the processor note just said '5:00
+    PM' with no timezone, and nobody re-disclosed the LE after the lock landed.
+- speaker: Tessa Kowalski
+  t: 35
+  text: 'Action item: I''ll issue the revised LE at 6.375% today so we stay inside the 3-business-day TRID window.'

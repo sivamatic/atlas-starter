@@ -1,0 +1,18 @@
+id: email-4135-self-employed-uw
+kind: email
+acl:
+- underwriting
+subject: HL-26-4135 Priya Subramanian - Schedule C 24.4% Decline Calculation
+defects: []
+messages:
+- from: omar.reyes@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  cc:
+  - devon.cho@harborlending.example
+  at: '2026-12-02T19:20:00Z'
+  attachments:
+  - loan-4135-schedc-2025
+  body: Nina, I recalculated HL-26-4135 qualifying income. Schedule C dropped from $164,000 (2024) to $124,000 (2025), a 24.39%
+    drop. Because it exceeds 20%, we cannot average to $144,000. Using $124,000 pushes DTI to 44.8%, so we need Devon's senior
+    sign-off + 6 months verified reserves + page 3 of Nov bank statement.

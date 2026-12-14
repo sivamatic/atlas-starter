@@ -1,0 +1,26 @@
+id: trn-privacy-btg-review-07
+title: Privacy committee review - Harborview Break-the-Glass audit findings
+at: "2026-10-29T10:00:00-07:00"
+acl: [privacy, admin]
+defects:
+  - D-042
+speakers:
+  - Hannah Osei (Privacy Officer)
+  - Samir Haddad (EHR Analyst)
+  - Dr. Elena Kowalski (Medical Director)
+turns:
+  - speaker: Hannah Osei (Privacy Officer)
+    t: 0
+    text: "Let's review October's EHR Break-the-Glass audit log. Good news first: after Samir patched the Harborview float nurse role, BTG alerts dropped back to 3 per week."
+  - speaker: Samir Haddad (EHR Analyst)
+    t: 14
+    text: "One snag though—two of the October events looked like 01:30 AM access until we realised the EHR v2026.3 audit log is writing UTC timestamps while the shift rota spreadsheet has naive Pacific times."
+  - speaker: Hannah Osei (Privacy Officer)
+    t: 30
+    text: "Right, 01:30 UTC is 18:30 Pacific—still during Harborview's evening clinic! We need every log parser and rota import to store explicit offsets so we don't chase false out-of-hours alarms."
+  - speaker: Dr. Elena Kowalski (Medical Director)
+    t: 46
+    text: "And what about the agency temp Jordan Blake?"
+  - speaker: Hannah Osei (Privacy Officer)
+    t: 51
+    text: "Verified this morning: Jordan is still in empty ACL group with zero EHR or Atlas access until HR clears the background check and HIPAA module."

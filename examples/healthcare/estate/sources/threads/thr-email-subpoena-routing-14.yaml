@@ -1,0 +1,23 @@
+id: thr-email-subpoena-routing-14
+kind: email
+subject: "Process server at Eastside Annex reception - routed to Privacy"
+acl: [privacy, admin]
+defects: []
+messages:
+  - from: maria@larchmere.example
+    to: [hannah@larchmere.example]
+    cc: [elena@larchmere.example]
+    at: "2026-11-01T10:45:00-08:00"
+    attachments: []
+    body: |
+      Hannah,
+      An attorney's courier just dropped off an attorney-issued subpoena (not signed by a judge) asking for clinic records. Per `sop-subpoena-legal-requests`, we did NOT release anything at reception, logged receipt, and uploaded the scan to your Privacy Queue.
+      Maria
+  - from: hannah@larchmere.example
+    to: [maria@larchmere.example]
+    cc: [elena@larchmere.example]
+    at: "2026-11-01T11:02:00-08:00"
+    attachments: []
+    body: |
+      Textbook handling, Maria — thank you! Because it lacks a judge's signature, I will send a hold letter requesting either signed patient HIPAA authorization or a qualified protective order before disclosing a single page.
+      Hannah

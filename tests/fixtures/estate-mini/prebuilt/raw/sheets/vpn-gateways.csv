@@ -1,0 +1,4 @@
+﻿gateway,region,city,firmware,max_sessions,status
+vpn-euw-01,EU-West,Lisboa,6.2.11,1200,ok
+vpn-euw-02,EU-West,ZÃ¼rich,6.2.14,1200,degraded
+vpn-use-01,US-East,Ashburn,6.2.11,2500,ok

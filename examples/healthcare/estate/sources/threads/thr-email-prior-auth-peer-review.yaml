@@ -1,0 +1,32 @@
+id: thr-email-prior-auth-peer-review
+kind: email
+subject: "RE: RE: Urgent P2P prep - PacificCare CGM denial PA-2026-0444"
+acl: [clinical, prior-auth]
+defects:
+  - D-016
+messages:
+  - from: carlos@larchmere.example
+    to: [okoye@larchmere.example]
+    cc: [priya_nair@larchmere.example]
+    at: "2026-10-27T08:40:00-07:00"
+    attachments: []
+    body: |
+      Dr. Okoye,
+      PacificCare Commercial denied PA-2026-0444 for a Continuous Glucose Monitor (E2103). Their 5-business-day P2P window closes Friday 2026-10-30.
+      I prepared the 1-page summary: patient has insulin-treated T2DM with two documented Level 2 hypoglycaemia events (< 54 mg/dL) in September. Can you take a 15-minute slot Thursday at 11:30 AM?
+      Carlos
+
+      ---
+      CONFIDENTIALITY NOTICE: This electronic mail transmission is intended solely for the named addressee(s) under HIPAA (45 CFR Parts 160 and 164). Any unauthorised review or distribution is strictly prohibited.
+  - from: okoye@larchmere.example
+    to: [carlos@larchmere.example]
+    cc: [priya_nair@larchmere.example]
+    at: "2026-10-27T09:12:00-07:00"
+    attachments: []
+    body: |
+      Confirmed for Thursday 11:30 AM. Please drop the payer policy citation into the EHR PA note—no need to put patient details in email.
+      Ada
+
+      > On 2026-10-27 at 08:40, carlos@larchmere.example wrote:
+      > PacificCare Commercial denied PA-2026-0444 for a Continuous Glucose Monitor (E2103)...
+      > CONFIDENTIALITY NOTICE: This electronic mail transmission is intended solely for the named addressee(s) under HIPAA (45 CFR Parts 160 and 164).

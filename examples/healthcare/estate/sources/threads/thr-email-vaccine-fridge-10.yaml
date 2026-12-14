@@ -1,0 +1,23 @@
+id: thr-email-vaccine-fridge-10
+kind: email
+subject: "Eastside Annex vaccine fridge DDL alarm - resolved within range"
+acl: [clinical, pharmacy]
+defects: []
+messages:
+  - from: lin@larchmere.example
+    to: [priya_nair@larchmere.example]
+    cc: [elena@larchmere.example]
+    at: "2026-10-12T16:10:00-07:00"
+    attachments: []
+    body: |
+      Priya,
+      During the 16:00 Pacific DDL check at Eastside Annex, the door-ajar chime sounded briefly while restocking influenza vials. Max temp reached 7.6 C (never crossed 8.0 C) and returned to 4.4 C within 6 minutes. Logged in EHR Cold-Chain Log; no quarantine needed.
+      Lin
+  - from: priya_nair@larchmere.example
+    to: [lin@larchmere.example]
+    cc: [elena@larchmere.example]
+    at: "2026-10-12T16:28:00-07:00"
+    attachments: []
+    body: |
+      Thanks for the quick check and documentation, Lin! Confirming 2.0-8.0 C was maintained throughout, so all vials remain active.
+      Priya

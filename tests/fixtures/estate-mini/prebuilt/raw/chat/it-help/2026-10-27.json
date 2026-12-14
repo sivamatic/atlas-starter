@@ -1,0 +1,106 @@
+[
+    {
+        "client_msg_id": "baa5cc4a-0000-4306-81f5-a091d486ece9",
+        "type": "message",
+        "text": "is the vpn down for anyone else? keeps reconnecting",
+        "user": "U00CF40432",
+        "ts": "1793088300.170915",
+        "team": "T0ESTATE1",
+        "user_team": "T0ESTATE1",
+        "source_team": "T0ESTATE1",
+        "user_profile": {
+            "real_name": "Priya Nair",
+            "display_name": "priya",
+            "first_name": "Priya",
+            "name": "priya.nair"
+        }
+    },
+    {
+        "client_msg_id": "c705be9b-0001-46d7-81f5-9865ff1f81fa",
+        "type": "message",
+        "text": "Known issue on EU-West (INC-2041). Switch your gateway to US-East for now.",
+        "user": "U0E6E389F9",
+        "ts": "1793088550.912782",
+        "team": "T0ESTATE1",
+        "user_team": "T0ESTATE1",
+        "source_team": "T0ESTATE1",
+        "user_profile": {
+            "real_name": "Jo Alvarez",
+            "display_name": "jo",
+            "first_name": "Jo",
+            "name": "jo.alvarez"
+        }
+    },
+    {
+        "client_msg_id": "d498b3cc-0002-494d-81f5-4cab57826668",
+        "type": "message",
+        "text": "new contractor here and I can't log in at all - can someone share the vpn login?",
+        "user": "U0D9D89E8F",
+        "ts": "1793088900.487667",
+        "team": "T0ESTATE1",
+        "user_team": "T0ESTATE1",
+        "source_team": "T0ESTATE1",
+        "user_profile": {
+            "real_name": "Sam Reyes",
+            "display_name": "sam",
+            "first_name": "Sam",
+            "name": "sam.reyes"
+        },
+        "thread_ts": "1793088900.487667",
+        "reply_count": 1,
+        "reply_users": [
+            "U0E6E389F9"
+        ],
+        "latest_reply": "1793089065.815251"
+    },
+    {
+        "client_msg_id": "0ce12a95-0003-442b-81f5-f320394e5677",
+        "type": "message",
+        "text": "temp account for onboarding: user sam.reyes password: Hunter2-Temp-2026 - change it after first login",
+        "user": "U0E6E389F9",
+        "ts": "1793089065.815251",
+        "team": "T0ESTATE1",
+        "user_team": "T0ESTATE1",
+        "source_team": "T0ESTATE1",
+        "user_profile": {
+            "real_name": "Jo Alvarez",
+            "display_name": "jo",
+            "first_name": "Jo",
+            "name": "jo.alvarez"
+        },
+        "thread_ts": "1793088900.487667",
+        "parent_user_id": "U0D9D89E8F"
+    },
+    {
+        "client_msg_id": "28429c06-0004-4938-81f5-8f7dd30a6b63",
+        "type": "message",
+        "text": "also, can someone pay the headset invoice with 4111 1111 1111 1111? expires 09/28",
+        "user": "U0D2F3B323",
+        "ts": "1793089800.737761",
+        "team": "T0ESTATE1",
+        "user_team": "T0ESTATE1",
+        "source_team": "T0ESTATE1",
+        "user_profile": {
+            "real_name": "Marcus Lee",
+            "display_name": "marcus",
+            "first_name": "Marcus",
+            "name": "marcus.lee"
+        }
+    },
+    {
+        "client_msg_id": "3a2c393d-0005-41c9-81f5-0e72f12064e4",
+        "type": "message",
+        "text": "please never post those here. Resetting the password now.",
+        "user": "U0E6E389F9",
+        "ts": "1793089880.678987",
+        "team": "T0ESTATE1",
+        "user_team": "T0ESTATE1",
+        "source_team": "T0ESTATE1",
+        "user_profile": {
+            "real_name": "Jo Alvarez",
+            "display_name": "jo",
+            "first_name": "Jo",
+            "name": "jo.alvarez"
+        }
+    }
+]

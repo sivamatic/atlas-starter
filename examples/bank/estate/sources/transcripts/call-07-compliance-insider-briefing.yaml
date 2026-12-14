@@ -1,0 +1,20 @@
+title: 'Control Room Briefing: Project Helios Insider List & OMS Block'
+at: '2026-10-22T09:30:00Z'
+acl: compliance
+speakers:
+- Omar Haddad (Compliance)
+- Henrik Lindholm (Corporate Advisory)
+defects: []
+turns:
+- speaker: Omar Haddad (Compliance)
+  t: 0
+  text: Control Room recording active. Henrik, confirming Helios Energy SE (HLES.DE) went onto the Restricted
+    List at 09:15 UTC.
+- speaker: Henrik Lindholm (Corporate Advisory)
+  t: 14
+  text: Confirmed. Nadia Kowalski needs access to the bridge-loan term sheet at 09:40 UTC.
+- speaker: Omar Haddad (Compliance)
+  t: 22
+  text: 'I''ll add Nadia to the Project Helios insider list immediately so we stay well inside the 1-hour
+    MAR rule. Remember: no mentions of the codename in general Slack channels or emails outside `compliance`.'
+id: call-07-compliance-insider-briefing

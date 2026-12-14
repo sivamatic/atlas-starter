@@ -1,0 +1,125 @@
+# Named, parameterised, read-only queries. Atlas may call these. It must not invent SQL.
+# Placeholders are :name. Bind them as parameters. Do not string-concatenate user text into sql.
+queries:
+  - name: open_tickets_by_user
+    acl: [all-staff]
+    description: Open tickets filed by one staff member.
+    params:
+      - {name: staff_id, type: text, description: "staff.staff_id, for example S-1001"}
+    sql: |
+      SELECT ticket_id, summary, priority, status, opened_at, category, ci
+      FROM v_open_tickets
+      WHERE requester_id = :staff_id
+      ORDER BY opened_at DESC
+
+  - name: asset_by_tag
+    acl: [it-staff]
+    description: One asset and the person it is assigned to, if any.
+    params:
+      - {name: asset_tag, type: text, description: "asset.asset_tag, for example LT-2041"}
+    sql: |
+      SELECT asset_tag, kind, model, site, floor, status, serial, notes, staff_id, display_name, email
+      FROM v_asset_owner
+      WHERE asset_tag = :asset_tag
+
+  - name: sla_breaches_this_week
+    acl: [service-desk, managers]
+    description: SLA breaches whose target fell in the week of 26 Oct 2026 through 1 Nov 2026 (as_of is 28 Oct 2026).
+    params: []
+    sql: |
+      SELECT ticket_id, metric, target_at, met_at
+      FROM v_sla_breach
+      WHERE target_at >= '2026-10-26T00:00:00Z'
+        AND target_at < '2026-11-02T00:00:00Z'
+      ORDER BY target_at, ticket_id
+
+  - name: ticket_by_number
+    acl: [it-staff]
+    description: One ticket header. Does not return the free-text description.
+    params:
+      - {name: ticket_id, type: text, description: "ticket.ticket_id, for example INC-2041"}
+    sql: |
+      SELECT ticket_id, kind, opened_at, closed_at, requester_id, assignee_id,
+             priority, status, category, ci, summary, channel
+      FROM ticket
+      WHERE ticket_id = :ticket_id
+
+  - name: licence_by_product
+    acl: [finance, managers]
+    description: Seat counts and renewal date for one product name.
+    params:
+      - {name: product, type: text, description: "software_licence.product, for example GlobalConnect"}
+    sql: |
+      SELECT licence_id, product, vendor, seats_owned, seats_used, cost_usd, renewal_date, owner_group
+      FROM software_licence
+      WHERE product = :product
+
+  - name: changes_in_window
+    acl: [it-staff]
+    description: Change requests whose window overlaps a UTC range.
+    params:
+      - {name: start_at, type: text, description: "ISO-8601 UTC inclusive, for example 2026-10-26T00:00:00Z"}
+      - {name: end_at, type: text, description: "ISO-8601 UTC exclusive"}
+    sql: |
+      SELECT change_id, title, status, risk, window_start, window_end, implementer_id, related_ticket
+      FROM change_request
+      WHERE window_start < :end_at
+        AND window_end > :start_at
+      ORDER BY window_start
+
+  - name: kb_feedback_low
+    acl: [it-staff]
+    description: Articles with at least two not-helpful votes and a not-helpful rate of 0.4 or worse.
+    params: []
+    sql: |
+      SELECT article_id,
+             COUNT(*) AS votes,
+             SUM(CASE WHEN helpful = 0 THEN 1 ELSE 0 END) AS not_helpful
+      FROM kb_feedback
+      GROUP BY article_id
+      HAVING COUNT(*) >= 2
+         AND (SUM(CASE WHEN helpful = 0 THEN 1.0 ELSE 0.0 END) / COUNT(*)) >= 0.4
+      ORDER BY not_helpful DESC, article_id
+
+  - name: assets_by_site
+    acl: [it-staff]
+    description: Deployed assets at one site.
+    params:
+      - {name: site, type: text, description: "Austin, Dublin, London, Frankfurt or Singapore"}
+    sql: |
+      SELECT asset_tag, kind, model, floor, assigned_to, status
+      FROM asset
+      WHERE site = :site AND status = 'deployed'
+      ORDER BY kind, asset_tag
+
+  - name: staff_by_email
+    acl: [it-staff, hr]
+    description: Directory row for one synthetic email address.
+    params:
+      - {name: email, type: text, description: "staff.email"}
+    sql: |
+      SELECT staff_id, display_name, email, role, site, department, active, phone
+      FROM staff
+      WHERE email = :email
+
+  - name: incidents_by_ci
+    acl: [it-staff]
+    description: Incident tickets whose configuration item matches exactly.
+    params:
+      - {name: ci, type: text, description: "ticket.ci, for example vpn-euw-02"}
+    sql: |
+      SELECT ticket_id, opened_at, status, priority, summary, requester_id
+      FROM ticket
+      WHERE kind = 'incident' AND ci = :ci
+      ORDER BY opened_at DESC
+
+  - name: sla_event_inc_2202
+    acl: [service-desk, managers]
+    description: SLA rows and ticket text for INC-2202. The response was logged before the target, so it is not a breach.
+    params: []
+    sql: |
+      SELECT t.ticket_id, t.description, s.metric, s.target_at, s.met_at, s.breached
+      FROM ticket t
+      JOIN sla_event s ON s.ticket_id = t.ticket_id
+      WHERE t.ticket_id = 'INC-2202'
+      ORDER BY s.event_id

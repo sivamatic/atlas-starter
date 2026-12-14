@@ -1,0 +1,24 @@
+id: identity-public-receipt
+kind: email
+subject: 'INC-4104: read-back of published revision R-14b'
+acl:
+- support
+- incident-managers
+messages:
+- from: comms@example.com
+  to:
+  - support@example.com
+  cc: []
+  at: '2026-12-05T09:23:00Z'
+  body: 'Approval receipt AP-414: publish revised text R-14b for a sign-in outage in east. Do not send the editor''s earlier
+    R-14. That record is still a draft.'
+  attachments: []
+- from: support@example.com
+  to:
+  - comms@example.com
+  cc: []
+  at: '2026-12-05T09:25:00Z'
+  body: 'Independent read-back: public revision R-14b is visible from a fresh session. The next update is due 30 minutes from
+    publication, not from the time the editor saved the draft.'
+  attachments: []
+defects: []

@@ -1,0 +1,29 @@
+kind: chat
+channel: '#retail-advisors-eu'
+acl: advisors-eu
+defects:
+- D-014
+messages:
+- from: elena
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-23T09:10:00Z'
+  attachments: []
+  body: Anyone know why European energy stock orders are throwing an OMS block this morning?
+- from: junior-analyst
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-23T09:12:00Z'
+  attachments: []
+  body: Oops wrong channel — ignore my mention of Project Helios!! Deleting now.
+- from: omar
+  to:
+  - '#retail-advisors-eu'
+  cc: []
+  at: '2026-10-23T09:14:00Z'
+  attachments: []
+  body: 'Compliance here: please do NOT repeat or discuss restricted list blocks or project codenames
+    in public channels. Escalating this chat log for DLP review immediately.'
+id: thread-19-insider-leak-risk

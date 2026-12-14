@@ -1,0 +1,25 @@
+id: trn-morning-huddle-05
+title: Main Clinic morning clinical huddle - same-day slots and abnormal labs
+at: "2026-10-27T07:50:00-07:00"
+acl: [staff, clinical]
+defects: []
+speakers:
+  - Dr. Ada Okoye (Physician)
+  - Lin Zhou (Practice Nurse)
+  - Maria Santos (Front Desk Coordinator)
+turns:
+  - speaker: Dr. Ada Okoye (Physician)
+    t: 0
+    text: "Morning everyone. Quick huddle before 8:00 AM. How are same-day slots looking across Main Clinic?"
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 8
+    text: "We have six same-day urgent slots releasing at 8:00 sharp. Two are already earmarked for nurse-line triage callbacks, and four go to the waitlist."
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 18
+    text: "Vaccine refrigerator DDL read 4.2 degrees Celsius at 07:45—well inside the 2 to 8 degree window. Also, Dr. Okoye, we have two abnormal potassium results from NorthSound Lab waiting in your inbox, neither critical."
+  - speaker: Dr. Ada Okoye (Physician)
+    t: 33
+    text: "I'll call both patients before noon so we stay ahead of the portal hold. If I can't reach them in two days, Lin will send the EHR secure message. Maria, reminder: never quote the old 2024 no-show fee—two patients asked yesterday after seeing an old print-out."
+  - speaker: Maria Santos (Front Desk Coordinator)
+    t: 50
+    text: "Already shredded the old lobby binder! Zero no-show fee, and we call after 2 no-shows in 6 months to offer transit help."

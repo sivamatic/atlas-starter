@@ -1,0 +1,37 @@
+id: trn-nurse-triage-01
+title: Nurse triage line call - abnormal chest tightness and palpitations
+at: "2026-10-20T09:14:00-07:00"
+acl: [clinical]
+defects:
+  - D-039
+speakers:
+  - Lin Zhou (Practice Nurse)
+  - Thomas Alvarez (Patient - synthetic)
+turns:
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 0
+    text: "Larchmere Community Clinic nurse triage line, this is Lin. Before we talk about anything clinical, could you please verify your full name and date of birth?"
+  - speaker: Thomas Alvarez (Patient - synthetic)
+    t: 8
+    text: "Uh, yeah, hi Lin. It's Thomas Alvarez, date of birth July 14, 1958. My record number on the portal says SYN-104218, and my callback number is 206-555-0148."
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 21
+    text: "Thank you, Mr. Alvarez, I have your chart open. What brings you to call today?"
+  - speaker: Thomas Alvarez (Patient - synthetic)
+    t: 28
+    text: "So, I saw the heart doctor at Harborview last week for my AFib, and since yesterday evening my heart has been fluttering for maybe twenty minutes at a time. No crushing pain, just a little lightheaded when I stand up fast."
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 45
+    text: "Okay, let me check a few safety questions right away. Are you having any chest pain, pressure radiating to your jaw or arm, or shortness of breath right now while sitting?"
+  - speaker: Thomas Alvarez (Patient - synthetic)
+    t: 57
+    text: "No, no chest pain at all, breathing is fine sitting down. I took my apixaban 5 milligrams and the new metoprolol 50 milligrams this morning."
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 70
+    text: "Good that you took both doses. Because you have paroxysmal AFib and new lightheadedness after a metoprolol increase, I want Dr. Okoye to see you today. We released our 8:00 AM same-day urgent slots—I have an 11:20 AM at Main Clinic. Can you make that, and please have someone drive you?"
+  - speaker: Thomas Alvarez (Patient - synthetic)
+    t: 92
+    text: "Yes, my daughter can drive me over for 11:20. Should I go to the ER if it gets worse before then?"
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 101
+    text: "Yes, absolutely—if you develop chest pain, severe shortness of breath, or feel like you might faint, hang up and call 911 immediately. Action item on my side: I will message Dr. Okoye's inbox now so we get a 12-lead ECG ready when you arrive."

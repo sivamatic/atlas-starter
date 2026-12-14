@@ -1,0 +1,26 @@
+id: transcript-05-4159-appraisal-call
+title: Collateral Escalation Call - HL-26-4159 Okafor Second Appraisal Trigger
+acl:
+- loan-staff
+- underwriting
+at: '2026-11-27T21:00:00Z'
+speakers:
+- Omar Reyes
+- Val Ito
+defects: []
+turns:
+- speaker: Val Ito
+  t: 0
+  text: Omar, why is Okafor HL-26-4159 held up? The appraisal came in $80,000 OVER purchase price, that's great equity! And
+    the broker fast-track memo says 2 comps is fine.
+- speaker: Omar Reyes
+  t: 14
+  text: Val, I hear you, but our governing Appraisal Review Policy v2.0 requires a mandatory second appraisal whenever appraised
+    value is more than 10% above purchase price — here it's +13.01% — OR fewer than 3 comps — here there are only 2.
+- speaker: Val Ito
+  t: 32
+  text: Can I just call the Summit appraiser to ask him to add a third comp?
+- speaker: Omar Reyes
+  t: 38
+  text: Absolutely not — under AIR rules, neither you nor any loan officer can ever contact an appraiser directly. We're ordering
+    an independent second appraisal through Evergreen Collateral Services instead.

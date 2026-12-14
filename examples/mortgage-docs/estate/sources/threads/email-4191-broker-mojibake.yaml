@@ -1,0 +1,18 @@
+id: email-4191-broker-mojibake
+kind: email
+acl:
+- loan-staff
+- underwriting
+subject: HL-26-4191 Rachel Lindholm â€” VA Appraisal & Fee Check
+defects:
+- D-027
+messages:
+- from: val.ito@soundview-broker.example
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-12-03T18:22:00Z'
+  attachments:
+  - loan-4191-appraisal-summary
+  body: Hi Nina â€” uploading Rachel Lindholmâ€™s VA appraisal from Evergreen. Note per Â§ 26-7, seller concessions are $8,500.
+    Also please check why two rate lock rows show up on the sheet.

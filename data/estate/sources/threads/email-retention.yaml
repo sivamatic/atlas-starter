@@ -1,0 +1,14 @@
+id: email-retention
+acl: "it-staff, it-network, security"
+kind: email
+channel: ""
+subject: Keep the log slice
+defects: []
+messages:
+  - from: "ravi.shah@meridian.example"
+    to: "chris.okonkwo@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      Gateway logs are kept 90 days. Copy the slice from 26 October 18:00 UTC through 28 October 18:00 UTC into the INC-2041 record before day 90. Ticket text is kept 24 months. Do not attach the staff directory to the vendor case.
+    attachments: []

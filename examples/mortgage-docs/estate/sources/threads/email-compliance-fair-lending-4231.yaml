@@ -1,0 +1,16 @@
+id: email-compliance-fair-lending-4231
+kind: email
+acl:
+- compliance
+subject: 'CONFIDENTIAL: Second-Level Fair Lending Review - HL-26-4231 (DTI 36.2%)'
+defects: []
+messages:
+- from: felix.grant@harborlending.example
+  to:
+  - devon.cho@harborlending.example
+  cc: []
+  at: '2026-12-06T18:40:00Z'
+  attachments:
+  - compliance-adverse-action-v2-0
+  body: Devon, loan HL-26-4231 was declined on 2026-12-04 with a DTI of 36.2% (under 40%). Holding the Adverse Action Notice
+    in compliance queue until second-level fair lending review completes. Statutory 30-day deadline is 2027-01-03.

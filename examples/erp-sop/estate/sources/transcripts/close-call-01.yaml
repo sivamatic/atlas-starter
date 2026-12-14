@@ -1,0 +1,28 @@
+id: close-call-01
+title: 'November handoff: Accrual cutoff'
+at: '2026-11-13T15:00:00Z'
+acl:
+- finance
+speakers:
+- Olga Brandt
+- Raj Menon
+turns:
+- speaker: Olga Brandt
+  t: 0
+  text: Which receipt is still unbilled?
+- speaker: Raj Menon
+  t: 11
+  text: I used the delivery date from the supplier email. Wait, that is the dispatch date, not the receipt.
+- speaker: Olga Brandt
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Raj Menon
+  t: 44
+  text: Pull the receipt line and the PO unit price. Working day 2 is the gate.
+- speaker: Olga Brandt
+  t: 67
+  text: Raj owns the receipt tie-out before noon.
+- speaker: Raj Menon
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

@@ -1,0 +1,152 @@
+id: oncall-rota
+file: oncall-rota.xlsx
+author: Quillstone operations desk
+sheets:
+- name: Planned shifts
+  header_rows: 1
+  columns:
+  - service
+  - rotation
+  - date_label
+  - swap_state
+  rows:
+  - - checkout-api
+    - payments-primary
+    - '2026-12-05'
+    - planned only
+  - - search-gateway
+    - discovery-primary
+    - 12/06/2026
+    - planned only
+  - - orders-db
+    - data-primary
+    - 07 Dec 2026
+    - planned only
+  - - payment-gateway
+    - payments-primary
+    - '2026-12-05'
+    - planned only
+  - - login-service
+    - identity-primary
+    - 12/06/2026
+    - planned only
+  - - token-service
+    - identity-primary
+    - 07 Dec 2026
+    - planned only
+  - - report-worker
+    - data-primary
+    - '2026-12-05'
+    - planned only
+  - - status-publisher
+    - platform-primary
+    - 12/06/2026
+    - planned only
+- name: Withdrawn swaps
+  hidden: true
+  header_rows: 1
+  columns:
+  - service
+  - alias
+  - state
+  rows:
+  - - orders-db
+    - data-primary-standby
+    - withdrawn
+- name: Acknowledgement receipts
+  header_rows: 1
+  columns:
+  - service
+  - week_of
+  - planned_rotation
+  - receipt
+  - effective
+  rows:
+  - - checkout-api
+    - '2026-12-01'
+    - payments-primary
+    - ACK-01-0
+    - accepted
+  - - search-gateway
+    - '2026-12-01'
+    - discovery-primary
+    - ACK-01-1
+    - accepted
+  - - orders-db
+    - '2026-12-01'
+    - data-primary
+    - ACK-01-2
+    - accepted
+  - - payment-gateway
+    - '2026-12-01'
+    - payments-primary
+    - ACK-01-3
+    - accepted
+  - - login-service
+    - '2026-12-01'
+    - identity-primary
+    - ACK-01-4
+    - accepted
+  - - token-service
+    - '2026-12-01'
+    - identity-primary
+    - ACK-01-5
+    - accepted
+  - - report-worker
+    - '2026-12-01'
+    - data-primary
+    - ACK-01-6
+    - accepted
+  - - status-publisher
+    - '2026-12-01'
+    - platform-primary
+    - ACK-01-7
+    - accepted
+  - - checkout-api
+    - '2026-12-08'
+    - payments-primary
+    - ACK-08-0
+    - accepted
+  - - search-gateway
+    - '2026-12-08'
+    - discovery-primary
+    - ACK-08-1
+    - accepted
+  - - orders-db
+    - '2026-12-08'
+    - data-primary
+    - ACK-08-2
+    - accepted
+  - - payment-gateway
+    - '2026-12-08'
+    - payments-primary
+    - ACK-08-3
+    - accepted
+  - - login-service
+    - '2026-12-08'
+    - identity-primary
+    - ACK-08-4
+    - accepted
+  - - token-service
+    - '2026-12-08'
+    - identity-primary
+    - ACK-08-5
+    - accepted
+  - - report-worker
+    - '2026-12-08'
+    - data-primary
+    - ACK-08-6
+    - accepted
+  - - status-publisher
+    - '2026-12-08'
+    - platform-primary
+    - ACK-08-7
+    - accepted
+messy:
+- mixed-date-formats
+- hidden-sheet
+acl:
+- oncall
+defects:
+- D-041
+- D-042

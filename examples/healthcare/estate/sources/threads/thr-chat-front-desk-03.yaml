@@ -1,0 +1,55 @@
+id: thr-chat-front-desk-03
+kind: chat
+channel: "#front-desk"
+acl: [staff]
+defects:
+  - D-046
+messages:
+  - from: maria
+    at: "2026-10-24T08:02:00-07:00"
+    body: "Happy Saturday shift! Who brought the blueberry muffins?"
+  - from: devon
+    at: "2026-10-24T08:05:00-07:00"
+    body: "That was me — bakery on Pine Street had a sale."
+  - from: lin
+    at: "2026-10-24T08:09:00-07:00"
+    body: "Bless you Devon, best Saturday morning ever."
+  - from: carlos
+    at: "2026-10-24T08:12:00-07:00"
+    body: "Save one for me, stuck behind the bridge traffic!"
+  - from: maria
+    at: "2026-10-24T08:15:00-07:00"
+    body: "Is the oat milk out again in the breakroom?"
+  - from: devon
+    at: "2026-10-24T08:18:00-07:00"
+    body: "Check the bottom shelf behind the sparkling water."
+  - from: lin
+    at: "2026-10-24T08:22:00-07:00"
+    body: "Found it! Also someone left an umbrella by exam room 4."
+  - from: maria
+    at: "2026-10-24T08:25:00-07:00"
+    body: "Red umbrella? That's mine from Thursday."
+  - from: carlos
+    at: "2026-10-24T08:30:00-07:00"
+    body: "Made it in! Traffic was wild because of the marathon."
+  - from: samir
+    at: "2026-10-24T08:34:00-07:00"
+    body: "Speaking of parking, north lot reopens at 11:00 AM after striping."
+  - from: devon
+    at: "2026-10-24T08:38:00-07:00"
+    body: "Nice. Anyone watching the football game tonight?"
+  - from: carlos
+    at: "2026-10-24T08:41:00-07:00"
+    body: "Definitely, kickoff is 5:15."
+  - from: maria
+    at: "2026-10-24T08:44:00-07:00"
+    body: "Okay quick real work note before I forget: starting Nov 1, Harborview Satellite is also enforcing the 15-minute no-show grace period and zero no-show fee across all providers, matching `pol-no-shows-2026`."
+  - from: lin
+    at: "2026-10-24T08:47:00-07:00"
+    body: "Noted! Back to muffins."
+  - from: devon
+    at: "2026-10-24T08:50:00-07:00"
+    body: "Only two left, hurry Samir!"
+  - from: samir
+    at: "2026-10-24T08:52:00-07:00"
+    body: "Running down the hall now!"

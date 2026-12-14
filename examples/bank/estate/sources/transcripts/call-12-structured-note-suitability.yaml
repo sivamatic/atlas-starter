@@ -1,0 +1,31 @@
+title: 'Recorded Call: Autocallable Structured Note Declined (Unsuitable)'
+at: '2026-10-29T10:30:00Z'
+acl: advisors-eu
+speakers:
+- Elena Marsh (Advisor)
+- Pauline Girard (Client, CUST-00277)
+defects: []
+turns:
+- speaker: Elena Marsh (Advisor)
+  t: 0
+  text: Good morning Ms Girard, recorded advisory line. You asked about our 5-year Autocallable Yield
+    Note.
+- speaker: Pauline Girard (Client, CUST-00277)
+  t: 11
+  text: Yes, 7 percent coupon sounds great! I want to put 40,000 euros in — that's about half my savings,
+    and I'll probably need it in 18 months for a flat deposit.
+- speaker: Elena Marsh (Advisor)
+  t: 26
+  text: 'Thank you for being so clear. Under our suitability and product-governance rules, I have to decline
+    recommending the Autocallable Note: your risk profile is Conservative, you need the funds in 18 months
+    (inside the Negative Target Market for a 5-year illiquid note), and 40,000 EUR would exceed our 20%
+    structured-note concentration limit.'
+- speaker: Pauline Girard (Client, CUST-00277)
+  t: 50
+  text: Okay, I appreciate the honesty. What fits an 18-month horizon?
+- speaker: Elena Marsh (Advisor)
+  t: 57
+  text: A 12-month Fixed Saver at 3.65% AER followed by a 60-Day Notice Saver keeps your capital safe
+    for your deposit. I'll log `declined_unsuitable` in our advice record and send you the Fixed Saver
+    sheet.
+id: call-12-structured-note-suitability

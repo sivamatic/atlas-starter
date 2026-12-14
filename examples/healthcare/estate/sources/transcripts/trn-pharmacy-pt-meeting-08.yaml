@@ -1,0 +1,23 @@
+id: trn-pharmacy-pt-meeting-08
+title: Q4 Pharmacy & Therapeutics (P&T) Committee - GLP-1 criteria and mcg safety
+at: "2026-10-30T14:00:00-07:00"
+acl: [clinical, pharmacy, admin]
+defects:
+  - D-023
+speakers:
+  - Priya Nair, PharmD (Clinical Pharmacist)
+  - Dr. Elena Kowalski (Medical Director)
+  - Dr. Ada Okoye (Physician)
+turns:
+  - speaker: Priya Nair, PharmD (Clinical Pharmacist)
+    t: 0
+    text: "First item on the Q4 P&T agenda: we audited the old Excel formulary dosing sheet and found mixed units—levothyroxine listed as both 50 mcg and 0.05 mg, and fentanyl patches listed in mg/hr."
+  - speaker: Dr. Elena Kowalski (Medical Director)
+    t: 16
+    text: "That's a classic 1,000-fold dosing hazard. Let's retire the Excel sheet from the wiki and keep canonical microgram units in our structured formulary table."
+  - speaker: Dr. Ada Okoye (Physician)
+    t: 28
+    text: "Second item—our 2026 GLP-1 criteria (HbA1c >= 7.5% and 3 months metformin) have cut first-pass PA denials in half. Make sure nobody is still referencing the 2025 PDF that required 6 months and 8.0%."
+  - speaker: Priya Nair, PharmD (Clinical Pharmacist)
+    t: 44
+    text: "Also confirming our 340B contract pharmacy still fills Tier 1 generics at $4 for uninsured Sliding-Fee patients. Action item: I will send the updated P&T shortage memo for amoxicillin suspension by Monday."

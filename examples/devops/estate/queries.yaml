@@ -1,0 +1,56 @@
+- name: open_sev1s
+  description: Open Sev1 incidents for a service
+  sql: SELECT id, service_id, region, opened_at FROM v_open_incidents WHERE severity='Sev1' AND service_id=:service_id ORDER
+    BY opened_at, id
+  params:
+  - service_id
+  acl:
+  - engineering
+- name: last_deploy
+  description: Latest same-service, same-region deployment strictly before incident start
+  sql: SELECT d.id AS deployment_id, d.change_id, d.release, d.deployed_at, c.summary FROM incidents i JOIN deployments d
+    ON d.service_id=i.service_id AND d.region=i.region JOIN changes c ON c.id=d.change_id WHERE i.id=:incident_id AND d.deployed_at<i.opened_at
+    ORDER BY d.deployed_at DESC, d.id DESC LIMIT 1
+  params:
+  - incident_id
+  acl:
+  - engineering
+- name: budget_remaining
+  description: Remaining bad-event allowance for 28 completed UTC days; negative means debt. An incomplete window returns no row.
+  sql: >-
+    SELECT m.service_id, SUM(m.eligible) AS eligible, SUM(m.bad) AS bad,
+    ROUND(SUM(m.eligible)*(1000000-s.target_ppm)/1000000.0-SUM(m.bad),2) AS remaining_bad_events,
+    COUNT(*) AS completed_days
+    FROM slo_measurements m JOIN services s ON s.id=m.service_id
+    WHERE m.service_id=:service_id AND m.complete=1 AND m.day BETWEEN :start_day AND :end_day
+    GROUP BY m.service_id, s.target_ppm
+    HAVING COUNT(*)=28 AND MIN(m.day)=:start_day AND MAX(m.day)=:end_day AND SUM(m.eligible)>0
+  params:
+  - service_id
+  - start_day
+  - end_day
+  acl:
+  - engineering
+- name: service_route
+  description: Catalogue ownership and intake queue, never a page action
+  sql: SELECT id, tier, owner, queue, rotation FROM services WHERE id=:service_id
+  params:
+  - service_id
+  acl:
+  - engineering
+- name: incident_alerts
+  description: All alert deliveries attached to a canonical incident
+  sql: SELECT id, incident_id, fired_at, fingerprint FROM alerts WHERE incident_id=:incident_id ORDER BY fired_at,id
+  params:
+  - incident_id
+  acl:
+  - engineering
+- name: effective_shift
+  description: Published UTC coverage for a service and instant (check live swap exceptions separately)
+  sql: SELECT primary_alias, starts_at, ends_at FROM oncall_shifts WHERE service_id=:service_id AND starts_at<=:instant AND
+    ends_at>:instant
+  params:
+  - service_id
+  - instant
+  acl:
+  - oncall

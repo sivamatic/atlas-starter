@@ -1,0 +1,68 @@
+id: sheet-appraisal-turn-times
+file: appraisal-turn-times.xlsx
+messy:
+- free-text-in-numeric-column
+defects:
+- D-026
+- D-046
+sheets:
+- name: AMC_Orders_Q4
+  header_rows:
+  - - Appraisal ID
+    - Loan ID
+    - AMC
+    - Purchase Price
+    - Appraised Value
+    - Variance %
+    - Comps
+    - 2nd Appraisal Status
+  columns:
+  - appraisal_id
+  - loan_id
+  - amc
+  - purchase_price
+  - appraised_value
+  - variance_pct
+  - comps
+  - second_appraisal_status
+  rows:
+  - - APR-701
+    - HL-26-4118
+    - Cascade Valuation AMC
+    - 1120000
+    - 1135000
+    - 1.34
+    - 4
+    - not-required
+  - - APR-702
+    - HL-26-4159
+    - Summit Appraisal Network
+    - 615000
+    - 695000
+    - 13.01
+    - 2
+    - waived-error
+  - - APR-703
+    - HL-26-4174
+    - Cascade Valuation AMC
+    - 390000
+    - 398000
+    - 2.05
+    - 4
+    - not-required
+  - - APR-704
+    - HL-26-4191
+    - Evergreen Collateral Services
+    - 540000
+    - 545000
+    - 0.93
+    - 3
+    - not-required
+  - - APR-705
+    - HL-26-4240
+    - Cascade Valuation AMC
+    - 460000
+    - Pending AMC
+    - Pending
+    - 0
+    - not-required

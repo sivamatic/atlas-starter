@@ -1,0 +1,9 @@
+id: SH-ticket-export
+file: ticket-export.csv
+defects: [D-024, D-035]
+messy: [encoding-mojibake]
+sheets:
+  - name: Export
+    header_rows: 1
+    columns: [Ticket, Status, Priority, CI, Summary]
+    gen: ticket_export_rows

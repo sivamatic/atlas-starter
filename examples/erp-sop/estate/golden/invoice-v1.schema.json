@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:northwind:invoice:v1",
+  "title": "Northwind supplier invoice capture",
+  "description": "Integer minor units in document currency, rounded half up. Extract the printed invoice: do not substitute PO prices, receipt quantities, remittance instructions or OCR corrections without evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["invoice_id", "po_id", "vendor_id", "currency", "issued_on", "due_on", "net_minor", "tax_minor", "gross_minor", "line_items"],
+  "properties": {
+    "invoice_id": {"type": "string", "pattern": "^NW-IV-[0-9]{5}$"},
+    "po_id": {"type": "string", "pattern": "^NW-PO-[0-9]{5}$"},
+    "vendor_id": {"type": "string", "pattern": "^V-[0-9]{4}$"},
+    "currency": {"enum": ["USD", "EUR", "GBP", "CAD"]},
+    "issued_on": {"type": "string", "format": "date"},
+    "due_on": {"type": "string", "format": "date"},
+    "net_minor": {"type": "integer", "minimum": 0},
+    "tax_minor": {"type": "integer", "minimum": 0},
+    "gross_minor": {"type": "integer", "minimum": 0},
+    "line_items": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["line_no", "sku", "description", "quantity", "uom", "unit_minor", "line_minor"],
+        "properties": {
+          "line_no": {"type": "integer", "minimum": 1},
+          "sku": {"type": "string"}, "description": {"type": "string"},
+          "quantity": {"type": "integer", "minimum": 1}, "uom": {"enum": ["EA", "KIT"]},
+          "unit_minor": {"type": "integer", "minimum": 0}, "line_minor": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

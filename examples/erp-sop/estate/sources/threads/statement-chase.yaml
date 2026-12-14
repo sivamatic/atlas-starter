@@ -1,0 +1,50 @@
+id: statement-chase
+kind: email
+channel: finance-close
+subject: November statement still shows an open item
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-03T09:12:00Z'
+  body: Your statement still includes NW-IV-00001. Please confirm whether your printout includes our latest delivery.
+  attachments:
+  - invoice-001
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-03T10:12:00Z'
+  body: 'The document is held. Line one is short; a new statement will not change the receiving quantity.
+
+
+    ----- Forwarded correspondence; older evidence follows -----
+
+    > Your statement still includes NW-IV-00001. Please confirm whether your printout includes our latest delivery.'
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-03T11:12:00Z'
+  body: "We located DN-00001 but not the missing piece. The carrier is checking the second cage.\n\n----- Forwarded correspondence;\
+    \ older evidence follows -----\n> The document is held. Line one is short; a new statement will not change the receiving\
+    \ quantity.\n> \n> ----- Forwarded correspondence; older evidence follows -----\n> > Your statement still includes NW-IV-00001.\
+    \ Please confirm whether your printout includes our latest delivery."
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-03T12:12:00Z'
+  body: "Keep the hold. Route the count sheet to the buyer before we promise a payment date.\n\n----- Forwarded correspondence;\
+    \ older evidence follows -----\n> We located DN-00001 but not the missing piece. The carrier is checking the second cage.\n\
+    > \n> ----- Forwarded correspondence; older evidence follows -----\n> > The document is held. Line one is short; a new\
+    \ statement will not change the receiving quantity.\n> > \n> > ----- Forwarded correspondence; older evidence follows\
+    \ -----\n> > > Your statement still includes NW-IV-00001. Please confirm whether your printout includes our latest delivery."
+  attachments: []
+defects:
+- D-026

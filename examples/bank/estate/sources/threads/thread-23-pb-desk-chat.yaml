@@ -1,0 +1,23 @@
+kind: chat
+channel: '#private-banking-desk'
+acl: private-banking
+defects: []
+messages:
+- from: ruth
+  to:
+  - '#private-banking-desk'
+  cc: []
+  at: '2026-10-26T09:30:00Z'
+  attachments: []
+  body: 'Quick heads up: someone accidentally uploaded the 2027 draft PB fee schedule to the wiki. Please
+    ignore the 0.80% draft figure — current approved AMF is still 0.85% up to 2M EUR and 0.60% above 2M
+    EUR.'
+- from: sabine
+  to:
+  - '#private-banking-desk'
+  cc: []
+  at: '2026-10-26T09:34:00Z'
+  attachments: []
+  body: Thanks Ruth — asked IT to unpublish `private-banking-fees-draft-2027` and fix the ACL on the misfiled
+    Q4 waiver memo too.
+id: thread-23-pb-desk-chat

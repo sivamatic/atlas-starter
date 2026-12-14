@@ -1,0 +1,34 @@
+id: email-4102-borrower-pii
+kind: email
+acl:
+- loan-staff
+- underwriting
+subject: HL-26-4102 Updated W-2 and Checking Info
+defects:
+- D-032
+messages:
+- from: elena.morales@example.com
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-11-16T21:14:00Z'
+  attachments:
+  - loan-4102-w2-2025
+  body: Hi Nina, attaching my 2025 W-2. In case the scan is blurry, my SSN is 900-44-2189 and my Cascade Credit Union checking
+    account is 4000-0012-8841 (DOB 1989-07-14). Let me know if you need anything else!
+- from: nina.castell@harborlending.example
+  to:
+  - elena.morales@example.com
+  cc: []
+  at: '2026-11-16T22:02:00Z'
+  attachments: []
+  body: 'Hi Elena, received! For security, please use the encrypted Harbor Portal instead of emailing SSNs or account numbers
+    in plain text.
+
+
+    --
+
+    Nina Castell | Senior Loan Processor | Harbor Lending NMLS #000001
+
+    CONFIDENTIALITY NOTICE: This email and any attachments are confidential and intended solely for the addressee. Unauthorized
+    review, use, disclosure, or distribution is prohibited.'

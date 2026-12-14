@@ -1,0 +1,28 @@
+id: close-call-06
+title: 'November handoff: Vendor callback'
+at: '2026-11-18T15:00:00Z'
+acl:
+- finance-controls
+speakers:
+- Olga Brandt
+- Controls reviewer
+turns:
+- speaker: Olga Brandt
+  t: 0
+  text: Did the supplier mail clear the verification queue?
+- speaker: Controls reviewer
+  t: 11
+  text: No. Similar letterhead, wrong return address. We did not change anything.
+- speaker: Olga Brandt
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Controls reviewer
+  t: 44
+  text: Separate callback evidence belongs in controls, not on the shared close channel.
+- speaker: Olga Brandt
+  t: 67
+  text: Olga retains the message and checks the existing master contact.
+- speaker: Controls reviewer
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

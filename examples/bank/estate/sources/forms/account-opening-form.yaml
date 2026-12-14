@@ -1,0 +1,81 @@
+id: account-opening-form
+acl: advisors-all
+defects: []
+template:
+  title: CORVANE BANK — RETAIL ACCOUNT OPENING FORM (CORV-OPEN-2026)
+  fields:
+  - Form Reference
+  - Customer ID
+  - Full Legal Name
+  - Date of Birth
+  - Country of Residence
+  - Product Requested
+  - Initial Deposit
+  - Tax Residency (CRS)
+  - Advisor ID
+  - Date Signed
+quirks:
+  rotation: 1.5
+  stamp: BRANCH VERIFIED
+  low_contrast: false
+instances:
+- Form Reference: OPEN-2026-101
+  Customer ID: CUST-00112
+  Full Legal Name: Stefan Lindner
+  Date of Birth: '1981-03-14'
+  Country of Residence: Luxembourg
+  Product Requested: Fixed Saver 12M (FIX-12M)
+  Initial Deposit: 35,000 EUR
+  Tax Residency (CRS): LU
+  Advisor ID: elena
+  Date Signed: '2026-10-20'
+- Form Reference: OPEN-2026-102
+  Customer ID: CUST-00145
+  Full Legal Name: Amelie Fontaine
+  Date of Birth: '1989-11-02'
+  Country of Residence: France
+  Product Requested: Corvane Everyday Current
+  Initial Deposit: 2,200 EUR
+  Tax Residency (CRS): FR
+  Advisor ID: elena
+  Date Signed: '2026-10-14'
+- Form Reference: OPEN-2026-103
+  Customer ID: CUST-00520
+  Full Legal Name: Wei-Ming Tan
+  Date of Birth: '1976-07-19'
+  Country of Residence: Singapore
+  Product Requested: 60-Day Notice Saver (NOT-60D)
+  Initial Deposit: 45,000 SGD
+  Tax Residency (CRS): SG
+  Advisor ID: kenji
+  Date Signed: '2026-10-18'
+- Form Reference: OPEN-2026-104
+  Customer ID: CUST-00534
+  Full Legal Name: Haruka Sato
+  Date of Birth: '1992-01-28'
+  Country of Residence: Japan
+  Product Requested: Fixed Saver 12M (FIX-12M)
+  Initial Deposit: 20,000 SGD
+  Tax Residency (CRS): JP
+  Advisor ID: kenji
+  Date Signed: '2026-10-21'
+- Form Reference: OPEN-2026-105
+  Customer ID: CUST-00231
+  Full Legal Name: Johannes Becker
+  Date of Birth: '1968-09-05'
+  Country of Residence: Germany
+  Product Requested: Corvane Plus Current
+  Initial Deposit: 62,000 EUR
+  Tax Residency (CRS): DE
+  Advisor ID: elena
+  Date Signed: '2026-10-23'
+- Form Reference: OPEN-2026-106
+  Customer ID: CUST-00062
+  Full Legal Name: Matteo Conti
+  Date of Birth: '1971-05-11'
+  Country of Residence: Luxembourg
+  Product Requested: Corvane Private Current
+  Initial Deposit: 1,250,000 EUR
+  Tax Residency (CRS): LU
+  Advisor ID: ruth
+  Date Signed: '2026-10-11'

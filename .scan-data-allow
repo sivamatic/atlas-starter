@@ -1,3 +1,22 @@
 # Allowlist for tools/scan_data.py. Keep it short and say why for each line.
 #   value <regex>   ignore findings whose value matches
 #   file <glob>     skip files that match
+
+# Synthetic 999-0x-xxxx tax IDs planted intentionally as PII-in-free-text defects (D-017, D-018) in examples/bank/estate
+value ^999-0[12]-\d{4}$
+# Quoted-printable line wrapping in built .eml files truncates synthetic @corvane.example / @client.example addresses mid-TLD, sometimes with a trailing = soft break.
+value @(corvane|client)\.ex(a|am|amp|ampl)=?$
+
+# Synthetic 900..904-xx-xxxx SSNs and 4000-0012-8841 test bank account planted intentionally as PII-in-free-text defects (D-032, D-033) in examples/mortgage-docs/estate
+value ^90[0-4]-\d{2}-\d{4}$
+value 4000-0012-8841$
+# False-positive account-regex match on Slack channel path loan-ops/YYYY-MM-DD in examples/mortgage-docs/estate/build/MANIFEST.json
+value ^loan-ops/\d{4}-\d{2}-\d{2}$
+
+# Planted synthetic national id and fake secrets in data/estate (Meridian core). Defects D-029 and D-030. Not real credentials.
+value ^999-45-6789$
+value ^xoxb-FAKE0000-notreal-meridian$
+value ^AKIAFAKEKEY00000000$
+value ^sk-meridianFAKEkeynotreal1$
+
+

@@ -1,0 +1,29 @@
+id: transcript-11-atlas-ingest-kickoff
+title: FDE Kickoff - Harbor Lending Data Readiness & Token Cost Review
+acl:
+- loan-staff
+- operations
+at: '2026-12-10T17:00:00Z'
+speakers:
+- Devon Cho
+- Iris Holm
+- Felix Grant
+- Nina Castell
+defects: []
+turns:
+- speaker: Devon Cho
+  t: 0
+  text: Thanks everyone for joining the Atlas data-readiness review. Right now our raw intranet wiki, scanned loan folders,
+    and Excel trackers are burning tokens and surfacing old 2024 guidelines.
+- speaker: Nina Castell
+  t: 15
+  text: Yeah, processors keep hitting the old v1.4 policy that says 45% DTI needs no sign-off, and we have exact duplicate
+    checklists and pay stubs everywhere.
+- speaker: Iris Holm
+  t: 27
+  text: 'From QC''s side, two big priorities: keep our qc-audit docs locked to qc-audit only, and make sure structured pipeline
+    counts hit SQL named queries instead of RAG.'
+- speaker: Felix Grant
+  t: 41
+  text: 'And from Compliance: redact all SSNs and bank account numbers before indexing, enforce strict ACLs on adverse-action
+    docs, and never let the agent clear a condition or change a credit decision without policy gates.'

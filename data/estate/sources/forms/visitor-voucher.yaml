@@ -1,0 +1,43 @@
+id: visitor-voucher
+template:
+  title: Meridian-Guest voucher
+  fields:
+  - Host
+  - Site
+  - Visitor
+  - Device count
+  - Expires local
+  - Issued by
+quirks:
+- low-contrast
+- handwriting
+defects: []
+instances:
+- _ref: GV-1
+  Host: Priya Nair
+  Site: Austin
+  Visitor: Visitor A
+  Device count: '1'
+  Expires local: '18:00'
+  Issued by: Luis Ortega
+- _ref: GV-2
+  Host: Nora Blake
+  Site: Austin
+  Visitor: Visitor B
+  Device count: '1'
+  Expires local: '18:00'
+  Issued by: Luis Ortega
+- _ref: GV-3
+  Host: Jo Alvarez
+  Site: Dublin
+  Visitor: Visitor C
+  Device count: '1'
+  Expires local: '18:00'
+  Issued by: Tom Brennan
+- _ref: GV-4
+  Host: Helen Cho
+  Site: Austin
+  Visitor: Vendor engineer
+  Device count: '1'
+  Expires local: '18:00'
+  Issued by: Luis Ortega

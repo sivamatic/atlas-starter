@@ -1,0 +1,39 @@
+id: live-checkout-war
+kind: chat
+channel: inc-5349
+threaded: true
+acl:
+- engineering
+messages:
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-13T16:42:00Z'
+  body: INC-5349. Checkout fails for every active customer. The first report came from east; west and central independent
+    probes now fail too. Scope is global.
+  attachments: []
+- from: ben
+  to: []
+  cc: []
+  at: '2026-12-13T16:43:00Z'
+  body: The receipt probe still reads an older order. It is not a successful fresh checkout. PAY-ONCALL has the page.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-13T16:45:00Z'
+  body: I am incident manager. Please record the queue acknowledgement separately from the page delivery.
+  attachments: []
+- from: lee
+  to: []
+  cc: []
+  at: '2026-12-13T16:48:00Z'
+  body: Support is drafting the initial global impact statement. No vendor name or recovery estimate.
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-13T16:51:00Z'
+  body: I do not have a verified recovery or an approved production change. Keep Sev 1 open.
+  attachments: []
+defects: []

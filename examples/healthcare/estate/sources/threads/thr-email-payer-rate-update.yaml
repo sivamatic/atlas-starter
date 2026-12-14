@@ -1,0 +1,24 @@
+id: thr-email-payer-rate-update
+kind: email
+subject: "FW: Updated fee schedule - use attached right away"
+acl: [billing]
+defects:
+  - D-047
+messages:
+  - from: devon@larchmere.example
+    to: [carlos@larchmere.example]
+    cc: []
+    at: "2026-10-18T11:30:00-07:00"
+    attachments: []
+    body: |
+      Hey Carlos,
+      Forwarding the revised 2026 fee schedule that the payer rep emailed over—please use the attached numbers for our cost estimate letters starting this week! (Not sure which version or effective date it is, the rep just sent the spreadsheet.)
+      Devon
+  - from: carlos@larchmere.example
+    to: [devon@larchmere.example]
+    cc: [elena@larchmere.example]
+    at: "2026-10-18T13:05:00-07:00"
+    attachments: []
+    body: |
+      Devon, there's no attachment on this forward and no effective date or payer name! Let's never quote unversioned email attachments—I'll stick to the contracted rates in `contract-cascadia-health-2026` until Finance publishes a signed amendment.
+      Carlos

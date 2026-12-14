@@ -1,0 +1,52 @@
+id: change-review
+file: change-review.xlsx
+author: Quillstone operations desk
+sheets:
+- name: Release receipts
+  header_rows: 3
+  columns:
+  - change
+  - service
+  - hold_minutes
+  - gate
+  rows:
+  - - CHG-8100
+    - checkout-api
+    - 15
+    - watch the 5xx rate for 10 minutes
+  - - CHG-8101
+    - search-gateway
+    - 16
+    - verify both chain and expiry from outside the edge
+  - - CHG-8102
+    - orders-db
+    - 17
+    - compare replay position on both read replicas
+  - - CHG-8103
+    - payment-gateway
+    - waiting on review
+    - reconcile unknown outcomes before retry
+  - - CHG-8104
+    - login-service
+    - 19
+    - test a fresh sign-in in each region
+  - - CHG-8105
+    - token-service
+    - 20
+    - compare the active key version on both rings
+  - - CHG-8106
+    - report-worker
+    - 21
+    - measure queue age by customer rather than depth
+  - - CHG-8107
+    - status-publisher
+    - 22
+    - read the published revision from a clean session
+messy:
+- free-text-in-numeric-column
+- merged-headers
+acl:
+- oncall
+defects:
+- D-044
+- D-045

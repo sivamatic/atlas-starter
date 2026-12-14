@@ -1,0 +1,15 @@
+id: thr-chat-front-desk-02
+kind: chat
+channel: "#front-desk"
+acl: [staff]
+defects: []
+messages:
+  - from: maria
+    at: "2026-10-23T09:05:00-07:00"
+    body: "Reminder for ASL interpreter visits: submit LanguageBridge in-person request at least 48 hours ahead and add 20 minutes to the appointment slot."
+  - from: lin
+    at: "2026-10-23T09:11:00-07:00"
+    body: "Thanks Maria! And for Spanish/Mandarin/Somali/Vietnamese we have on-demand VRI on the exam-room iPads, still +20 min slot."
+  - from: maria
+    at: "2026-10-23T09:14:00-07:00"
+    body: "Yep! 60 minutes total for a new patient with interpreter, 40 minutes for existing."

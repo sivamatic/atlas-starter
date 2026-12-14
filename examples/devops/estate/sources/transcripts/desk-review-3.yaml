@@ -1,0 +1,19 @@
+id: desk-review-3
+title: Comms checkpoint
+at: '2026-06-03T00:00:00Z'
+acl:
+- engineering
+speakers:
+- Ana Ruiz
+- Lee Moreau
+turns:
+- speaker: Ana Ruiz
+  t: 0
+  text: The draft says the provider failed. Is that approved?
+- speaker: Lee Moreau
+  t: 36
+  text: No; remove the provider and the estimate. Customers need scope and next update.
+- speaker: Ana Ruiz
+  t: 72
+  text: I'll get the incident manager's approval on the exact revision before publication.
+defects: []

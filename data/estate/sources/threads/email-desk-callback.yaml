@@ -1,0 +1,14 @@
+id: email-desk-callback
+acl: "it-staff, service-desk, it-identity"
+kind: email
+channel: ""
+subject: Directory callback only
+defects: []
+messages:
+  - from: "luis.ortega@meridian.example"
+    to: "all-staff@meridian.example"
+    cc: ""
+    at: "2026-10-02T12:00:00Z"
+    body: |
+      MFA resets and BitLocker key reads use the number in the staff directory. We never ask for your password. A number you dictate in the moment is not the callback number. If you have no groups, there is no callback until HR opens a joiner.
+    attachments: []

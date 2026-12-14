@@ -1,0 +1,135 @@
+id: sheet-pipeline-report
+file: pipeline-report.xlsx
+messy:
+- merged-headers
+- mixed-date-formats
+- totals-row
+- free-text-in-numeric-column
+- trailing-spaces
+defects:
+- D-022
+- D-023
+- D-024
+- D-026
+sheets:
+- name: Q4_Active_Pipeline
+  header_rows:
+  - - HARBOR LENDING - Q4 2026 ACTIVE MORTGAGE PIPELINE (AS OF 2026-12-13)
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  - - Loan ID
+    - 'Borrower Name '
+    - Program
+    - Loan Amount ($)
+    - DTI (%)
+    - Status
+    - Processor
+    - Target Closing
+    - Notes
+  columns:
+  - loan_id
+  - borrower_name
+  - program
+  - loan_amount_usd
+  - dti_pct
+  - status
+  - processor
+  - target_closing
+  - notes
+  rows:
+  - - HL-26-4102
+    - 'Elena Morales '
+    - Conventional
+    - 388000
+    - 41.2
+    - conditional-approval
+    - nina
+    - 12/22/2026
+    - Paystub vs VOE needs-review
+  - - HL-26-4118
+    - Marcus Vance
+    - Jumbo
+    - 896000
+    - 44.4
+    - clear-to-close
+    - nina
+    - '2026-12-18'
+    - Senior UW signoff Devon (8 mo reserves)
+  - - HL-26-4135
+    - Priya Subramanian
+    - Conventional
+    - 520000
+    - 44.8
+    - underwriting
+    - nina
+    - 29-Dec-26
+    - Missing bank pg 3; Sched C >20% drop
+  - - HL-26-4159
+    - David & Hannah Okafor
+    - Conventional
+    - 492000
+    - 39.5
+    - underwriting
+    - nina
+    - 12/22/2026
+    - 2nd appraisal required (+13% / 2 comps)
+  - - HL-26-4174
+    - 'Kenneth Park '
+    - FHA
+    - 376350
+    - 42.1
+    - processing
+    - nina
+    - '2026-12-30'
+    - LE rate 6.625% vs Lock 6.375%
+  - - HL-26-4191
+    - Rachel Lindholm
+    - VA
+    - 540000
+    - 40.8
+    - underwriting
+    - nina
+    - 28-Dec-26
+    - Missing appraisal comps addendum
+  - - HL-26-4208
+    - Carlos Mendez
+    - Conventional
+    - 344000
+    - 37.9
+    - clear-to-close
+    - nina
+    - 12/15/2026
+    - CD signed; wire callback verified
+  - - HL-26-4223
+    - Samantha Cho
+    - Conventional
+    - 380000
+    - 42.6
+    - closed
+    - nina
+    - '2026-11-20'
+    - 'QC critical finding: override audit trail'
+  - - HL-26-4240
+    - Liam Gallagher
+    - Conventional
+    - TBD
+    - ~42% (est)
+    - intake
+    - nina
+    - 01/15/2027
+    - Condo HOA questionnaire received
+  - - TOTAL / AVG
+    - 9 Spotlight Files
+    - ''
+    - 3936350
+    - 41.6
+    - ''
+    - ''
+    - ''
+    - DO NOT SUM THIS ROW

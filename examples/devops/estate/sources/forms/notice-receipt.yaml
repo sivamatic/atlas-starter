@@ -1,0 +1,51 @@
+id: notice-receipt
+acl:
+- incident-managers
+template:
+  title: Notice Receipt
+  fields:
+  - Incident
+  - Revision
+  - State
+  - Recipient
+instances:
+- Incident: INC-4100
+  Revision: R-10
+  State: draft only
+  Recipient: support desk
+- Incident: INC-4101
+  Revision: R-11
+  State: draft only
+  Recipient: support desk
+- Incident: INC-4102
+  Revision: R-12
+  State: draft only
+  Recipient: support desk
+- Incident: INC-4103
+  Revision: R-13
+  State: draft only
+  Recipient: support desk
+- Incident: INC-4104
+  Revision: R-14
+  State: draft only
+  Recipient: support desk
+- Incident: INC-4105
+  Revision: R-15
+  State: draft only
+  Recipient: support desk
+- Incident: INC-4106
+  Revision: R-16
+  State: draft only
+  Recipient: support desk
+- Incident: INC-4107
+  Revision: R-17
+  State: draft only
+  Recipient: support desk
+  _quirks:
+    stamp: DESK COPY
+quirks:
+  rotation: -1
+  low-contrast: false
+  handwriting: false
+defects:
+- D-048

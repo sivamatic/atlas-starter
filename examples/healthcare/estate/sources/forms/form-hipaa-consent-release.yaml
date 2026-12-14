@@ -1,0 +1,86 @@
+id: form-hipaa-consent-release
+title: HIPAA Authorization for Release of Medical Information
+acl:
+- staff
+- privacy
+template:
+  title: LARCHMERE COMMUNITY CLINIC — HIPAA AUTHORIZATION FOR RELEASE OF RECORDS
+  fields:
+  - request_id
+  - mrn
+  - full_name
+  - dob
+  - recipient_name
+  - recipient_relationship
+  - records_scope
+  - delivery_format
+  - signed_date
+  - expiry_date
+quirks:
+  rotation: 4.5
+  crease: true
+  stamp: RECEIVED - PRIVACY OFFICE
+  low_contrast: true
+defects:
+- D-019
+instances:
+- request_id: REC-2026-0101
+  mrn: SYN-102101
+  full_name: Clara Bennett
+  dob: 1963-08-19
+  recipient_name: Clara Bennett (Self)
+  recipient_relationship: Patient
+  records_scope: Labs and encounter notes (2025-2026)
+  delivery_format: Patient Portal PDF
+  signed_date: 2026-10-12
+  expiry_date: 2027-10-12
+- request_id: REC-2026-0102
+  mrn: SYN-102102
+  full_name: Samuel Osei
+  dob: 1951-12-03
+  recipient_name: Grace Osei
+  recipient_relationship: Spouse (documented carer)
+  records_scope: Appointment scheduling and medication list
+  delivery_format: Verbal & Portal Proxy
+  signed_date: 2026-10-14
+  expiry_date: 2027-10-14
+- request_id: REC-2026-0103
+  mrn: SYN-102103
+  full_name: Nadia Petrova
+  dob: 1979-05-27
+  recipient_name: Harborview Cardiology Associates
+  recipient_relationship: Treating Specialist
+  records_scope: 12-lead ECG, echocardiogram, BMP
+  delivery_format: Direct Secure Messaging
+  signed_date: 2026-10-16
+  expiry_date: 2027-04-16
+- request_id: REC-2026-0104
+  mrn: SYN-102104
+  full_name: Hector Ramirez
+  dob: 1986-02-11
+  recipient_name: Cascade Orthopaedic Specialists
+  recipient_relationship: Treating Specialist
+  records_scope: Lumbar X-ray and PT progress notes
+  delivery_format: CloudFax (206-555-0172)
+  signed_date: 2026-10-19
+  expiry_date: 2027-04-19
+- request_id: REC-2026-0105
+  mrn: SYN-102105
+  full_name: Priya Deshmukh
+  dob: 1994-10-05
+  recipient_name: Priya Deshmukh (Self)
+  recipient_relationship: Patient
+  records_scope: Complete immunization record (first annual copy - free)
+  delivery_format: Encrypted Email
+  signed_date: 2026-10-22
+  expiry_date: 2027-10-22
+- request_id: REC-2026-0106
+  mrn: SYN-102106
+  full_name: Arthur MacLeod
+  dob: 1948-07-29
+  recipient_name: Fiona MacLeod
+  recipient_relationship: Adult Daughter (Healthcare POA)
+  records_scope: Full medical and care coordination summary
+  delivery_format: Mailed Paper Copy
+  signed_date: 2026-10-25
+  expiry_date: 2027-10-25

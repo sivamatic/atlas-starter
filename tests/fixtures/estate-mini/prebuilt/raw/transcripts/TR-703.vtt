@@ -1,0 +1,29 @@
+WEBVTT
+
+b080acb5-551d-4000-8000-b6c036beb07d/0-0
+00:00:00.000 --> 00:00:02.885
+<v Jo Alvarez>Okay, um, this is the bridge for INC2041. The node is drained, eleven sessions</v>
+
+b080acb5-551d-4000-8001-b6c036beb07d/1-0
+00:00:02.885 --> 00:00:05.769
+<v Jo Alvarez>left.</v>
+
+b080acb5-551d-4001-8000-b745cba0877b/10-0
+00:00:09.000 --> 00:00:12.077
+<v Chris Okonkwo>Good. Uh, go ahead with the rollback to 6.2.11 and tell me when it</v>
+
+b080acb5-551d-4001-8001-b745cba0877b/11-0
+00:00:12.077 --> 00:00:15.154
+<v Chris Okonkwo>is back.</v>
+
+b080acb5-551d-4002-8000-ef6e349bef63/20-0
+00:00:18.000 --> 00:00:21.077
+<v Jo Alvarez>Rollback done. The node is back and taking sessions. No drops in the first</v>
+
+b080acb5-551d-4002-8001-ef6e349bef63/21-0
+00:00:21.077 --> 00:00:24.154
+<v Jo Alvarez>five minutes.</v>
+
+b080acb5-551d-4003-8000-23a0682a48ea/30-0
+00:00:30.000 --> 00:00:35.385
+<v Chris Okonkwo>Great. Keep watching for thirty minutes, then close the change and update INC 2041.</v>

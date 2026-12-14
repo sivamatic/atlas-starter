@@ -1,0 +1,61 @@
+id: sheet-qc-sample-audit
+file: qc-sample-audit.xlsx
+messy:
+- merged-headers
+defects:
+- D-023
+- D-048
+sheets:
+- name: Nov_2026_QC_Sample
+  header_rows:
+  - - POST-CLOSING QUALITY CONTROL AUDIT LOG - NOVEMBER 2026 (CONFIDENTIAL QC-AUDIT)
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  - - Finding ID
+    - Loan ID
+    - Sample Reason
+    - Severity
+    - Field
+    - Audit Trail Complete
+    - Notes
+  columns:
+  - finding_id
+  - loan_id
+  - sample_reason
+  - severity
+  - field
+  - audit_trail_complete
+  - notes
+  rows:
+  - - QC-2026-118
+    - HL-26-4223
+    - manual-override
+    - critical
+    - gross_pay
+    - 'NO'
+    - Override $4,615.38 agreed in email; confirmed_by and source_page NULL
+  - - QC-2026-119
+    - HL-26-4088
+    - random-10pct
+    - major
+    - bank_statement_age
+    - 'YES'
+    - Bank statement aged to 63 days at closing
+  - - QC-2026-120
+    - HL-26-4091
+    - manual-override
+    - minor
+    - employer_address
+    - 'YES'
+    - Suite number typo corrected with full audit trail
+  - - QC-2026-121
+    - HL-26-4095
+    - targeted-dti
+    - observation
+    - reserves_months
+    - 'YES'
+    - Senior signoff and 7.2 mo reserves properly documented

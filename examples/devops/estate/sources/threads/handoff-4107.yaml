@@ -1,0 +1,25 @@
+id: handoff-4107
+kind: chat
+channel: deploys
+acl:
+- oncall
+messages:
+- from: platform-primary
+  to: []
+  cc: []
+  at: '2026-12-08T09:21:00Z'
+  body: 'INC-4107: I marked the east release, DEP-6107. Does anyone have the fresh publication delay sample?'
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-08T09:22:00Z'
+  body: Use the timeline for decisions, not this channel. The release marker is evidence of sequence, not approval to act.
+  attachments: []
+- from: platform-primary
+  to: []
+  cc: []
+  at: '2026-12-08T09:23:00Z'
+  body: A draft acknowledgement was counted as a public write. I will add the trace pointer without request contents.
+  attachments: []
+defects: []

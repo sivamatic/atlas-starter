@@ -1,0 +1,132 @@
+id: sheet-staffing-rota-q4
+file: staffing-rota-q4.xlsx
+title: Clinical and Front-Desk Staffing Rota (Q4 2026)
+acl:
+- staff
+- clinical
+- admin
+messy:
+- merged-headers
+- trailing-spaces
+- notes-in-cells
+- duplicates
+defects:
+- D-028
+- D-042
+sheets:
+- name: Nov_2026_Rota
+  header_rows:
+  - - Larchmere Community Clinic - Weekly Shift Rota (All times local unless noted)
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  - - Staff Member
+    - Role
+    - Site
+    - Shift Date
+    - Start Time
+    - End Time
+    - Coverage Notes
+  columns:
+  - staff_name
+  - role
+  - site
+  - shift_date
+  - start_time
+  - end_time
+  - notes
+  rows:
+  - - 'Dr. Ada Okoye '
+    - Physician
+    - Main Clinic
+    - '2026-11-02'
+    - 08:00
+    - '17:00'
+    - On-call critical labs
+  - - Lin Zhou
+    - Practice nurse
+    - Main Clinic
+    - '2026-11-02'
+    - 07:30
+    - '16:30'
+    - 08:00 & 16:00 vaccine fridge log
+  - - Maria Santos
+    - Front desk coordinator
+    - Main Clinic
+    - '2026-11-02'
+    - 07:45
+    - '16:45'
+    - Releases 8:00 AM same-day slots
+  - - Devon Price
+    - Billing specialist
+    - Main Clinic
+    - '2026-11-02'
+    - 08:30
+    - '17:00'
+    - 835 ERA denial batch
+  - - Carlos Mendez
+    - Prior auth coordinator
+    - Main Clinic
+    - '2026-11-02'
+    - 08:00
+    - '16:30'
+    - Cascadia imaging PAs
+  - - Priya Nair, PharmD
+    - Clinical pharmacist
+    - Eastside Annex
+    - '2026-11-02'
+    - 09:00
+    - '17:30'
+    - Anticoagulation INR clinic
+  - - Dr. Elena Kowalski
+    - Medical director
+    - Main Clinic
+    - '2026-11-03'
+    - 08:00
+    - '17:00'
+    - P&T Committee 14:00
+  - - Hannah Osei
+    - Privacy officer
+    - Main Clinic
+    - '2026-11-03'
+    - 08:30
+    - '17:00'
+    - BTG audit review (UTC logs)
+  - - Samir Haddad
+    - EHR analyst
+    - Main Clinic
+    - '2026-11-03'
+    - 16:00Z
+    - 01:00Z
+    - Nightly EHR patch window (UTC!)
+  - - Lin Zhou
+    - Practice nurse
+    - Main Clinic
+    - '2026-11-02'
+    - 07:30
+    - '16:30'
+    - 08:00 & 16:00 vaccine fridge log
+  - - Jordan Blake
+    - Agency temp
+    - Harborview Satellite
+    - '2026-11-03'
+    - 08:00
+    - '16:00'
+    - HOLD - not yet credentialed, no EHR access
+  - - Dr. Jose Garcia
+    - Physician
+    - Eastside Annex
+    - '2026-11-03'
+    - 08:00
+    - '17:00'
+    - Bilingual Spanish clinic
+  - - Nurse Triage Line (Float)
+    - Practice nurse
+    - Harborview Satellite
+    - '2026-11-03'
+    - 08:00
+    - '16:30'
+    - Verify NURSE_FLOAT_HARBORVIEW role active

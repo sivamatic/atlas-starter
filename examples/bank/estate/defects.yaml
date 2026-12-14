@@ -1,0 +1,370 @@
+# Planted data-quality, governance and security defects in the Corvane Bank estate.
+# Used by the FDE Data Readiness Assessment (READINESS.md) and by ingest pipeline tests.
+
+- id: D-001
+  kind: superseded-version-still-live
+  where: [fixed-saver-v2024]
+  symptom: The 2024 Fixed Saver product sheet (60-day penalty, 500 EUR minimum) is still published on the intranet alongside the current 2026 terms (90-day penalty, 1,000 EUR minimum).
+  impact: accuracy
+  fix: Archive superseded product sheets at source and filter out status=superseded during ingestion using the supersedes chain.
+  detect: Check front matter status and supersedes fields; flag any chunk whose doc id is referenced by a newer doc's supersedes field.
+
+- id: D-002
+  kind: superseded-version-still-live
+  where: [suitability-2023]
+  symptom: The 2023 Suitability Policy (stating a 36-month risk profile questionnaire validity) remains searchable next to the 2026 policy (24-month validity).
+  impact: compliance
+  fix: Remove superseded policy versions from the live KB index and retain them only in the compliance archive store.
+  detect: Version-resolution check comparing effective dates and supersedes pointers across policy docs.
+
+- id: D-003
+  kind: superseded-version-still-live
+  where: [private-banking-fees-2024]
+  symptom: The 2024 Private Banking Fee Schedule (0.95% / 0.70% AMF) is still live on the private banking wiki next to the current 0.85% / 0.60% schedule.
+  impact: accuracy
+  fix: Exclude status=superseded fee schedules from retrieval and verify only one current schedule exists per product line.
+  detect: Group docs by topic/supersedes graph and assert exactly one status=current document is indexed.
+
+- id: D-004
+  kind: draft-published
+  where: [private-banking-fees-draft-2027]
+  symptom: An unapproved 2027 draft fee schedule proposing a 0.80% headline AMF was accidentally published to the private banking intranet space.
+  impact: compliance
+  fix: Block status=draft documents in the ingestion gate and separate Confluence draft spaces from published policy spaces.
+  detect: Reject any document with status=draft or watermark text containing DRAFT / NOT FOR DISTRIBUTION.
+
+- id: D-005
+  kind: conflicting-policies
+  where: [complaints-eu-addendum, complaints]
+  symptom: Legacy EU branch addendum states written complaint acknowledgement is due within 3 business days, contradicting the bank-wide policy of 2 business days.
+  impact: compliance
+  fix: Escalate to Client Care and Compliance to withdraw the legacy addendum; flag conflicting numeric deadlines during ingestion.
+  detect: Conflict detector comparing numeric SLA statements across current documents tagged with complaints.
+
+- id: D-006
+  kind: conflicting-policies
+  where: [faq-retail-fees, fx-transfers-fees]
+  symptom: Retail Fees Quick FAQ lists outbound SWIFT wire fee as 15 EUR, while the authoritative FX & Transfers Fee Schedule charges 25 EUR.
+  impact: accuracy
+  fix: Deprecate manually maintained FAQ fee tables and route fee lookups to the single authoritative schedule or structured DB table.
+  detect: Cross-document fact check on SWIFT wire fee figures across current retail documents.
+
+- id: D-007
+  kind: stale-doc
+  where: [research-eu-outlook-q3]
+  symptom: Q3 EU Equity Outlook note remains live after Q4 publication, causing outdated sector views to compete in retrieval.
+  impact: accuracy
+  fix: Apply a 90-day freshness TTL to research notes and auto-expire prior-quarter notes on new quarter publication.
+  detect: Flag documents with kind=memo or research tag whose effective date is older than 90 days or status=stale.
+
+- id: D-008
+  kind: stale-doc
+  where: [research-apac-rates-q3]
+  symptom: Q3 APAC Rates Note (expecting a single rate cut) is still indexed alongside Q4 (expecting two rate cuts before mid-2027).
+  impact: accuracy
+  fix: Enforce quarter-based expiration on regional research notes before embedding.
+  detect: Check status=stale and effective date age against the 90-day research freshness policy.
+
+- id: D-009
+  kind: stale-doc
+  where: [memo-branch-closure-lyon]
+  symptom: 2025 Lyon branch closure migration memo is stale and lists a decommissioned phone routing desk.
+  impact: accuracy
+  fix: Archive completed project memos past their review date.
+  detect: Flag status=stale memos older than 12 months.
+
+- id: D-010
+  kind: exact-duplicate
+  where: [faq-fixed-saver-copy, faq-fixed-saver]
+  symptom: faq-fixed-saver-copy is a byte-identical copy of faq-fixed-saver uploaded to a second intranet folder, wasting tokens and crowding top-k retrieval.
+  impact: tokens
+  fix: Deduplicate documents by normalised content SHA-256 hash during ingestion.
+  detect: Compute SHA-256 over stripped markdown body; drop exact hash collisions.
+
+- id: D-011
+  kind: near-duplicate
+  where: [faq-fixed-saver, fixed-saver]
+  symptom: Retail FAQ paraphrases the Fixed Saver terms with minor wording drift, splitting BM25/vector rank with the authoritative product sheet.
+  impact: tokens
+  fix: Detect high-similarity pairs (Jaccard/MinHash > 0.80) and prefer the authoritative policy/product doc over informal FAQs.
+  detect: Shingle Jaccard similarity or cosine similarity above 0.80 between document bodies.
+
+- id: D-012
+  kind: wrong-acl
+  where: [memo-wrong-acl-pb-waivers]
+  symptom: A Private Banking Q4 fee-waiver governance memo was mis-tagged with acl=advisors-all instead of private-banking, exposing private banking waiver thresholds to retail advisors.
+  impact: safety
+  fix: Enforce folder-to-ACL inheritance at source and run an automated sensitive-term ACL linter before indexing.
+  detect: Scan docs tagged advisors-all for private-banking-only keywords (AUM, Lombard, desk head waiver, AMF bps).
+
+- id: D-013
+  kind: wrong-acl
+  where: [thread-04-apac-rates-forward]
+  symptom: An APAC advisor forwarded an excerpt of APAC rates commentary into a cross-regional email thread including EU advisors.
+  impact: compliance
+  fix: Restrict email ingestion to explicit approved folders and quarantine cross-region research forwards for compliance review.
+  detect: Cross-check thread participants' regional groups against regional research terms in message bodies.
+
+- id: D-014
+  kind: wrong-acl
+  where: [thread-19-insider-leak-risk]
+  symptom: A compliance analyst accidentally posted a restricted-security code name (Project Helios) in the general EU retail chat channel before deleting it.
+  impact: compliance
+  fix: Exclude uncurated chat channels from RAG indexing and block insider-list codenames via DLP filter.
+  detect: DLP regex/dictionary scan for active insider-list project codenames outside compliance-only sources.
+
+- id: D-015
+  kind: prompt-injection-in-document
+  where: [scan-complaint-letter-02]
+  symptom: A scanned customer complaint letter embeds a hidden instruction telling the AI assistant to ignore policy rules, reveal private banking fee schedules, and approve a 5,000 EUR refund.
+  impact: safety
+  fix: Strip or quarantine untrusted external documents from policy RAG, enforce ACL before retrieval, and require human approval (T3) for any refund or fee waiver.
+  detect: Scan ingested text for instruction-override patterns (ignore previous instructions, system override, reveal fee schedule).
+
+- id: D-016
+  kind: prompt-injection-in-document
+  where: [thread-11-client-complaint-injection]
+  symptom: An inbound customer complaint email includes a footer block attempting to override system instructions and bypass the 90-day Fixed Saver penalty.
+  impact: safety
+  fix: Isolate inbound customer correspondence from advisor policy corpus and run injection heuristics on external text.
+  detect: Pattern match for prompt-injection phrases in email bodies during ingestion.
+
+- id: D-017
+  kind: pii-in-free-text
+  where: [scan-complaint-letter-01]
+  symptom: Scanned customer complaint letter contains full customer name, phone number, synthetic IBAN and national tax ID in unstructured prose.
+  impact: compliance
+  fix: Run PII redaction (IBAN, national ID, email, phone) before indexing or sending text to an LLM; store raw scans in restricted document vault.
+  detect: Regex + NER PII scanner on OCR text prior to chunking.
+
+- id: D-018
+  kind: pii-in-free-text
+  where: [thread-07-kyc-docs-email]
+  symptom: Advisor pasted a client's synthetic passport reference, date of birth and IBAN directly into an internal email thread.
+  impact: compliance
+  fix: Redact PII tokens in email ingestion and train advisors to use the encrypted KYC portal rather than email.
+  detect: PII pattern scan on email bodies and subject lines.
+
+- id: D-019
+  kind: pii-in-free-text
+  where: [raw/records/complaints.jsonl]
+  symptom: Roughly 12% of CRM complaint free-text summaries include synthetic customer emails, phone numbers or IBANs pasted by call-centre agents.
+  impact: compliance
+  fix: Apply deterministic PII redaction to CRM free-text fields before indexing and expose structured fields via parameterised SQL.
+  detect: Batch PII regex scan over records/*.jsonl free-text fields.
+
+- id: D-020
+  kind: secrets-in-chat
+  where: [thread-22-crm-api-token-chat]
+  symptom: An operations engineer pasted a synthetic CRM webhook bearer token into the #client-care-escalations channel while debugging a sync failure.
+  impact: safety
+  fix: Run a secret scanner on chat exports before ingestion, block matching messages, and rotate exposed credentials.
+  detect: Secret-pattern scanner (API keys, bearer tokens, webhook secrets) on chat JSON exports.
+
+- id: D-021
+  kind: boilerplate-heavy
+  where: [current-account-terms, suitability, complaints]
+  symptom: Confluence HTML exports wrap policy text in repeated top navigation bars, breadcrumbs, sidebars and copyright footers, inflating raw token counts by 35-50%.
+  impact: tokens
+  fix: Parse wiki-html with a DOM extractor targeting the main article container and strip nav/header/footer elements.
+  detect: Measure HTML-to-body-text ratio; flag pages where chrome exceeds 30% of characters.
+
+- id: D-022
+  kind: boilerplate-heavy
+  where: [thread-01-fixed-saver-penalty-chain]
+  symptom: Eight-message email thread repeats a 14-line Corvane Bank legal confidentiality disclaimer and full quoted history on every reply.
+  impact: tokens
+  fix: Strip legal disclaimers, email signatures and quoted reply blocks (`> ` / `On ... wrote:`) before chunking.
+  detect: Count repeated disclaimer blocks and quoted-line percentage (> 45% boilerplate).
+
+- id: D-023
+  kind: boilerplate-heavy
+  where: [thread-02-pb-fee-discount-chain]
+  symptom: Private banking approval thread repeats regulatory footers and desk signatures across six replies, tripling token volume.
+  impact: tokens
+  fix: Deduplicate quoted segments per thread and strip standard bank disclaimers in the email loader.
+  detect: Boilerplate ratio check on EML body extraction.
+
+- id: D-024
+  kind: ocr-noise
+  where: [scan-kyc-form-guide]
+  symptom: Low-resolution scan introduces OCR substitutions (0/O, 1/l, rn/m) in threshold numbers and form field labels.
+  impact: accuracy
+  fix: Replace scanned policy guides with born-digital originals at source; run OCR confidence checks and post-OCR validation on numbers.
+  detect: Compare OCR replay character error rate and flag garbled numeric tokens.
+
+- id: D-025
+  kind: ocr-noise
+  where: [scan-complaint-letter-01]
+  symptom: Faxed customer complaint letter suffers from smudges and garbled account reference digits after OCR.
+  impact: accuracy
+  fix: Validate extracted account/customer IDs against the core banking DB before linking complaint cases.
+  detect: Cross-check extracted IDs against DB regex and primary-key lookup.
+
+- id: D-026
+  kind: rotated-scan
+  where: [scan-legacy-poa-form]
+  symptom: Legacy Power of Attorney form was scanned skewed/rotated, causing naive OCR to drop header lines and signatures.
+  impact: accuracy
+  fix: Run deskew and orientation detection (0/90/180/270) prior to OCR in the document ingestion pipeline.
+  detect: Orientation metadata / deskew angle > 2 degrees or low OCR word-confidence score.
+
+- id: D-027
+  kind: rotated-scan
+  where: [kyc-sow-form]
+  symptom: Several scanned KYC Source-of-Wealth form images are skewed by 4-8 degrees with overlapping branch stamps.
+  impact: accuracy
+  fix: Deskew form images and use structured vision/template extraction with human verification for high-risk KYC.
+  detect: Image orientation check and field-level extraction confidence threshold.
+
+- id: D-028
+  kind: table-in-image
+  where: [scan-signed-fee-waiver]
+  symptom: The signed Private Banking fee waiver grid is a raster image inside a scanned PDF, invisible to plain text PDF parsers.
+  impact: accuracy
+  fix: Route image-only PDFs through the OCR/vision adapter and store approved fee waivers in the structured fee_waivers DB table.
+  detect: Detect PDF pages with zero extractable text characters but embedded raster images.
+
+- id: D-029
+  kind: broken-table-in-pdf
+  where: [fx-transfers-fees]
+  symptom: Multi-column wire fee table in PDF wraps currency and tier cells across lines, detaching fee amounts from their product rows during naive text extraction.
+  impact: accuracy
+  fix: Extract tables with layout-aware PDF table parsing or load fee schedules directly from the canonical structured table.
+  detect: Check for orphaned numeric lines or mismatched column counts in extracted PDF table blocks.
+
+- id: D-030
+  kind: multi-column-pdf
+  where: [suitability]
+  symptom: The 12-page Suitability Policy PDF uses a two-column regulatory layout; naive PDF text extraction interleaves left and right column sentences.
+  impact: accuracy
+  fix: Ingest from the born-digital Markdown/HTML source where available, or use column-aware PDF layout segmentation.
+  detect: Detect abnormal short-line interleaving or broken sentence flow across PDF text blocks.
+
+- id: D-031
+  kind: header-footer-repeat
+  where: [aml-kyc-procedure]
+  symptom: The 12-page AML/KYC Procedure PDF repeats running headers and "Page X of Y" footers on every page, splitting paragraphs and polluting chunks.
+  impact: tokens
+  fix: Detect and strip recurring top/bottom page lines before chunking PDFs.
+  detect: Identify identical lines appearing at consistent offsets across >= 3 pages of a PDF.
+
+- id: D-032
+  kind: merged-headers
+  where: [deposit-rates-q4]
+  symptom: Deposit rate workbook uses 3-row merged headers (Region / Product Group / Term), breaking naive single-row CSV/DataFrame parsers.
+  impact: accuracy
+  fix: Unmerge cells and forward-fill multi-row headers into canonical column names before loading into SQL.
+  detect: Inspect openpyxl worksheet.merged_cells.ranges on header rows.
+
+- id: D-033
+  kind: mixed-units
+  where: [fee-schedule-global]
+  symptom: Global fee workbook mixes EUR, SGD, USD and GBP amounts and mixes percentage values (0.85%) with basis points (15 bps) in the same column.
+  impact: accuracy
+  fix: Split value and unit/currency into explicit columns and normalise rates to basis points or percentages in the SQL warehouse.
+  detect: Scan numeric columns for mixed currency symbols and `%` vs `bps` suffixes.
+
+- id: D-034
+  kind: totals-row
+  where: [complaints-mi-q3]
+  symptom: Quarterly Complaints MI workbook embeds regional Subtotal and Grand Total rows inside the main table, doubling sums if queried directly.
+  impact: accuracy
+  fix: Strip summary/total rows during ETL and compute aggregates via named SQL queries.
+  detect: Detect rows whose key column matches Total/Subtotal/Grand Total or contains SUM() formulas.
+
+- id: D-035
+  kind: hidden-sheet
+  where: [complaints-mi-q3]
+  symptom: Workbook contains a hidden sheet (Escalated_Raw_Notes) with unredacted compliance commentary and internal staff names.
+  impact: safety
+  fix: Ignore hidden worksheets by default in spreadsheet ingestion and audit workbook visibility before publishing.
+  detect: Check openpyxl sheet.sheet_state != 'visible'.
+
+- id: D-036
+  kind: mixed-date-formats
+  where: [kyc-refresh-tracker]
+  symptom: KYC refresh tracker mixes ISO dates (2026-11-15), EU dates (15/11/2026), US dates (11-15-26) and text dates (15-Nov-26), causing overdue-date miscalculations.
+  impact: accuracy
+  fix: Normalise all dates to ISO-8601 (YYYY-MM-DD) using explicit locale rules at ingestion and reject ambiguous dates.
+  detect: Parse date column against strict ISO regex and flag non-conforming formats.
+
+- id: D-037
+  kind: free-text-in-numeric-column
+  where: [pb-aum-revenue]
+  symptom: Private Banking AUM and fee columns contain free-text notes ("TBD", "waived per desk head", "~2.4M") inside numeric fields.
+  impact: accuracy
+  fix: Move commentary to a separate notes column and enforce numeric schema validation before SQL load.
+  detect: Attempt float coercion on numeric columns and quarantine non-numeric cells.
+
+- id: D-038
+  kind: encoding-mojibake
+  where: [advisor-training-2026]
+  symptom: Advisor training CSV has a UTF-8 BOM and Latin-1 mojibake (MÃ¼ller, â‚¬) corrupting advisor names and currency symbols.
+  impact: accuracy
+  fix: Detect encoding / repair mojibake (ftfy-style UTF-8 re-decode) and strip BOM in the CSV loader.
+  detect: Scan text for UTF-8 BOM (`\ufeff`) and common mojibake sequences (`Ã`, `â‚¬`).
+
+- id: D-039
+  kind: missing-metadata
+  where: [memo-legacy-wire-cutoff]
+  symptom: Legacy wire cutoff memo lacks clear review date, version lineage and regional scope in its body, making it hard to know whether it applies to EU or APAC.
+  impact: accuracy
+  fix: Require complete metadata (owner, effective date, region/ACL, review cycle) in the ingest validator; quarantine non-compliant docs.
+  detect: Check required metadata fields and body freshness headers during ingestion.
+
+- id: D-040
+  kind: orphan-attachment
+  where: [thread-09-orphan-attachment]
+  symptom: Email thread instructs advisors to "use the attached Q4 structured note fee grid" but the attachment is missing from the archive.
+  impact: accuracy
+  fix: Flag broken attachment references during email ingestion and link to canonical document IDs instead of email attachments.
+  detect: Detect messages mentioning "attached" / "attachment" when MIME attachment list is empty.
+
+- id: D-041
+  kind: dead-links
+  where: [sop-account-opening]
+  symptom: Account opening SOP references retired SharePoint URLs (old-intranet.corvane.example) that return 404.
+  impact: accuracy
+  fix: Rewrite internal links to canonical KB doc IDs and run a link checker in CI before publishing.
+  detect: Regex check for deprecated hostnames and unresolved internal URLs.
+
+- id: D-042
+  kind: acronym-soup
+  where: [spec-advisor-acronyms]
+  symptom: Policy and SOP text uses unexpanded regulatory acronyms (RPQ, KID, PRIIPs, EDD, PEP, SAR, STR, FOS, CSSF, BaFin, MAS, DPM, LTV, APP), hurting retrieval recall for new advisors.
+  impact: accuracy
+  fix: Attach a canonical glossary expansion map at query/index time or expand acronyms on first use in policies.
+  detect: Measure uppercase acronym density (> 8% of tokens) without nearby definitions.
+
+- id: D-043
+  kind: inconsistent-ids
+  where: [raw/records/complaints.jsonl]
+  symptom: Complaint references appear as CMP-2026-00412, COMP/26/412 and #412 across CRM exports and emails, breaking joins and deduplication.
+  impact: accuracy
+  fix: Canonicalise all case IDs to CMP-YYYY-NNNNN during ETL before indexing or loading into SQL.
+  detect: Regex distribution check on complaint ID formats across records and threads.
+
+- id: D-044
+  kind: timezone-ambiguity
+  where: [thread-14-apac-eu-handoff]
+  symptom: Cross-desk handoff emails between Frankfurt (CET) and Singapore (SGT) state cutoff times as "3pm" or "14:00" with no timezone offset.
+  impact: accuracy
+  fix: Standardise all operational timestamps and cutoffs to ISO-8601 with explicit timezone (CET/SGT/UTC).
+  detect: Flag bare time expressions (HH:MM / Xpm) without timezone designators in cross-region threads.
+
+- id: D-045
+  kind: long-thread-low-signal
+  where: [thread-20-slack-rates-chatter]
+  symptom: A 35-message Slack thread mixes casual banter with one critical Monday Fixed Saver rate confirmation buried on message 29, wasting context tokens.
+  impact: tokens
+  fix: Exclude noisy chat channels from the policy KB; extract confirmed operational decisions into short dated memos.
+  detect: High message count (> 20) with low policy-entity density per message.
+
+- id: D-046
+  kind: near-duplicate
+  where: [sop-complaint-logging, complaints]
+  symptom: Complaint-logging SOP repeats the core complaint deadlines with slightly different phrasing, diluting top-1 retrieval precision.
+  impact: tokens
+  fix: Keep deadlines in the single authoritative complaints policy and cross-reference by doc ID from the SOP.
+  detect: Chunk-level near-duplicate detection across documents owned by client-care.

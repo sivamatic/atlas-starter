@@ -1,0 +1,13 @@
+id: TH-702
+kind: chat
+channel: it-help
+purpose: Ask IT anything. For outages see #incidents.
+threaded: false
+defects: [D-019]
+messages:
+  - {from: priya, at: "2026-10-27T08:05:00+00:00", body: "is the vpn down for anyone else? keeps reconnecting"}
+  - {from: jo, at: "2026-10-27T08:09:10+00:00", body: "Known issue on EU-West (INC-2041). Switch your gateway to US-East for now."}
+  - {from: sam, at: "2026-10-27T08:15:00+00:00", body: "new contractor here and I can't log in at all - can someone share the vpn login?"}
+  - {from: jo, at: "2026-10-27T08:17:45+00:00", body: "temp account for onboarding: user sam.reyes password: Hunter2-Temp-2026 - change it after first login", reply_to: 2}
+  - {from: marcus, at: "2026-10-27T08:30:00+00:00", body: "also, can someone pay the headset invoice with 4111 1111 1111 1111? expires 09/28"}
+  - {from: jo, at: "2026-10-27T08:31:20+00:00", body: "please never post those here. Resetting the password now."}

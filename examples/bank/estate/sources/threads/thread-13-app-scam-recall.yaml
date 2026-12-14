@@ -1,0 +1,25 @@
+kind: email
+subject: 'URGENT 15-MIN RECALL: Suspected APP Scam — CUST-00614'
+acl: advisors-all
+defects: []
+messages:
+- from: elena.marsh@corvane.example
+  to:
+  - fraud-ops@corvane.example
+  cc:
+  - payments-ops@corvane.example
+  at: '2026-10-27T13:04:00Z'
+  attachments: []
+  body: Client CUST-00614 just called — deceived by fake invoice email into wiring 18,400 EUR 9 minutes
+    ago (TX-009841). Online banking frozen and beneficiary template locked per `sop-wire-recall-fraud`.
+    Please fire SWIFT camt.056 recall immediately!
+- from: fraud-ops@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  cc:
+  - payments-ops@corvane.example
+  at: '2026-10-27T13:11:00Z'
+  attachments: []
+  body: Recall transmitted within 16 minutes of origination; receiving bank confirmed funds held pending
+    investigation. Case logged for APP reimbursement review.
+id: thread-13-app-scam-recall

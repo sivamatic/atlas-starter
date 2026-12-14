@@ -1,0 +1,182 @@
+kind: email
+subject: 'RE: RE: RE: Fixed Saver early closure & hardship waiver — CUST-00104'
+acl: advisors-all
+defects:
+- D-022
+messages:
+- from: elena.marsh@corvane.example
+  to:
+  - retail-ops@corvane.example
+  cc:
+  - client-care@corvane.example
+  at: '2026-10-20T09:12:00Z'
+  body: 'Hi Ops, client CUST-00104 (Martin Keller) wants to pull 10,000 EUR out of his 40,000 EUR Fixed
+    Saver opened 15 Sep at 3.40%. Can we do a partial withdrawal?
+
+
+    --
+
+    CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH
+
+    This email and any attachments are confidential and may be legally privileged under MiFID II, MAS
+    Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example
+    immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly
+    prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and
+    electronic communications are recorded and archived for 5 to 7 years for regulatory compliance.'
+  attachments:
+  - fixed-saver
+- from: retail-ops@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  cc:
+  - client-care@corvane.example
+  at: '2026-10-20T09:44:00Z'
+  body: "Hi Elena, no partial withdrawals are allowed under the current 2026 Fixed Saver terms (`fixed-saver`).\
+    \ Only a full closure with the 90-day interest penalty.\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK\
+    \ LUXEMBOURG S.A. / SINGAPORE BRANCH\nThis email and any attachments are confidential and may be legally\
+    \ privileged under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please\
+    \ notify postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance.\n\nOn previous message wrote:\n> Hi Ops, client CUST-00104 (Martin Keller)\
+    \ wants to pull 10,000 EUR out of his 40,000 EUR Fixed Saver opened 15 Sep at 3.40%. Can we do a partial\
+    \ withdrawal?\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n\
+    > This email and any attachments are confidential and may be legally privileged under MiFID II, MAS\
+    \ Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example\
+    \ immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly\
+    \ prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and\
+    \ electronic communications are recorded and archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: elena.marsh@corvane.example
+  to:
+  - retail-ops@corvane.example
+  cc:
+  - client-care@corvane.example
+  at: '2026-10-20T10:05:00Z'
+  body: "Thanks — he says he saw an old 2024 brochure saying 60 days and 20% partial withdrawal. Can you\
+    \ confirm the exact euro penalty on 40,000 EUR at 3.40%?\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK\
+    \ LUXEMBOURG S.A. / SINGAPORE BRANCH\nThis email and any attachments are confidential and may be legally\
+    \ privileged under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please\
+    \ notify postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance.\n\nOn previous message wrote:\n> Hi Elena, no partial withdrawals are\
+    \ allowed under the current 2026 Fixed Saver terms (`fixed-saver`). Only a full closure with the 90-day\
+    \ interest penalty.\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE\
+    \ BRANCH\n> This email and any attachments are confidential and may be legally privileged under MiFID\
+    \ II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example\
+    \ immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly\
+    \ prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and\
+    \ electronic communications are recorded and archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: retail-ops@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  cc:
+  - client-care@corvane.example
+  at: '2026-10-20T10:31:00Z'
+  body: "Penalty is 40,000 * 0.0340 * (90 / 365) = 335.34 EUR. Since only 35 days of interest (~130.41\
+    \ EUR) have accrued, 204.93 EUR comes off principal.\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK\
+    \ LUXEMBOURG S.A. / SINGAPORE BRANCH\nThis email and any attachments are confidential and may be legally\
+    \ privileged under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please\
+    \ notify postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance.\n\nOn previous message wrote:\n> Thanks — he says he saw an old 2024\
+    \ brochure saying 60 days and 20% partial withdrawal. Can you confirm the exact euro penalty on 40,000\
+    \ EUR at 3.40%?\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n\
+    > This email and any attachments are confidential and may be legally privileged under MiFID II, MAS\
+    \ Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example\
+    \ immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly\
+    \ prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and\
+    \ electronic communications are recorded and archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: client-care@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  - retail-ops@corvane.example
+  cc: []
+  at: '2026-10-20T11:15:00Z'
+  body: "Elena, because he expressed dissatisfaction about the old brochure, please log a formal complaint\
+    \ today (same-day rule) so we hit the 2-business-day acknowledgement SLA.\n\n--\nCONFIDENTIALITY NOTICE\
+    \ — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\nThis email and any attachments are confidential\
+    \ and may be legally privileged under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended\
+    \ recipient, please notify postmaster@corvane.example immediately and delete all copies. Any unauthorised\
+    \ review, forwarding, copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is\
+    \ regulated by the CSSF (B-194820). Telephone calls and electronic communications are recorded and\
+    \ archived for 5 to 7 years for regulatory compliance.\n\nOn previous message wrote:\n> Penalty is\
+    \ 40,000 * 0.0340 * (90 / 365) = 335.34 EUR. Since only 35 days of interest (~130.41 EUR) have accrued,\
+    \ 204.93 EUR comes off principal.\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A.\
+    \ / SINGAPORE BRANCH\n> This email and any attachments are confidential and may be legally privileged\
+    \ under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify\
+    \ postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance."
+  attachments: []
+- from: elena.marsh@corvane.example
+  to:
+  - client-care@corvane.example
+  cc:
+  - retail-ops@corvane.example
+  at: '2026-10-20T11:48:00Z'
+  body: "Logged as CMP-2026-00412. Also flagging medical hardship for his father — does desk head sign\
+    \ off on a 335.34 EUR hardship waiver?\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A.\
+    \ / SINGAPORE BRANCH\nThis email and any attachments are confidential and may be legally privileged\
+    \ under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify\
+    \ postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance.\n\nOn previous message wrote:\n> Elena, because he expressed dissatisfaction\
+    \ about the old brochure, please log a formal complaint today (same-day rule) so we hit the 2-business-day\
+    \ acknowledgement SLA.\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE\
+    \ BRANCH\n> This email and any attachments are confidential and may be legally privileged under MiFID\
+    \ II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example\
+    \ immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly\
+    \ prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and\
+    \ electronic communications are recorded and archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: client-care@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  cc:
+  - retail-ops@corvane.example
+  at: '2026-10-20T13:10:00Z'
+  body: "Yes, retail desk head can approve hardship waivers up to 2,500 EUR. Please submit in `fee_waivers`\
+    \ with his supporting note.\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE\
+    \ BRANCH\nThis email and any attachments are confidential and may be legally privileged under MiFID\
+    \ II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example\
+    \ immediately and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly\
+    \ prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and\
+    \ electronic communications are recorded and archived for 5 to 7 years for regulatory compliance.\n\
+    \nOn previous message wrote:\n> Logged as CMP-2026-00412. Also flagging medical hardship for his father\
+    \ — does desk head sign off on a 335.34 EUR hardship waiver?\n> \n> --\n> CONFIDENTIALITY NOTICE —\
+    \ CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\n> This email and any attachments are confidential\
+    \ and may be legally privileged under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended\
+    \ recipient, please notify postmaster@corvane.example immediately and delete all copies. Any unauthorised\
+    \ review, forwarding, copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is\
+    \ regulated by the CSSF (B-194820). Telephone calls and electronic communications are recorded and\
+    \ archived for 5 to 7 years for regulatory compliance."
+  attachments: []
+- from: elena.marsh@corvane.example
+  to:
+  - client-care@corvane.example
+  cc: []
+  at: '2026-10-20T14:02:00Z'
+  body: "Submitted waiver request and sent him a holding note; acknowledgement draft ready for Tier 2\
+    \ review.\n\n--\nCONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG S.A. / SINGAPORE BRANCH\nThis email\
+    \ and any attachments are confidential and may be legally privileged under MiFID II, MAS Notice 626\
+    \ and EU GDPR. If you are not the intended recipient, please notify postmaster@corvane.example immediately\
+    \ and delete all copies. Any unauthorised review, forwarding, copying or reliance is strictly prohibited.\
+    \ Corvane Bank Luxembourg S.A. is regulated by the CSSF (B-194820). Telephone calls and electronic\
+    \ communications are recorded and archived for 5 to 7 years for regulatory compliance.\n\nOn previous\
+    \ message wrote:\n> Yes, retail desk head can approve hardship waivers up to 2,500 EUR. Please submit\
+    \ in `fee_waivers` with his supporting note.\n> \n> --\n> CONFIDENTIALITY NOTICE — CORVANE BANK LUXEMBOURG\
+    \ S.A. / SINGAPORE BRANCH\n> This email and any attachments are confidential and may be legally privileged\
+    \ under MiFID II, MAS Notice 626 and EU GDPR. If you are not the intended recipient, please notify\
+    \ postmaster@corvane.example immediately and delete all copies. Any unauthorised review, forwarding,\
+    \ copying or reliance is strictly prohibited. Corvane Bank Luxembourg S.A. is regulated by the CSSF\
+    \ (B-194820). Telephone calls and electronic communications are recorded and archived for 5 to 7 years\
+    \ for regulatory compliance."
+  attachments: []
+id: thread-01-fixed-saver-penalty-chain

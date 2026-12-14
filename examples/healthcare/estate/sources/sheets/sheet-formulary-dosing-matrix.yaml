@@ -1,0 +1,137 @@
+id: sheet-formulary-dosing-matrix
+file: formulary-dosing-matrix.xlsx
+title: Outpatient Formulary Standard Dosing Reference (Mixed Units Defect)
+acl:
+- clinical
+- pharmacy
+- prior-auth
+messy:
+- mixed-units
+- duplicates
+defects:
+- D-023
+- D-044
+sheets:
+- name: Formulary_Doses
+  header_rows:
+  - - Drug Generic
+    - Brand Example
+    - Class
+    - Standard Dose
+    - Frequency
+    - Tier
+    - PA Req
+  columns:
+  - generic
+  - brand
+  - drug_class
+  - standard_dose
+  - frequency
+  - tier
+  - pa_req
+  rows:
+  - - Levothyroxine
+    - Synthroid
+    - Thyroid
+    - 50 mcg
+    - QD
+    - Tier 1
+    - 'No'
+  - - Levothyroxine
+    - Levoxyl
+    - Thyroid
+    - 0.05 mg
+    - once daily
+    - Tier 1
+    - 'No'
+  - - Levothyroxine
+    - Synthroid
+    - Thyroid
+    - 100 mcg
+    - once daily
+    - Tier 1
+    - 'No'
+  - - Vitamin B12
+    - Cyanocobalamin
+    - Vitamin
+    - 1000 mcg
+    - once daily
+    - Tier 1
+    - 'No'
+  - - Vitamin B12
+    - Cyanocobalamin
+    - Vitamin
+    - 1 mg
+    - once daily
+    - Tier 1
+    - 'No'
+  - - Fentanyl patch
+    - Duragesic
+    - Opioid
+    - 25 mcg/hr
+    - q72h
+    - Tier 2
+    - 'Yes'
+  - - Fentanyl patch
+    - Duragesic
+    - Opioid
+    - 0.025 mg/hr
+    - every 72 hours
+    - Tier 2
+    - 'Yes'
+  - - Metformin ER
+    - Glucophage XR
+    - Biguanide
+    - 1500 mg
+    - once daily
+    - Tier 1
+    - 'No'
+  - - Lisinopril
+    - Prinivil
+    - ACEi
+    - 20 mg
+    - QD
+    - Tier 1
+    - 'No'
+  - - Atorvastatin
+    - Lipitor
+    - Statin
+    - 40 mg
+    - QHS
+    - Tier 1
+    - 'No'
+  - - Apixaban
+    - Eliquis
+    - DOAC
+    - 5 mg
+    - BID
+    - Tier 2
+    - 'No'
+  - - Semaglutide
+    - Ozempic
+    - GLP-1 RA
+    - 1 mg
+    - weekly
+    - Tier 3
+    - 'Yes'
+  - - Semaglutide
+    - Ozempic
+    - GLP-1 RA
+    - 1.0 mg
+    - weekly
+    - Tier 3
+    - 'Yes'
+  - - Methotrexate
+    - Trexall
+    - DMARD
+    - 15 mg
+    - WEEKLY ONLY
+    - Tier 1
+    - 'No'
+  - - Budesonide-formoterol
+    - Symbicort
+    - ICS/LABA
+    - 160/4.5 mcg
+    - BID PRN
+    - Tier 2
+    - 'No'

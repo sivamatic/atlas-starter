@@ -1,0 +1,29 @@
+title: 'Recorded Call: Private Banking Mandate & Fee Discount Discussion (EU)'
+at: '2026-10-16T08:05:00Z'
+acl: private-banking
+speakers:
+- Ruth Baptiste (Private Banker)
+- Claire Beaumont-Vasseur (Client, CUST-00018)
+defects: []
+turns:
+- speaker: Ruth Baptiste (Private Banker)
+  t: 0
+  text: Good morning Claire, Ruth Baptiste calling on our recorded private banking line.
+- speaker: Claire Beaumont-Vasseur (Client, CUST-00018)
+  t: 9
+  text: Morning Ruth. I'm ready to transfer the additional 1.5 million euros into my Corvane Discretionary
+    Balanced mandate, bringing my total AUM to 4.2 million, plus open the 600k Lombard line. Can we sharpen
+    the annual management fee?
+- speaker: Ruth Baptiste (Private Banker)
+  t: 29
+  text: Our standard schedule is 0.85% on the first 2 million euros and 0.60% above 2 million, billed
+    quarterly in arrears. Given your consolidation, I can submit a formal discount request of 12 basis
+    points on tier 1 and 10 basis points on tier 2 — bringing it to 0.73% and 0.50%.
+- speaker: Claire Beaumont-Vasseur (Client, CUST-00018)
+  t: 54
+  text: Can you approve that right now?
+- speaker: Ruth Baptiste (Private Banker)
+  t: 59
+  text: I can't approve fee discounts unilaterally — up to 0.15% requires written sign-off from our Desk
+    Head, Sabine Richter. I'll submit the waiver request today and confirm in writing once approved.
+id: call-04-pb-fee-review

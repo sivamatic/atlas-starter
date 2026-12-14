@@ -1,0 +1,130 @@
+id: deposit-rates-q4
+file: deposit_rates_q4.xlsx
+acl: advisors-all
+messy:
+- merged-headers
+- notes-in-cells
+defects:
+- D-032
+sheets:
+- name: Q4_Deposit_Rates
+  header_rows:
+  - - Corvane Bank Treasury — Published Deposit Rates (Effective 19 Oct 2026)
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  - - Product Metadata
+    - ''
+    - EU Desk (EUR)
+    - ''
+    - APAC Desk (SGD)
+    - ''
+    - Early Breakage
+  - - Product Code
+    - Product Name
+    - Min Deposit
+    - Headline AER %
+    - Min Deposit
+    - Headline p.a. %
+    - Penalty Rule
+  columns:
+  - product_code
+  - product_name
+  - eu_min
+  - eu_rate
+  - apac_min
+  - apac_rate
+  - penalty_rule
+  rows:
+  - - FIX-12M
+    - Fixed Saver 12-Month
+    - 1000
+    - 3.65
+    - 1500
+    - 3.2
+    - 90 days interest (full closure only)
+  - - NOT-60D
+    - 60-Day Notice Saver
+    - 2500
+    - 3.15
+    - 3500
+    - 2.85
+    - 60 calendar days notice
+  - - BUS-06M
+    - Business Deposit 6-Month
+    - 25000
+    - 3.3
+    - 35000
+    - 2.95
+    - Not permitted except insolvency
+  - - BUS-12M
+    - Business Deposit 12-Month
+    - 25000
+    - 3.55
+    - 35000
+    - 3.1
+    - Market breakage + 120 days interest
+  - - YTH-VAR
+    - Youth Saver (<18)
+    - 50
+    - 3.8
+    - 100
+    - 3.4
+    - Instant (promo up to 10k EUR)
+  - - CUR-EVD
+    - Corvane Everyday Current
+    - 0
+    - 0.0
+    - 0
+    - 0.0
+    - Instant access
+  - - CUR-PLS
+    - Corvane Plus Current
+    - 0
+    - 0.5
+    - 0
+    - 0.4
+    - Instant access (waived >=50k)
+- name: Rate_History_2026
+  header_rows:
+  - - Effective Date
+    - Product Code
+    - Currency
+    - Old Rate %
+    - New Rate %
+    - Treasury Note
+  columns:
+  - effective_date
+  - product_code
+  - currency
+  - old_rate
+  - new_rate
+  - note
+  rows:
+  - - '2026-01-12'
+    - FIX-12M
+    - EUR
+    - 3.25
+    - 3.4
+    - Q1 ECB hold adjustment
+  - - '2026-06-08'
+    - NOT-60D
+    - EUR
+    - 2.85
+    - 3.0
+    - Summer deposit campaign
+  - - '2026-10-19'
+    - FIX-12M
+    - EUR
+    - 3.4
+    - 3.65
+    - Q4 retention rate — Monday 08:00 CET
+  - - '2026-10-19'
+    - NOT-60D
+    - EUR
+    - 3.0
+    - 3.15
+    - Matched variable uplift

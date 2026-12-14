@@ -1,0 +1,14 @@
+id: email-helen-brief
+acl: "it-staff, managers, exec"
+kind: email
+channel: ""
+subject: What I will tell the CIO
+defects: []
+messages:
+  - from: "helen.cho@meridian.example"
+    to: "kenji.sato@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      INC-2041 is open. Workaround is published. Vendor case GC-88421 is open. We have not rolled back 6.2.14. The resolve SLA on the parent was missed. I will not promise a clock time on the status page. Credits, if any, come from the contract after the case closes.
+    attachments: []

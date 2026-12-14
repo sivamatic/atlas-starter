@@ -1,0 +1,17 @@
+kind: email
+subject: 'Action: 14 Oct SEPA Batch Delay — Client Goodwill Refunds'
+acl: advisors-all
+defects: []
+messages:
+- from: payments-ops@corvane.example
+  to:
+  - advisors-all@corvane.example
+  cc:
+  - client-care@corvane.example
+  at: '2026-10-15T09:00:00Z'
+  attachments:
+  - postmortem-wire-delay-oct
+  body: Yesterday's TARGET2 gateway TLS cert expiry delayed 312 SEPA Credit Transfers by 1 business day.
+    All transfers have now settled. If any client incurred a documented late fee, log a `wire_delay` complaint
+    and route to Payments Ops for automatic reimbursement.
+id: thread-10-sepa-delay-remediation

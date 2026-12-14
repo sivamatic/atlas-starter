@@ -1,0 +1,15 @@
+id: call-marcus-wifi
+acl: "it-staff, service-desk"
+title: "Walk-up: Marcus Lee Wi-Fi after password change"
+at: "2026-09-02T16:20:00Z"
+speakers: [Luis Ortega, Marcus Lee]
+defects: []
+turns:
+  - {speaker: Marcus Lee, t: 0, text: "Meridian-Corp will not take my password. It worked yesterday."}
+  - {speaker: Luis Ortega, t: 8, text: "Did the password change today?"}
+  - {speaker: Marcus Lee, t: 15, text: "This morning. VPN took the new one. Wi-Fi did not."}
+  - {speaker: Luis Ortega, t: 22, text: "Sign out of the laptop and back in. Then forget Meridian-Corp and join again."}
+  - {speaker: Marcus Lee, t: 31, text: "Guest works. Can I stay on guest?"}
+  - {speaker: Luis Ortega, t: 41, text: "No. Meridian-Guest cannot open the finance share. Guest is for visitors."}
+  - {speaker: Marcus Lee, t: 50, text: "Signed out. Joining Corp now. It took it."}
+  - {speaker: Luis Ortega, t: 58, text: "That was the cache. Ticket INC-1902 if you need the record. You are done."}

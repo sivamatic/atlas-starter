@@ -1,0 +1,49 @@
+id: ar-shortpay
+kind: email
+channel: finance-close
+subject: Deduction on customer remittance AR-NOV-18
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-04T09:12:00Z'
+  body: The customer's transfer is 220 USD short. The note says freight but has no invoice key.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-04T10:12:00Z'
+  body: 'I can see the transfer in cash receipts. It is not a supplier refund; please keep it unapplied.
+
+
+    ----- Forwarded correspondence; older evidence follows -----
+
+    > The customer''s transfer is 220 USD short. The note says freight but has no invoice key.'
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-04T11:12:00Z'
+  body: "The customer attached last month's statement. Asking for an allocation to the original invoice.\n\n----- Forwarded\
+    \ correspondence; older evidence follows -----\n> I can see the transfer in cash receipts. It is not a supplier refund;\
+    \ please keep it unapplied.\n> \n> ----- Forwarded correspondence; older evidence follows -----\n> > The customer's transfer\
+    \ is 220 USD short. The note says freight but has no invoice key."
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-04T12:12:00Z'
+  body: "Assigned to AR collections. No offset to trade payables.\n\n----- Forwarded correspondence; older evidence follows\
+    \ -----\n> The customer attached last month's statement. Asking for an allocation to the original invoice.\n> \n> -----\
+    \ Forwarded correspondence; older evidence follows -----\n> > I can see the transfer in cash receipts. It is not a supplier\
+    \ refund; please keep it unapplied.\n> > \n> > ----- Forwarded correspondence; older evidence follows -----\n> > > The\
+    \ customer's transfer is 220 USD short. The note says freight but has no invoice key."
+  attachments: []
+defects:
+- D-027

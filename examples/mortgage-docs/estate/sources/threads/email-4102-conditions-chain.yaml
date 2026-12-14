@@ -1,0 +1,79 @@
+id: email-4102-conditions-chain
+kind: email
+acl:
+- loan-staff
+- underwriting
+subject: 'Re: Re: Re: HL-26-4102 Elena Morales - PTD Conditions List & Income Discrepancy'
+defects:
+- D-013
+messages:
+- from: omar.reyes@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-11-19T16:10:00Z'
+  attachments: []
+  body: 'Nina, I reviewed HL-26-4102 (Elena Morales). Three PTD conditions:
+
+    1. Income mismatch: Nov pay stub annualizes to $125,320 ($4,820 biweekly) while VOE states $118,400 base. Confirm shift
+    differential with payroll and mark field confirmed.
+
+    2. Remove duplicate Nov pay stub upload.
+
+    3. Verify Oct bank statement page 2 continuation.
+
+
+    -- Omar Reyes, Underwriter, Harbor Lending
+
+    CONFIDENTIALITY NOTICE: This message is confidential.'
+- from: nina.castell@harborlending.example
+  to:
+  - omar.reyes@harborlending.example
+  cc: []
+  at: '2026-11-19T18:25:00Z'
+  attachments:
+  - loan-4102-voe
+  body: 'Thanks Omar, calling Willamette Robotics HR tomorrow morning to verify shift differential. Attaching VOE again.
+
+
+    --
+
+    Nina Castell | Senior Loan Processor | Harbor Lending NMLS #000001
+
+    CONFIDENTIALITY NOTICE: This email and any attachments are confidential and intended solely for the addressee. Unauthorized
+    review, use, disclosure, or distribution is prohibited.
+
+
+    > On 2026-11-19 Omar Reyes wrote:
+
+    > Nina, I reviewed HL-26-4102 (Elena Morales). Three PTD conditions...
+
+    > -- Omar Reyes, Underwriter, Harbor Lending
+
+    > CONFIDENTIALITY NOTICE: This message is confidential.'
+- from: omar.reyes@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  cc:
+  - devon.cho@harborlending.example
+  at: '2026-11-20T15:05:00Z'
+  attachments: []
+  body: 'Copy that. Reminder: do not clear the income condition until the needs-review field is confirmed in HarborLOS with
+    page number.
+
+
+    > On 2026-11-19 Nina Castell wrote:
+
+    > Thanks Omar, calling Willamette Robotics HR...
+
+    > > On 2026-11-19 Omar Reyes wrote:
+
+    > > Nina, I reviewed HL-26-4102...
+
+
+    --
+
+    Nina Castell | Senior Loan Processor | Harbor Lending NMLS #000001
+
+    CONFIDENTIALITY NOTICE: This email and any attachments are confidential and intended solely for the addressee. Unauthorized
+    review, use, disclosure, or distribution is prohibited.'

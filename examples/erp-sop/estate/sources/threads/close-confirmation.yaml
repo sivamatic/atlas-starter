@@ -1,0 +1,36 @@
+id: close-confirmation
+kind: chat
+channel: finance-close
+subject: Intercompany confirmation pending
+acl:
+- finance
+messages:
+- from: Raj Menon
+  to:
+  - Olga Brandt
+  cc: []
+  at: '2026-11-23T09:12:00Z'
+  body: The partner team sent USD reporting totals but not the original-currency balances.
+  attachments: []
+- from: Olga Brandt
+  to:
+  - Raj Menon
+  cc: []
+  at: '2026-11-23T10:12:00Z'
+  body: Ask for both sides in document currency. The deadline is working day 3.
+  attachments: []
+- from: Raj Menon
+  to:
+  - Olga Brandt
+  cc: []
+  at: '2026-11-23T11:12:00Z'
+  body: Our preparer noted the same translated balance for two different open trades.
+  attachments: []
+- from: Olga Brandt
+  to:
+  - Raj Menon
+  cc: []
+  at: '2026-11-23T12:12:00Z'
+  body: No signoff until the partners identify each original trade.
+  attachments: []
+defects: []

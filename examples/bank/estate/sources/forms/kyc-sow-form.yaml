@@ -1,0 +1,84 @@
+id: kyc-sow-form
+acl: advisors-all
+defects:
+- D-027
+template:
+  title: CORVANE BANK — KYC & SOURCE OF WEALTH DECLARATION (CORV-KYC-2026)
+  fields:
+  - Review ID
+  - Customer ID
+  - Full Legal Name
+  - KYC Risk Rating
+  - PEP Status
+  - Primary Source of Funds
+  - Source of Wealth Evidence
+  - Expected Annual Turnover
+  - ID Document Checked
+  - Verification Date
+quirks:
+  rotation: 6.0
+  stamp: TRUE COPY SEEN
+  low_contrast: true
+  crease: true
+  skew: 4.0
+instances:
+- Review ID: KYC-2026-0101
+  Customer ID: CUST-00055
+  Full Legal Name: Dr. Henrik Lindqvist
+  KYC Risk Rating: High
+  PEP Status: Yes (Former Municipal Board)
+  Primary Source of Funds: Sale of 40% stake in NordMed Diagnostics AB
+  Source of Wealth Evidence: Notarised SPA & Swedish tax clearance
+  Expected Annual Turnover: 3,200,000 EUR
+  ID Document Checked: Biometric Passport (SE)
+  Verification Date: '2026-10-21'
+- Review ID: KYC-2026-0102
+  Customer ID: CUST-00104
+  Full Legal Name: Martin Keller
+  KYC Risk Rating: Medium
+  PEP Status: 'No'
+  Primary Source of Funds: Salaried IT Director savings
+  Source of Wealth Evidence: 2025 Luxembourg tax assessment
+  Expected Annual Turnover: 110,000 EUR
+  ID Document Checked: EEA National ID (LU)
+  Verification Date: '2026-10-18'
+- Review ID: KYC-2026-0103
+  Customer ID: CUST-00290
+  Full Legal Name: Lukas Weber
+  KYC Risk Rating: High
+  PEP Status: 'No'
+  Primary Source of Funds: Cross-border consulting dividends
+  Source of Wealth Evidence: Pending updated passport & 2025 audit
+  Expected Annual Turnover: 420,000 EUR
+  ID Document Checked: Expired Passport (BLOCKED)
+  Verification Date: '2026-10-12'
+- Review ID: KYC-2026-0104
+  Customer ID: CUST-00511
+  Full Legal Name: Daniel Tan
+  KYC Risk Rating: Medium
+  PEP Status: 'No'
+  Primary Source of Funds: Regional logistics executive salary
+  Source of Wealth Evidence: IRAS Notice of Assessment 2025
+  Expected Annual Turnover: 180,000 SGD
+  ID Document Checked: Singapore NRIC
+  Verification Date: '2026-10-20'
+- Review ID: KYC-2026-0105
+  Customer ID: CUST-00018
+  Full Legal Name: Claire Beaumont-Vasseur
+  KYC Risk Rating: High
+  PEP Status: 'No'
+  Primary Source of Funds: Paris commercial property sale
+  Source of Wealth Evidence: Notarial deed & bank wire trail
+  Expected Annual Turnover: 4,200,000 EUR
+  ID Document Checked: Biometric Passport (FR)
+  Verification Date: '2026-10-16'
+- Review ID: KYC-2026-0106
+  Customer ID: CUST-00702
+  Full Legal Name: Rajesh Nair
+  KYC Risk Rating: High
+  PEP Status: 'No'
+  Primary Source of Funds: SME maritime brokerage distributions
+  Source of Wealth Evidence: ACRA registry & audited FY2025 accounts
+  Expected Annual Turnover: 650,000 SGD
+  ID Document Checked: Singapore NRIC
+  Verification Date: '2026-10-26'

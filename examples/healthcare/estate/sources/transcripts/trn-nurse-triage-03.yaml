@@ -1,0 +1,28 @@
+id: trn-nurse-triage-03
+title: Nurse triage call - paediatric fever weight-unit clarification
+at: "2026-10-22T14:20:00-07:00"
+acl: [clinical]
+defects:
+  - D-024
+speakers:
+  - Lin Zhou (Practice Nurse)
+  - Caller Parent (Synthetic)
+turns:
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 0
+    text: "Larchmere nurse triage, Lin speaking. Can I verify your child's full name and date of birth first?"
+  - speaker: Caller Parent (Synthetic)
+    t: 9
+    text: "Yes, Leo Chen, born May 4, 2024. He's two years old and has had a fever of 101.8 since last night, drinking apple juice okay, just cranky."
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 22
+    text: "Thank you for verifying. Any trouble breathing, stiff neck, rash that doesn't fade when pressed, or fewer than three wet diapers today?"
+  - speaker: Caller Parent (Synthetic)
+    t: 33
+    text: "No, none of those. Breathing looks normal, had four wet diapers. I just wanted to check—he weighs 26, wait, 26 pounds, so how many millilitres of Children's Tylenol?"
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 48
+    text: "Good thing you told me pounds—our EHR calculates in kilograms, so 26 pounds is 11.8 kilograms. At 10 to 15 milligrams per kilogram of 160 mg per 5 mL suspension, let me double-check the exact weight-based chart and confirm with Dr. Okoye before reading the volume, and let's book a 20-minute visit tomorrow morning if the fever passes 48 hours."
+  - speaker: Caller Parent (Synthetic)
+    t: 74
+    text: "Okay, thanks for checking the pounds versus kilos—I almost misread the box."

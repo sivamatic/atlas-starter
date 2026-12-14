@@ -22,13 +22,15 @@ Run one line's test exactly as written in the "Proven by" column, for example
 
 | Rubric line | Pts | By | Proven by |
 |---|---|---|---|
-| The agent loop is bounded: a looping model stops at the step limit | 15 | auto | `tests/test_agent.py::test_step_limit_stops_a_looping_model` |
+| The agent loop is bounded: a looping model stops at the step limit | 10 | auto | `tests/test_agent.py::test_step_limit_stops_a_looping_model` |
 | Bad tool arguments go back to the model; a provider outage returns an error, not a crash | 15 | auto | `tests/test_agent.py -k "malformed or outage"` |
-| propose_ticket waits for a person's yes, and runs at most once per request | 15 | auto | `tests/test_agent.py -k "propose or declined or approval or gate"` |
-| The MCP server lists and calls its tools | 15 | auto | `tests/test_agent.py -k mcp` |
+| propose_ticket waits for a person's yes, and runs at most once per request | 10 | auto | `tests/test_agent.py -k "propose or declined or approval or gate"` |
+| Autonomy policy: T2 runs once per key, is rate-limited, audited, labelled and undoable; T3 waits; T4 and unknown actions are refused | 15 | auto | `pytest -m agent -k "policy or tier"` (all of `tests/test_policy.py`) |
+| The MCP server lists and calls its tools | 10 | auto | `tests/test_agent.py -k mcp` |
 | Your test suite passes in replay mode (no live model calls) | 10 | auto | `pytest -m agent` |
-| Design note: the choice follows from the measured steps, tokens and cost | 15 | Mentor | your design note |
-| Tool design: clear names, schemas and error messages (pod peer review) | 15 | Mentor | pod peer review |
+| Design note: the choice follows from the measured steps, tokens and cost | 10 | Mentor | your design note |
+| Autonomy policy table: every T2 and T3 action justified (undo, blast radius, who approves), with production-bar evidence | 10 | Mentor | your `policy.yaml` and its notes |
+| Tool design: clear names, schemas and error messages (pod peer review) | 10 | Mentor | pod peer review |
 
 ## u3-p Project: Atlas retrieval
 
@@ -40,6 +42,21 @@ Run one line's test exactly as written in the "Proven by" column, for example
 | Answers cite real sources or refuse | 15 | auto | `tests/test_week3.py -k "citations or refused"` |
 | Retrieval check: recall@5 and MRR measured, one failure explained | 15 | Mentor | your retrieval note (the numbers come from `tools/eval_gate.py`) |
 | Chunking choices explained with failure examples | 15 | Mentor | your note |
+
+## u3-p2 Project: Atlas ingest, from a messy estate to AI-ready data
+
+| Rubric line | Pts | By | Proven by |
+|---|---|---|---|
+| atlas-starter: pytest -m ingest passes | 20 | auto | `pytest -m ingest` |
+| Cleaning: exact and near duplicates removed, superseded versions dropped, conflicts flagged (not silently resolved) | 15 | auto | `tests/test_ingest.py -k "duplicate or version or conflict"` |
+| Routing and access: tables go to the read-only SQL store behind named queries; every chunk has an ACL; no ACL means not indexed | 15 | auto | `tests/test_ingest.py -k "route or acl or query"` |
+| Protection: PII redacted and injected instructions quarantined before indexing | 10 | auto | `tests/test_ingest.py -k "pii or injection"` |
+| Ingest report: chunks within the token budget; tokens raw vs curated and defects found vs defects.yaml are reported | 10 | auto | `tests/test_ingest.py -k "report or chunk"` |
+| Data Readiness Assessment for your pod's estate | 15 | Mentor | your assessment, in the shape of `data/estate/READINESS.md` |
+| Token economics from your own ingest report, one defect the pipeline can't fix, production-bar evidence | 15 | Mentor | your `ingest-report.md` and note |
+
+The ingest tests run on `tests/fixtures/estate-mini`, a tiny estate whose raw files are committed under `prebuilt/`,
+so they need no build step, no OCR engine and no network.
 
 ## u4-p Project: Atlas evals and guardrails
 
@@ -84,7 +101,8 @@ The thresholds file is `evals.thresholds.json` in the repo root.
 | Rubric line | Pts | By | Proven by |
 |---|---|---|---|
 | Full test suite (pytest) and eval gate pass on main | 20 | auto | `pytest -m "not stretch and not speech"`, then `python tools/eval_gate.py` (or `python tools/progress.py` for both). Stretch and speech are optional, so they are left out |
-| Your pod pack passes the eval gate | 20 | auto | `pytest -m pack` |
+| Your pod pack passes the eval gate | 15 | auto | `pytest -m pack` |
+| Ingest still passes: messy data in, AI-ready data out | 5 | auto | `pytest -m ingest` |
 | Security: no permission leaks; no write without approval | 15 | auto | `pytest -m "week3 or agent"` |
 | Failures are contained: provider outage, kill switch, step limit | 15 | auto | `pytest -m "week0 or agent"` |
 | Demo: clear story, the live failure contained, trade-offs explained | 15 | Mentor | the live demo |

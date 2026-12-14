@@ -1,0 +1,12 @@
+id: thr-chat-front-desk-04
+kind: chat
+channel: "#front-desk"
+acl: [staff]
+defects: []
+messages:
+  - from: maria
+    at: "2026-11-01T08:10:00-08:00"
+    body: "Daylight Saving Time ended last night (Pacific is now PST, UTC-8)! Check that all reception wall clocks and appointment reminders match 08:00 AM PST."
+  - from: samir
+    at: "2026-11-01T08:15:00-08:00"
+    body: "Verified EHR scheduling server switched cleanly to `-08:00` and SMS reminders went out on time."

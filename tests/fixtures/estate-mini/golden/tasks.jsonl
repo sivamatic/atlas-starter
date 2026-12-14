@@ -1,0 +1,1 @@
+{"id": "m-task-email", "input_ref": "raw/email/TH-701/02.eml", "schema": {"incident_id": "string", "approved": "boolean", "watch_minutes": "integer"}, "expect": {"incident_id": "INC-2041", "approved": true, "watch_minutes": 30}}

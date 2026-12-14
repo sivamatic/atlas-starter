@@ -1,0 +1,70 @@
+id: form-w2
+template:
+  title: FORM W-2 WAGE AND TAX STATEMENT (SYNTHETIC)
+  fields:
+  - Loan ID
+  - Tax Year
+  - Employee
+  - SSN (Synthetic)
+  - Employer
+  - EIN
+  - Box 1 Wages
+  - Box 2 Fed Tax
+quirks:
+  low_contrast: true
+  skew: 5
+defects:
+- D-014
+- D-032
+instances:
+- Loan ID: HL-26-4102
+  Tax Year: '2025'
+  Employee: Elena Morales
+  SSN (Synthetic): 900-44-2189
+  Employer: Willamette Robotics Inc.
+  EIN: 99-4102881
+  Box 1 Wages: $116,900.00
+  Box 2 Fed Tax: $20,410.00
+  _quirks:
+    low_contrast: true
+    skew: 5
+- Loan ID: HL-26-4118
+  Tax Year: '2025'
+  Employee: Marcus Vance
+  SSN (Synthetic): 901-72-3314
+  Employer: Puget Sound Cloud Systems
+  EIN: 99-4118502
+  Box 1 Wages: $221,500.00
+  Box 2 Fed Tax: $48,730.00
+  _quirks:
+    rotation: 90
+- Loan ID: HL-26-4174
+  Tax Year: '2025'
+  Employee: Kenneth Park
+  SSN (Synthetic): 902-51-6603
+  Employer: Treasure Valley Logistics LLC
+  EIN: 99-4174330
+  Box 1 Wages: $84,200.00
+  Box 2 Fed Tax: $12,630.00
+  _quirks:
+    low_contrast: true
+- Loan ID: HL-26-4208
+  Tax Year: '2025'
+  Employee: Carlos Mendez
+  SSN (Synthetic): 903-29-8840
+  Employer: Silver State Solar Corp
+  EIN: 99-4208915
+  Box 1 Wages: $99,400.00
+  Box 2 Fed Tax: $16,898.00
+  _quirks:
+    crease: true
+- Loan ID: HL-26-4223
+  Tax Year: '2025'
+  Employee: Samantha Cho
+  SSN (Synthetic): 904-18-7721
+  Employer: Emerald Valley Biotech
+  EIN: 99-4223109
+  Box 1 Wages: $85,400.00
+  Box 2 Fed Tax: $15,210.00
+  _quirks:
+    skew: 4

@@ -1,0 +1,24 @@
+id: thr-email-scheduling-02
+kind: email
+subject: "Reschedule request for afternoon diabetes slot"
+acl: [staff]
+defects:
+  - D-037
+messages:
+  - from: maria@larchmere.example
+    to: [lin@larchmere.example]
+    cc: []
+    at: "2026-10-22T10:18:00-07:00"
+    attachments: []
+    body: |
+      Hi Lin,
+      Can you check if Dr. Okoye can squeeze in Marcus Bell (MRN SYN-104821, DOB 1968-05-19, phone 206-555-0142) today? He called about his HbA1c of 8.1% and semaglutide prior auth.
+      Thanks, Maria
+  - from: lin@larchmere.example
+    to: [maria@larchmere.example]
+    cc: [hannah@larchmere.example]
+    at: "2026-10-22T10:29:00-07:00"
+    attachments: []
+    body: |
+      Maria — quick privacy reminder! Please never send patient name, DOB, MRN, phone, or lab values over standard email (`pol-privacy-identity-2026`). I've replied inside EHR Secure Messaging for the slot, and cc'd Hannah so we can log and scrub this thread.
+      Lin

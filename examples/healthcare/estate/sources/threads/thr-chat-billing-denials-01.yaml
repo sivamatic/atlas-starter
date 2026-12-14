@@ -1,0 +1,15 @@
+id: thr-chat-billing-denials-01
+kind: chat
+channel: "#billing-denials"
+acl: [billing, prior-auth]
+defects: []
+messages:
+  - from: devon
+    at: "2026-10-25T10:05:00-07:00"
+    body: "Batch 835 ERA posted: 4 claims hit CO-16 for missing modifier 95 on synchronous telehealth visits. Fixing and resubmitting today (day 3 of our 30-day window)."
+  - from: carlos
+    at: "2026-10-25T10:12:00-07:00"
+    body: "Also watch for telephone-only fallback visits — those take modifier 93 instead of 95."
+  - from: devon
+    at: "2026-10-25T10:15:00-07:00"
+    body: "Good catch! Checked all 4 encounter notes and confirmed video completed — modifier 95 applied."

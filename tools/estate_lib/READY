@@ -1,0 +1,54 @@
+READY - estate engine 1.0 is usable. Full guide: atlas-starter/ESTATE.md. Worked example of every source type:
+atlas-starter/tests/fixtures/estate-sample/ (copy its shapes).
+
+CLI (run from atlas-starter, use the venv python):
+  .venv\Scripts\python tools\estate.py list
+  .venv\Scripts\python tools\estate.py check <name|path|all> [--strict] [-v]   errors as file:line: message
+  .venv\Scripts\python tools\estate.py build <name|path|all> [--small] [--out DIR]
+  .venv\Scripts\python tools\estate.py stats <name|path|all> [--json]
+  <name> is core (data/estate) or an example folder name (bank, devops, erp-sop, healthcare, mortgage-docs).
+  check runs gen.py at full size. Volume targets are warnings (errors with --strict).
+
+gen.py functions (all optional), each a pure function of (rng, ctx):
+  tables(rng, ctx)  -> {table: [row dict]}       -> raw/db/<estate>.sqlite, raw/db/csv/<t>.csv, raw/db/<estate>-pg_dump.sql
+  threads(rng, ctx) -> [thread dict]              same shape as sources/threads/*.yaml; ids default gen-thread-NNNN
+  logs(rng, ctx)    -> [event dict]               -> raw/logs/<service|source|app>.jsonl
+  records(rng, ctx) -> {name: [record dict]}      -> raw/records/<name>.jsonl
+  <sheet gen fn>(rng, ctx) -> [row list or dict]  named by 'gen:' in sources/sheets/*.yaml
+ctx fields: ctx.estate (estate.yaml dict), ctx.as_of (date), ctx.seed, ctx.name, ctx.small (bool),
+  ctx.personas (list of dicts), ctx.docs (front matter of every doc), ctx.root (estate Path),
+  ctx.helpers (module below), ctx.n(full, small=None) -> size for this build (small default: full/50, at least 3).
+
+ctx.helpers (rng is always the first argument when there is one):
+  first_name(rng) last_name(rng) full_name(rng) slug(text, sep=".") company_name(rng, suffix=True)
+  address(rng, one_line=True) person(rng, domain="example.com") -> {name, first, last, email, phone}
+  email(name_or_rng, domain="example.com", style="first.last"|"flast"|"first_last"|"first")
+  phone(rng, style=None)            US number in the fictional 555-0100..0199 range (passes scan_data)
+  ssn_like(rng)                     9xx-xx-xxxx, never issued
+  card_number(rng, valid_luhn=False, sep=" ")   4000 00xx test range
+  account_number(rng, prefix="ACC", digits=8)
+  make_id(prefix, n, width=5, sep="-")          make_id("INC", 2041, 4) -> "INC-2041"
+  id_variants(rng, canonical)       "INC-2041" -> "INC2041" / "inc-2041" / "INC 2041" ...
+  date_between(rng, start, end) -> date
+  datetime_between(rng, start, end, business_hours=False, tz=UTC) -> aware datetime
+  ambiguous_timestamp(rng, when, style=None)    no offset / bare zone / unclear day-month order
+  date_text(rng, d, style=None)     mixed real-world date formats
+  weighted(rng, {"a": 70, "b": 30}) chance(rng, p) money(rng, low, high, step=0.01)
+  typo(rng, text, rate=0.03) abbreviate(rng, text, rate=0.5) noisy(rng, text, level=0.3)
+  pick_persona(rng, ctx, group=None) -> persona dict
+
+Doc length: check warns under 200 words; short records opt out with front matter extract: true (pdf-scan-only docs are exempt).
+ACL: `acl:` on thread/transcript YAML or on gen.py thread dicts; estate.yaml default_acl: {email: g, chat: g, records: g}
+  applies to GENERATED items with no acl. Written as X-Atlas-ACL (eml), channels.json "acl", VTT "NOTE acl:", MANIFEST "acl".
+
+Build paths (use these in golden/tasks.jsonl input_ref; check verifies them):
+  raw/md/<doc-id>.md   raw/wiki/<Title-Slug>_<pageid>.html (+ index.html)   raw/pdf/<doc-id>.pdf
+  raw/scans/<doc-id>.pdf (+ ocr-replay/scans/<doc-id>.txt, pages split by \f)   raw/docx/<doc-id>.docx
+  raw/email/<thread-id>/NN.eml (NN = 01.. message order; eml-attachment docs: raw/email/<doc-id>/01.eml)
+  raw/chat/<channel>/<YYYY-MM-DD>.json, raw/chat/users.json, channels.json   (Slack export)
+  raw/transcripts/<id>.vtt and <id>.txt   raw/sheets/<file from sheet yaml>
+  raw/forms/<form-id>/<form-id>-NNN.png (+ ocr-replay/forms/<form-id>/<form-id>-NNN.txt)
+  build/MANIFEST.json lists every file with bytes, sha256, kind, source id, defects.
+
+Builds are deterministic: same sources -> same sha256 for every file. Never use time.time(), datetime.now(),
+uuid4 or the global random module in gen.py; use the rng you are given.

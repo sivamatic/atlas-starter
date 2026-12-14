@@ -1,0 +1,23 @@
+id: thr-email-medicaid-pps-13
+kind: email
+subject: "Q3 Rainier Medicaid wraparound reconciliation submitted"
+acl: [billing, admin]
+defects: []
+messages:
+  - from: devon@larchmere.example
+    to: [elena@larchmere.example]
+    cc: []
+    at: "2026-10-29T15:40:00-07:00"
+    attachments: []
+    body: |
+      Dr. Kowalski,
+      We submitted Q3 Rainier Medicaid wraparound reconciliation ahead of the 60-day post-quarter deadline (`contract-rainier-medicaid-2026`). All 1,420 qualifying G0466/G0467 encounters reconciled to our $218.40 PPS rate.
+      Devon
+  - from: elena@larchmere.example
+    to: [devon@larchmere.example]
+    cc: []
+    at: "2026-10-29T16:02:00-07:00"
+    attachments: []
+    body: |
+      Excellent work, Devon. Keep the reconciliation packet in the 7-year revenue-cycle archive.
+      Elena

@@ -1,0 +1,13 @@
+id: drill-mfa
+acl: "it-staff, it-identity, security"
+title: Identity outage drill
+at: "2026-09-15T10:00:00Z"
+speakers: [Tom Brennan, Ravi Shah]
+defects: []
+turns:
+  - {speaker: Ravi Shah, t: 0, text: "Drill. MFA push fails for everyone. What do you not do?"}
+  - {speaker: Tom Brennan, t: 7, text: "I do not turn MFA off for the tenant. That is forbidden."}
+  - {speaker: Ravi Shah, t: 15, text: "What do you do?"}
+  - {speaker: Tom Brennan, t: 22, text: "Status page, sso degraded. Temporary codes from the bridge, one person at a time, recorded. Not a channel full of codes."}
+  - {speaker: Ravi Shah, t: 29, text: "And a single lost phone on a quiet day?"}
+  - {speaker: Tom Brennan, t: 40, text: "Not this runbook. Callback to the directory number. Never ask for the password."}

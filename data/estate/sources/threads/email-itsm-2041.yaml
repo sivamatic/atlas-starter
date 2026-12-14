@@ -1,0 +1,51 @@
+id: email-itsm-2041
+acl: "it-staff, service-desk, it-network"
+kind: email
+channel: ""
+subject: INC-2041 update 3
+defects: [D-011, D-037]
+messages:
+  - from: "itsm@meridian.example"
+    to: "all-staff@meridian.example"
+    cc: "luis.ortega@meridian.example"
+    at: "2026-10-27T08:12:00Z"
+    body: |
+      Update 3 on INC-2041.
+      
+      Open GlobalConnect, choose Settings, then Gateway, and select US-East. Disconnect and connect again. US-East is not affected. Switch back to Automatic when the incident is closed on the status page.
+      
+      ----- quoted history -----
+      From: itsm@meridian.example
+      Sent: 2026-10-27T02:05:00Z
+      Subject: INC-2041 opened
+      
+      We are looking at VPN drops on EU-West. No workaround yet. Please restart and retry.
+      
+      From: nora.blake@meridian.example
+      Sent: 2026-10-27T02:40:00Z
+      
+      Thanks.
+      
+      From: owen.grant@meridian.example
+      Sent: 2026-10-27T03:10:00Z
+      
+      Bumping this. Any news?
+      
+      From: itsm@meridian.example
+      Sent: 2026-10-27T04:00:00Z
+      
+      Still investigating. Thanks for your patience.
+      
+      From: nora.blake@meridian.example
+      Sent: 2026-10-27T05:15:00Z
+      
+      Thanks.
+      
+      From: luis.ortega@meridian.example
+      Sent: 2026-10-27T06:00:00Z
+      
+      Bumping the bridge notes. No user text yet.
+      ----- end quote -----
+      
+      This message is a synthetic Meridian Systems notice. Do not reply to itsm@meridian.example. The service desk does not ask for passwords. This message is a synthetic Meridian Systems notice. Do not reply to itsm@meridian.example.
+    attachments: []

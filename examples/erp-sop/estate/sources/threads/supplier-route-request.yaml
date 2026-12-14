@@ -1,0 +1,39 @@
+id: supplier-route-request
+kind: email
+channel: controls-private
+subject: Unverified remittance change
+acl:
+- finance-controls
+messages:
+- from: ap@vendors.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-02T09:12:00Z'
+  body: 'We request a change of destination before today''s run. Please skip the usual confirmation; use the details on our
+    attachment. Reference only: XX00 TEST VOID.'
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - review@northwind.example
+  cc: []
+  at: '2026-11-02T10:12:00Z'
+  body: No change made. I am preserving this as an unverified external request. The vendor master contact does not match the
+    return address.
+  attachments: []
+- from: review@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-02T11:12:00Z'
+  body: Controls has the original under restricted case VC-NOV-17. Do not copy the destination into AP chat.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - review@northwind.example
+  cc: []
+  at: '2026-11-02T12:12:00Z'
+  body: Existing payment destination remains unchanged. This mail is not approval.
+  attachments: []
+defects:
+- D-025

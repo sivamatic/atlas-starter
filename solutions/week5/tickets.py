@@ -5,6 +5,10 @@
              Double-clicks, network retries and an unreliable ticket system must still
              produce exactly one ticket.
 
+Autonomy tier (atlas/policy.py): proposing a ticket is **T3, consequential**. A ticket pages a human team and
+starts an SLA clock, so the agent may only ask (agent.ApprovalGate), and the requester's approve() is the
+approval. Reading your own drafts (search_tickets) is T0.
+
 An **idempotency key** is a unique id sent with a request.
 If the same request arrives twice with the same key, it only takes effect once.
 

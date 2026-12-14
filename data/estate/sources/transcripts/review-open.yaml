@@ -1,0 +1,12 @@
+id: review-open
+acl: "it-staff, it-network, managers"
+title: Incomplete review of INC-2041
+at: "2026-10-28T16:00:00Z"
+speakers: [Helen Cho, Luis Ortega, Chris Okonkwo]
+defects: []
+turns:
+  - {speaker: Helen Cho, t: 0, text: "This is not a postmortem. The incident is open. I do not want the draft wiki page quoted outside this room."}
+  - {speaker: Luis Ortega, t: 9, text: "The draft is already in the export. I will pull it."}
+  - {speaker: Chris Okonkwo, t: 17, text: "Root cause is not agreed. Do not write that we should have rolled back."}
+  - {speaker: Helen Cho, t: 25, text: "Workaround is the fact we can stand on. Credits wait for the case to close."}
+  - {speaker: Luis Ortega, t: 32, text: "I will take 'fix expected today' off the page if we are still open at midnight UTC."}

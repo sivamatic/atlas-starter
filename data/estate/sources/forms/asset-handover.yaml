@@ -1,0 +1,100 @@
+id: asset-handover
+template:
+  title: Meridian Systems asset handover
+  fields:
+  - Person
+  - Employee id
+  - Asset tag
+  - Model
+  - Site
+  - Desk
+  - Charger count
+  - Condition
+  - Date
+quirks:
+- crease
+- handwriting
+- stamp
+defects:
+- D-012
+instances:
+- _ref: HO-2041
+  Person: Priya Nair
+  Employee id: S-1001
+  Asset tag: LT-2041
+  Model: Dell Latitude 5450
+  Site: Austin
+  Desk: floor 3
+  Charger count: '1'
+  Condition: deployed
+  Date: '2024-11-02'
+- _ref: HO-1882
+  Person: Marcus Lee
+  Employee id: S-1002
+  Asset tag: LT-1882
+  Model: Dell Latitude 5440
+  Site: Austin
+  Desk: floor 4
+  Charger count: '1'
+  Condition: deployed
+  Date: '2023-06-14'
+- _ref: HO-0901
+  Person: Jo Alvarez
+  Employee id: S-1003
+  Asset tag: LT-0901
+  Model: Lenovo ThinkPad T14
+  Site: Dublin
+  Desk: floor 2
+  Charger count: '1'
+  Condition: deployed
+  Date: '2022-09-01'
+- _ref: HO-3004
+  Person: Dana Okafor
+  Employee id: S-1004
+  Asset tag: LT-3004
+  Model: Dell Latitude 5440
+  Site: Austin
+  Desk: floor 3
+  Charger count: '1'
+  Condition: deployed
+  Date: '2023-02-20'
+- _ref: HO-4410
+  Person: Luis Ortega
+  Employee id: S-1011
+  Asset tag: LT-4410
+  Model: Framework Laptop 13
+  Site: Austin
+  Desk: floor 3
+  Charger count: '1'
+  Condition: deployed
+  Date: '2025-01-16'
+- _ref: HO-2210
+  Person: Owen Grant
+  Employee id: S-1101
+  Asset tag: LT-7781
+  Model: Dell Latitude 5450
+  Site: Austin
+  Desk: floor 3
+  Charger count: '1'
+  Condition: loaner
+  Date: '2026-10-26'
+- _ref: HO-5501
+  Person: Nora Blake
+  Employee id: S-1100
+  Asset tag: LT-5501
+  Model: HP EliteBook 840
+  Site: Austin
+  Desk: floor 4
+  Charger count: '1'
+  Condition: deployed
+  Date: '2024-02-02'
+- _ref: HO-5502
+  Person: Tom Brennan
+  Employee id: S-1016
+  Asset tag: LT-5502
+  Model: Lenovo ThinkPad T14
+  Site: London
+  Desk: floor 1
+  Charger count: '1'
+  Condition: deployed
+  Date: '2024-05-05'

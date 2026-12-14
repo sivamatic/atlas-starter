@@ -1,0 +1,23 @@
+id: thr-email-temp-onboarding-11
+kind: email
+subject: "Agency temp Jordan Blake - hold EHR and Atlas access until Gate 4"
+acl: [staff, admin, privacy]
+defects: []
+messages:
+  - from: maria@larchmere.example
+    to: [samir@larchmere.example, hannah@larchmere.example]
+    cc: []
+    at: "2026-10-30T08:15:00-07:00"
+    attachments: []
+    body: |
+      Hi Samir and Hannah,
+      Jordan Blake starts next week as an agency temp at Harborview Satellite reception. Can we enable their Atlas and EHR login today?
+      Maria
+  - from: hannah@larchmere.example
+    to: [maria@larchmere.example, samir@larchmere.example]
+    cc: []
+    at: "2026-10-30T08:32:00-07:00"
+    attachments: []
+    body: |
+      Hold off please — HR background check and HIPAA training acknowledgement are still pending (`kb-onboarding-checklist`). Jordan must stay in empty ACL group `[]` with zero EHR or Atlas access until all four gates are signed off.
+      Hannah

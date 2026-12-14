@@ -1,0 +1,14 @@
+id: email-printer
+acl: "it-staff, service-desk"
+kind: email
+channel: ""
+subject: PR-AUS-3E jam
+defects: []
+messages:
+  - from: "luis.ortega@meridian.example"
+    to: "nora.blake@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      INC-2196. Use PR-AUS-3W until the jam is cleared. Do not pull the tray while the light is amber. The queue name is AUS-3E-HOLD. AUS-3E-DIRECT is retired.
+    attachments: []

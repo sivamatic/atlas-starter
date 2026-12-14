@@ -1,0 +1,9 @@
+id: SH-on-call-rota
+file: on-call-rota.xlsx
+defects: [D-019, D-036]
+messy: [mixed-date-formats]
+sheets:
+  - name: Rota
+    header_rows: 2
+    columns: [Date, Start, End, Name, Site, Role]
+    gen: oncall_rows

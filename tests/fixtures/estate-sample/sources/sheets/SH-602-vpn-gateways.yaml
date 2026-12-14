@@ -1,0 +1,12 @@
+id: SH-602
+file: vpn-gateways.csv
+messy: [bom, encoding-mojibake, trailing-spaces]
+defects: [D-010]
+sheets:
+  - name: gateways
+    columns: [gateway, region, city, firmware, max_sessions, status]
+    rows:
+      - [vpn-euw-01, EU-West, Lisboa, 9.1.4, 1200, degraded]
+      - [vpn-euw-02, EU-West, Zürich, 9.1.3, 1200, ok]
+      - [vpn-use-01, US-East, Ashburn, 9.1.3, 2500, ok]
+      - [vpn-apj-01, APJ, Bengaluru, 9.0.8, 800, ok]

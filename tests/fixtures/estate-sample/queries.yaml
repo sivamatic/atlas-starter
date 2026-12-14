@@ -1,0 +1,26 @@
+# Named, parameterised, read-only queries (the estate's small semantic layer). Atlas never writes free SQL.
+- name: open_tickets_by_category
+  acl: [all-staff]
+  description: Number of open tickets per category.
+  sql: |
+    SELECT category, COUNT(*) AS open_tickets
+    FROM v_open_tickets
+    GROUP BY category
+    ORDER BY open_tickets DESC
+  params: []
+- name: tickets_for_incident
+  acl: [it-staff]
+  description: Tickets linked to one incident id, newest first.
+  sql: |
+    SELECT ticket_id, opened_at, requester, status
+    FROM tickets
+    WHERE incident_id = :incident_id
+    ORDER BY opened_at DESC
+  params:
+    - {name: incident_id, type: text, example: INC-2041}
+- name: gateway_firmware
+  acl: [it-staff]
+  description: Firmware and capacity of one VPN gateway.
+  sql: SELECT gateway, region, firmware, max_sessions FROM gateways WHERE gateway = :gateway
+  params:
+    - {name: gateway, type: text, example: vpn-euw-01}

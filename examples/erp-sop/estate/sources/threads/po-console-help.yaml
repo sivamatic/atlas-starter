@@ -1,0 +1,36 @@
+id: po-console-help
+kind: chat
+channel: buyer-desk
+subject: Approval screen sorted alphabetically
+acl:
+- procurement
+messages:
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-19T09:12:00Z'
+  body: The CFO appears at the top. Does that mean approval happened first?
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-19T10:12:00Z'
+  body: No. Read sequence number and decision; display names are not timestamps.
+  attachments: []
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-19T11:12:00Z'
+  body: The role row is visible but I need the USD commitment to confirm the required chain.
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-19T12:12:00Z'
+  body: Use the read-only chain lookup for the order reference.
+  attachments: []
+defects: []

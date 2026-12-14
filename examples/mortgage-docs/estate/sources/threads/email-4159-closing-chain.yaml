@@ -1,0 +1,49 @@
+id: email-4159-closing-chain
+kind: email
+acl:
+- loan-staff
+- underwriting
+- closing
+subject: 'Re: Re: HL-26-4159 Okafor - Second Appraisal Required Before Closing'
+defects:
+- D-013
+messages:
+- from: omar.reyes@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  - tessa.kowalski@harborlending.example
+  cc: []
+  at: '2026-11-27T18:00:00Z'
+  attachments:
+  - loan-4159-appraisal-summary
+  body: 'Team, hold CD on HL-26-4159 (Okafor). Summit Appraisal came in at $695,000 vs $615,000 purchase price (+13.01%) with
+    only 2 comps. Both second-appraisal triggers fired. Do NOT use the informal broker fast-track memo.
+
+
+    --
+
+    Nina Castell | Senior Loan Processor | Harbor Lending NMLS #000001
+
+    CONFIDENTIALITY NOTICE: This email and any attachments are confidential and intended solely for the addressee. Unauthorized
+    review, use, disclosure, or distribution is prohibited.'
+- from: tessa.kowalski@harborlending.example
+  to:
+  - omar.reyes@harborlending.example
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-11-27T19:10:00Z'
+  attachments: []
+  body: 'CD is on hold. Ordering second appraisal via Evergreen Collateral Services once Devon approves the Tier-3 request.
+
+
+    > On 2026-11-27 Omar Reyes wrote:
+
+    > Team, hold CD on HL-26-4159 (Okafor)...
+
+
+    --
+
+    Nina Castell | Senior Loan Processor | Harbor Lending NMLS #000001
+
+    CONFIDENTIALITY NOTICE: This email and any attachments are confidential and intended solely for the addressee. Unauthorized
+    review, use, disclosure, or distribution is prohibited.'

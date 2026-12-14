@@ -1,0 +1,14 @@
+id: email-guest
+acl: "it-staff, service-desk"
+kind: email
+channel: ""
+subject: Visitor this afternoon
+defects: []
+messages:
+  - from: "priya.nair@meridian.example"
+    to: "itsm@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      I have a visitor at Austin reception at 16:00 local. Please issue a Meridian-Guest voucher for one device, expiring 18:00 Austin time. I will not put them on Meridian-Corp. I will not read them a password from an old wiki page.
+    attachments: []

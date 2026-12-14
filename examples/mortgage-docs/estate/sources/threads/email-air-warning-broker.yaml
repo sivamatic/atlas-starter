@@ -1,0 +1,17 @@
+id: email-air-warning-broker
+kind: email
+acl:
+- loan-staff
+- compliance
+subject: AIR Compliance Reminder - Never Contact Appraisers Directly
+defects: []
+messages:
+- from: felix.grant@harborlending.example
+  to:
+  - val.ito@soundview-broker.example
+  cc:
+  - omar.reyes@harborlending.example
+  at: '2026-12-01T16:50:00Z'
+  attachments: []
+  body: Val, Cascade Valuation AMC notified us that an LO attempted to call the appraiser directly regarding HL-26-4174. Under
+    Appraiser Independence Requirements (AIR), all valuation questions and ROV comps must go strictly through the AMC portal.

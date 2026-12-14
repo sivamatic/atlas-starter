@@ -1,0 +1,28 @@
+id: close-call-05
+title: 'November handoff: Journal reopen'
+at: '2026-11-17T15:00:00Z'
+acl:
+- finance
+speakers:
+- Olga Brandt
+- Raj Menon
+turns:
+- speaker: Olga Brandt
+  t: 0
+  text: Was that late freight entry posted?
+- speaker: Raj Menon
+  t: 11
+  text: I said ready, not posted. The period is locked.
+- speaker: Olga Brandt
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Raj Menon
+  t: 44
+  text: FI-REOPEN needs the financial controller. Keep the journal as a draft until we see the unlock event.
+- speaker: Olga Brandt
+  t: 67
+  text: Olga reviews the draft and records the reopen decision.
+- speaker: Raj Menon
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

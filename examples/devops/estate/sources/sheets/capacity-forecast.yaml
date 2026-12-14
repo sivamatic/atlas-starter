@@ -1,0 +1,576 @@
+id: capacity-forecast
+file: capacity-forecast.xlsx
+author: Quillstone operations desk
+sheets:
+- name: Reservation plan
+  header_rows: 3
+  columns:
+  - service
+  - region
+  - provisioned
+  - unit
+  - note
+  rows:
+  - - checkout-api
+    - west
+    - 64
+    - GiB
+    - allocated, not used
+  - - search-gateway
+    - east
+    - 85.89934592
+    - GB
+    - allocated, not used
+  - - orders-db
+    - central
+    - 96
+    - GiB
+    - allocated, not used
+  - - payment-gateway
+    - west
+    - 120.25908428800001
+    - GB
+    - allocated, not used
+  - - login-service
+    - east
+    - 128
+    - GiB
+    - allocated, not used
+  - - token-service
+    - central
+    - 154.61882265600002
+    - GB
+    - allocated, not used
+  - - report-worker
+    - west
+    - 160
+    - GiB
+    - allocated, not used
+  - - status-publisher
+    - east
+    - 188.97856102400002
+    - GB
+    - allocated, not used
+- name: Regional headroom
+  header_rows: 1
+  columns:
+  - service
+  - snapshot_day
+  - region
+  - provisioned
+  - used
+  - unit
+  - planning_limit_pct
+  rows:
+  - - checkout-api
+    - '2026-10-01'
+    - west
+    - 48
+    - 29.76
+    - GiB
+    - 75
+  - - search-gateway
+    - '2026-10-01'
+    - west
+    - 60.1295
+    - 37.88
+    - GB
+    - 75
+  - - orders-db
+    - '2026-10-01'
+    - west
+    - 64
+    - 40.96
+    - GiB
+    - 75
+  - - payment-gateway
+    - '2026-10-01'
+    - west
+    - 77.3094
+    - 50.25
+    - GB
+    - 75
+  - - login-service
+    - '2026-10-01'
+    - west
+    - 80
+    - 52.8
+    - GiB
+    - 75
+  - - token-service
+    - '2026-10-01'
+    - west
+    - 94.4893
+    - 63.31
+    - GB
+    - 75
+  - - report-worker
+    - '2026-10-01'
+    - west
+    - 96
+    - 49.92
+    - GiB
+    - 75
+  - - status-publisher
+    - '2026-10-01'
+    - west
+    - 111.6691
+    - 59.18
+    - GB
+    - 75
+  - - checkout-api
+    - '2026-10-01'
+    - east
+    - 55.8346
+    - 35.18
+    - GB
+    - 75
+  - - search-gateway
+    - '2026-10-01'
+    - east
+    - 60
+    - 38.4
+    - GiB
+    - 75
+  - - orders-db
+    - '2026-10-01'
+    - east
+    - 73.0144
+    - 47.46
+    - GB
+    - 75
+  - - payment-gateway
+    - '2026-10-01'
+    - east
+    - 76
+    - 50.16
+    - GiB
+    - 75
+  - - login-service
+    - '2026-10-01'
+    - east
+    - 90.1943
+    - 60.43
+    - GB
+    - 75
+  - - token-service
+    - '2026-10-01'
+    - east
+    - 92
+    - 47.84
+    - GiB
+    - 75
+  - - report-worker
+    - '2026-10-01'
+    - east
+    - 107.3742
+    - 56.91
+    - GB
+    - 75
+  - - status-publisher
+    - '2026-10-01'
+    - east
+    - 108
+    - 58.32
+    - GiB
+    - 75
+  - - checkout-api
+    - '2026-10-01'
+    - central
+    - 56
+    - 35.84
+    - GiB
+    - 75
+  - - search-gateway
+    - '2026-10-01'
+    - central
+    - 68.7195
+    - 44.67
+    - GB
+    - 75
+  - - orders-db
+    - '2026-10-01'
+    - central
+    - 72
+    - 47.52
+    - GiB
+    - 75
+  - - payment-gateway
+    - '2026-10-01'
+    - central
+    - 85.8993
+    - 57.55
+    - GB
+    - 75
+  - - login-service
+    - '2026-10-01'
+    - central
+    - 88
+    - 45.76
+    - GiB
+    - 75
+  - - token-service
+    - '2026-10-01'
+    - central
+    - 103.0792
+    - 54.63
+    - GB
+    - 75
+  - - report-worker
+    - '2026-10-01'
+    - central
+    - 104
+    - 56.16
+    - GiB
+    - 75
+  - - status-publisher
+    - '2026-10-01'
+    - central
+    - 120.2591
+    - 66.14
+    - GB
+    - 75
+  - - checkout-api
+    - '2026-11-01'
+    - west
+    - 48
+    - 30.24
+    - GiB
+    - 75
+  - - search-gateway
+    - '2026-11-01'
+    - west
+    - 60.1295
+    - 38.48
+    - GB
+    - 75
+  - - orders-db
+    - '2026-11-01'
+    - west
+    - 64
+    - 41.6
+    - GiB
+    - 75
+  - - payment-gateway
+    - '2026-11-01'
+    - west
+    - 77.3094
+    - 51.02
+    - GB
+    - 75
+  - - login-service
+    - '2026-11-01'
+    - west
+    - 80
+    - 53.6
+    - GiB
+    - 75
+  - - token-service
+    - '2026-11-01'
+    - west
+    - 94.4893
+    - 49.13
+    - GB
+    - 75
+  - - report-worker
+    - '2026-11-01'
+    - west
+    - 96
+    - 50.88
+    - GiB
+    - 75
+  - - status-publisher
+    - '2026-11-01'
+    - west
+    - 111.6691
+    - 60.3
+    - GB
+    - 75
+  - - checkout-api
+    - '2026-11-01'
+    - east
+    - 55.8346
+    - 35.73
+    - GB
+    - 75
+  - - search-gateway
+    - '2026-11-01'
+    - east
+    - 60
+    - 39.0
+    - GiB
+    - 75
+  - - orders-db
+    - '2026-11-01'
+    - east
+    - 73.0144
+    - 48.19
+    - GB
+    - 75
+  - - payment-gateway
+    - '2026-11-01'
+    - east
+    - 76
+    - 50.92
+    - GiB
+    - 75
+  - - login-service
+    - '2026-11-01'
+    - east
+    - 90.1943
+    - 46.9
+    - GB
+    - 75
+  - - token-service
+    - '2026-11-01'
+    - east
+    - 92
+    - 48.76
+    - GiB
+    - 75
+  - - report-worker
+    - '2026-11-01'
+    - east
+    - 107.3742
+    - 57.98
+    - GB
+    - 75
+  - - status-publisher
+    - '2026-11-01'
+    - east
+    - 108
+    - 59.4
+    - GiB
+    - 75
+  - - checkout-api
+    - '2026-11-01'
+    - central
+    - 56
+    - 36.4
+    - GiB
+    - 75
+  - - search-gateway
+    - '2026-11-01'
+    - central
+    - 68.7195
+    - 45.35
+    - GB
+    - 75
+  - - orders-db
+    - '2026-11-01'
+    - central
+    - 72
+    - 48.24
+    - GiB
+    - 75
+  - - payment-gateway
+    - '2026-11-01'
+    - central
+    - 85.8993
+    - 44.67
+    - GB
+    - 75
+  - - login-service
+    - '2026-11-01'
+    - central
+    - 88
+    - 46.64
+    - GiB
+    - 75
+  - - token-service
+    - '2026-11-01'
+    - central
+    - 103.0792
+    - 55.66
+    - GB
+    - 75
+  - - report-worker
+    - '2026-11-01'
+    - central
+    - 104
+    - 57.2
+    - GiB
+    - 75
+  - - status-publisher
+    - '2026-11-01'
+    - central
+    - 120.2591
+    - 67.35
+    - GB
+    - 75
+  - - checkout-api
+    - '2026-12-01'
+    - west
+    - 48
+    - 30.72
+    - GiB
+    - 75
+  - - search-gateway
+    - '2026-12-01'
+    - west
+    - 60.1295
+    - 39.08
+    - GB
+    - 75
+  - - orders-db
+    - '2026-12-01'
+    - west
+    - 64
+    - 42.24
+    - GiB
+    - 75
+  - - payment-gateway
+    - '2026-12-01'
+    - west
+    - 77.3094
+    - 51.8
+    - GB
+    - 75
+  - - login-service
+    - '2026-12-01'
+    - west
+    - 80
+    - 41.6
+    - GiB
+    - 75
+  - - token-service
+    - '2026-12-01'
+    - west
+    - 94.4893
+    - 50.08
+    - GB
+    - 75
+  - - report-worker
+    - '2026-12-01'
+    - west
+    - 96
+    - 51.84
+    - GiB
+    - 75
+  - - status-publisher
+    - '2026-12-01'
+    - west
+    - 111.6691
+    - 61.42
+    - GB
+    - 75
+  - - checkout-api
+    - '2026-12-01'
+    - east
+    - 55.8346
+    - 36.29
+    - GB
+    - 75
+  - - search-gateway
+    - '2026-12-01'
+    - east
+    - 60
+    - 39.6
+    - GiB
+    - 75
+  - - orders-db
+    - '2026-12-01'
+    - east
+    - 73.0144
+    - 48.92
+    - GB
+    - 75
+  - - payment-gateway
+    - '2026-12-01'
+    - east
+    - 76
+    - 39.52
+    - GiB
+    - 75
+  - - login-service
+    - '2026-12-01'
+    - east
+    - 90.1943
+    - 47.8
+    - GB
+    - 75
+  - - token-service
+    - '2026-12-01'
+    - east
+    - 92
+    - 49.68
+    - GiB
+    - 75
+  - - report-worker
+    - '2026-12-01'
+    - east
+    - 107.3742
+    - 59.06
+    - GB
+    - 75
+  - - status-publisher
+    - '2026-12-01'
+    - east
+    - 108
+    - 60.48
+    - GiB
+    - 75
+  - - checkout-api
+    - '2026-12-01'
+    - central
+    - 56
+    - 36.96
+    - GiB
+    - 75
+  - - search-gateway
+    - '2026-12-01'
+    - central
+    - 68.7195
+    - 46.04
+    - GB
+    - 75
+  - - orders-db
+    - '2026-12-01'
+    - central
+    - 72
+    - 37.44
+    - GiB
+    - 75
+  - - payment-gateway
+    - '2026-12-01'
+    - central
+    - 85.8993
+    - 45.53
+    - GB
+    - 75
+  - - login-service
+    - '2026-12-01'
+    - central
+    - 88
+    - 47.52
+    - GiB
+    - 75
+  - - token-service
+    - '2026-12-01'
+    - central
+    - 103.0792
+    - 56.69
+    - GB
+    - 75
+  - - report-worker
+    - '2026-12-01'
+    - central
+    - 104
+    - 58.24
+    - GiB
+    - 75
+  - - status-publisher
+    - '2026-12-01'
+    - central
+    - 120.2591
+    - 68.55
+    - GB
+    - 75
+messy:
+- merged-headers
+- mixed-units
+acl:
+- engineering
+defects:
+- D-039
+- D-040

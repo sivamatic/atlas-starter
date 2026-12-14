@@ -1,0 +1,28 @@
+id: close-call-09
+title: 'November handoff: Cycle recount'
+at: '2026-11-21T15:00:00Z'
+acl:
+- warehouse
+speakers:
+- Tom Achebe
+- Dock lead
+turns:
+- speaker: Tom Achebe
+  t: 0
+  text: Is five percent a unit threshold?
+- speaker: Dock lead
+  t: 11
+  text: Item value, not unit count. And the rule says above, not at, five percent.
+- speaker: Tom Achebe
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Dock lead
+  t: 44
+  text: Have a different person recount before the adjustment. Keep both original sheets.
+- speaker: Tom Achebe
+  t: 67
+  text: Tom schedules a second counter on the next shift.
+- speaker: Dock lead
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

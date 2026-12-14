@@ -1,0 +1,24 @@
+id: thr-email-audit-memo-leak-08
+kind: email
+subject: "URGENT: PacificCare coding audit memo visible on staff wiki"
+acl: [billing, privacy, admin]
+defects:
+  - D-035
+messages:
+  - from: hannah@larchmere.example
+    to: [devon@larchmere.example, elena@larchmere.example]
+    cc: [samir@larchmere.example]
+    at: "2026-10-08T11:12:00-07:00"
+    attachments: [memo-payer-audit-settlement-2026]
+    body: |
+      Devon and Elena,
+      During our weekly ACL spot-check we noticed `memo-payer-audit-settlement-2026` (the confidential PacificCare $1,842.00 coding recoupment memo) was published with `acl: staff` instead of `acl: billing, admin`. Please restrict it immediately so front-desk accounts cannot retrieve billing audit details.
+      Hannah
+  - from: devon@larchmere.example
+    to: [hannah@larchmere.example, elena@larchmere.example]
+    cc: [samir@larchmere.example]
+    at: "2026-10-08T11:30:00-07:00"
+    attachments: []
+    body: |
+      On it — updating the wiki permissions to `billing, admin` and flagging it in our Atlas ingest ACL audit.
+      Devon

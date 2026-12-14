@@ -1,0 +1,167 @@
+queries:
+  - name: open_prior_auths_by_payer
+    acl: [prior-auth, billing, admin]
+    description: Count open prior-authorization requests grouped by payer and urgency (no PHI).
+    sql: >
+      SELECT payer_name, urgency, COUNT(*) AS open_count
+      FROM v_open_prior_auths
+      WHERE (:payer IS NULL OR payer_name = :payer)
+      GROUP BY payer_name, urgency
+      ORDER BY open_count DESC, payer_name ASC
+    params:
+      - name: payer
+        type: string
+        required: false
+
+  - name: overdue_prior_auths
+    acl: [prior-auth]
+    description: List open prior-authorization requests whose decision_due_at is before the given ISO date.
+    sql: >
+      SELECT pa_id, payer_name, cpt_code, service_category, urgency, submitted_at, decision_due_at, status, assigned_coordinator
+      FROM v_open_prior_auths
+      WHERE decision_due_at < :as_of_date
+      ORDER BY decision_due_at ASC
+      LIMIT 50
+    params:
+      - name: as_of_date
+        type: string
+        required: true
+
+  - name: denied_claims_by_reason
+    acl: [billing, admin]
+    description: Summarise denied insurance claims by denial reason code and payer with total billed dollars.
+    sql: >
+      SELECT payer_name, denial_reason_code, COUNT(*) AS claim_count,
+             ROUND(SUM(billed_amount_cents) / 100.0, 2) AS total_billed_usd
+      FROM v_denied_claims
+      WHERE (:payer IS NULL OR payer_name = :payer)
+      GROUP BY payer_name, denial_reason_code
+      ORDER BY claim_count DESC
+    params:
+      - name: payer
+        type: string
+        required: false
+
+  - name: denied_claims_unresubmitted
+    acl: [billing, admin]
+    description: Count denied claims that have not yet been resubmitted, grouped by clinic site.
+    sql: >
+      SELECT site, COUNT(*) AS unresubmitted_count,
+             ROUND(SUM(billed_amount_cents) / 100.0, 2) AS total_billed_usd
+      FROM v_denied_claims
+      WHERE resubmitted_at IS NULL
+      GROUP BY site
+      ORDER BY unresubmitted_count DESC
+    params: []
+
+  - name: pending_referrals_by_specialty
+    acl: [prior-auth, clinical, admin]
+    description: Count pending specialist referrals by specialty and urgency.
+    sql: >
+      SELECT specialty, urgency, COUNT(*) AS pending_count
+      FROM v_pending_referrals
+      WHERE (:specialty IS NULL OR specialty = :specialty)
+      GROUP BY specialty, urgency
+      ORDER BY pending_count DESC, specialty ASC
+    params:
+      - name: specialty
+        type: string
+        required: false
+
+  - name: no_show_rate_by_site
+    acl: [staff]
+    description: Calculate appointment completion and no-show rates by clinic site.
+    sql: >
+      SELECT site,
+             COUNT(*) AS total_appointments,
+             SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) AS no_shows,
+             ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 2) AS no_show_pct
+      FROM appointments
+      WHERE (:site IS NULL OR site = :site)
+      GROUP BY site
+      ORDER BY no_show_pct DESC
+    params:
+      - name: site
+        type: string
+        required: false
+
+  - name: interpreter_appointments_by_language
+    acl: [staff]
+    description: Count scheduled appointments needing an interpreter grouped by patient preferred language (aggregate only, no PHI).
+    sql: >
+      SELECT p.preferred_language,
+             COUNT(*) AS appointment_count,
+             SUM(CASE WHEN a.interpreter_booked = 1 THEN 1 ELSE 0 END) AS booked_count
+      FROM appointments a
+      JOIN patients p ON p.mrn = a.mrn
+      WHERE p.needs_interpreter = 1
+      GROUP BY p.preferred_language
+      ORDER BY appointment_count DESC
+    params: []
+
+  - name: daily_encounter_volume
+    acl: [admin, clinical]
+    description: Return daily encounter counts for a site over an ISO date window.
+    sql: >
+      SELECT encounter_date, site, encounter_count, new_patient_count, telehealth_count
+      FROM v_clinic_daily_volume
+      WHERE encounter_date >= :start_date AND encounter_date <= :end_date
+        AND (:site IS NULL OR site = :site)
+      ORDER BY encounter_date DESC, site ASC
+    params:
+      - name: start_date
+        type: string
+        required: true
+      - name: end_date
+        type: string
+        required: true
+      - name: site
+        type: string
+        required: false
+
+  - name: abnormal_labs_unreleased
+    acl: [clinical]
+    description: Count abnormal lab orders that have not yet been released to the patient portal, grouped by status.
+    sql: >
+      SELECT status, COUNT(*) AS abnormal_count
+      FROM orders
+      WHERE order_type = 'lab' AND result_flag = 'abnormal' AND released_to_portal_at IS NULL
+      GROUP BY status
+      ORDER BY abnormal_count DESC
+    params: []
+
+  - name: provider_workload_summary
+    acl: [admin]
+    description: Show appointment counts, completed visits, and no-shows per provider.
+    sql: >
+      SELECT staff_id, provider_name, site, total_appointments, completed_count, no_show_count, interpreter_appointments
+      FROM v_provider_schedule_summary
+      WHERE (:site IS NULL OR site = :site)
+      ORDER BY total_appointments DESC
+    params:
+      - name: site
+        type: string
+        required: false
+
+  - name: claims_submission_lag
+    acl: [billing, admin]
+    description: Average days between encounter_date and claim submitted_at by site.
+    sql: >
+      SELECT e.site,
+             COUNT(*) AS claim_count,
+             ROUND(AVG(julianday(substr(c.submitted_at, 1, 10)) - julianday(e.encounter_date)), 2) AS avg_days_to_submit
+      FROM claims c
+      JOIN encounters e ON e.encounter_id = c.encounter_id
+      GROUP BY e.site
+      ORDER BY avg_days_to_submit DESC
+    params: []
+
+  - name: referral_intake_channels
+    acl: [prior-auth, admin]
+    description: Count referrals by intake channel (fax, e_referral, portal, phone) and status.
+    sql: >
+      SELECT intake_channel, status, COUNT(*) AS referral_count
+      FROM referrals
+      GROUP BY intake_channel, status
+      ORDER BY referral_count DESC
+    params: []

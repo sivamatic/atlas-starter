@@ -1,0 +1,14 @@
+id: email-loaner
+acl: "it-staff, service-desk"
+kind: email
+channel: ""
+subject: Loaner ready at Austin floor 3
+defects: []
+messages:
+  - from: "aisha.rahman@meridian.example"
+    to: "owen.grant@meridian.example"
+    cc: ""
+    at: "2026-10-27T12:00:00Z"
+    body: |
+      INC-2210. A loaner is at the IT desk on floor 3 in Austin today. Bring a photo of the cracked screen. The four-year cycle does not replace this laptop yet. Your manager still has to approve an early swap. Sign the handover. The charger count is on the form.
+    attachments: []

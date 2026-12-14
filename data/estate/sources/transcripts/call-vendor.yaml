@@ -1,0 +1,15 @@
+id: call-vendor
+acl: "it-staff, it-network"
+title: Vendor bridge on GC-88421
+at: "2026-10-27T09:30:00Z"
+speakers: [Chris Okonkwo, Vendor engineer]
+defects: []
+turns:
+  - {speaker: Vendor engineer, t: 0, text: "GlobalConnect support, case GC-88421. Confirm the build."}
+  - {speaker: Chris Okonkwo, t: 8, text: "6.2.14 on vpn-euw-02, change CHG-4418, loss from 00:40 UTC."}
+  - {speaker: Vendor engineer, t: 19, text: "And the other node?"}
+  - {speaker: Chris Okonkwo, t: 30, text: "vpn-euw-01 stayed up. Users who land on 02 drop. Code on the client is ERR_TUN_0x52."}
+  - {speaker: Vendor engineer, t: 41, text: "We may ask for a restart."}
+  - {speaker: Chris Okonkwo, t: 48, text: "Not while the session count is above 50. That is our runbook. And not a rollback unless I sign it."}
+  - {speaker: Vendor engineer, t: 58, text: "Understood. US-East is outside this fault. Your workaround can stay."}
+  - {speaker: Chris Okonkwo, t: 68, text: "Clock on your side started at 01:40 UTC. Our parent ticket missed 05:15. I am not mixing those clocks."}

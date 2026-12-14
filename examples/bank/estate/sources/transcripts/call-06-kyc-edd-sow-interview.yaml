@@ -1,0 +1,27 @@
+title: 'Recorded Call: High-Risk Private Banking EDD Source-of-Wealth Call'
+at: '2026-10-21T13:00:00Z'
+acl: private-banking
+speakers:
+- Ruth Baptiste (Private Banker)
+- Omar Haddad (Compliance)
+- Dr. Henrik Lindqvist (Prospect, CUST-00055)
+defects: []
+turns:
+- speaker: Ruth Baptiste (Private Banker)
+  t: 0
+  text: Thank you for joining Dr Lindqvist, I also have Omar Haddad from Compliance on our recorded line
+    for your Private Banking Enhanced Due Diligence review.
+- speaker: Omar Haddad (Compliance)
+  t: 14
+  text: Good afternoon. Before we activate your 3.2 million EUR mandate, we need documentary corroboration
+    of both Source of Funds for the initial transfer and overall Source of Wealth.
+- speaker: Dr. Henrik Lindqvist (Prospect, CUST-00055)
+  t: 29
+  text: Of course — the 3.2 million comes from the March 2026 sale of my 40% stake in NordMed Diagnostics
+    AB. I uploaded the notarised share-purchase agreement and Swedish tax clearance to the encrypted KYC
+    portal this morning.
+- speaker: Omar Haddad (Compliance)
+  t: 47
+  text: Excellent, we see both files in the vault. Since you are also a former municipal board member,
+    we will complete PEP clearance and annual 12-month review tagging within 3 business days.
+id: call-06-kyc-edd-sow-interview

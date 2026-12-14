@@ -1,0 +1,153 @@
+id: complaints-mi-q3
+file: complaints_mi_q3.xlsx
+acl: advisors-all
+messy:
+- totals-row
+- hidden-sheet
+defects:
+- D-034
+- D-035
+sheets:
+- name: Q3_Complaints_MI
+  header_rows:
+  - - Region
+    - Category
+    - Received
+    - Ack <=2d
+    - Closed <=8w
+    - Upheld
+    - Redress EUR
+  columns:
+  - region
+  - category
+  - received
+  - ack_on_time
+  - closed_on_time
+  - upheld
+  - redress_eur
+  rows:
+  - - EU
+    - early_withdrawal_penalty
+    - 84
+    - 82
+    - 80
+    - 19
+    - 14250.0
+  - - EU
+    - fee_dispute
+    - 61
+    - 60
+    - 59
+    - 28
+    - 3840.5
+  - - EU
+    - wire_delay
+    - 47
+    - 47
+    - 46
+    - 31
+    - 4120.0
+  - - EU
+    - suitability
+    - 14
+    - 14
+    - 12
+    - 4
+    - 22400.0
+  - - EU
+    - kyc_block
+    - 38
+    - 36
+    - 35
+    - 9
+    - 1250.0
+  - - EU
+    - vulnerable_handling
+    - 9
+    - 9
+    - 9
+    - 3
+    - 2800.0
+  - - Subtotal EU
+    - ALL
+    - 253
+    - 248
+    - 241
+    - 94
+    - 48660.5
+  - - APAC
+    - early_withdrawal_penalty
+    - 39
+    - 39
+    - 38
+    - 8
+    - 6110.0
+  - - APAC
+    - fee_dispute
+    - 28
+    - 28
+    - 28
+    - 12
+    - 1940.0
+  - - APAC
+    - wire_delay
+    - 19
+    - 19
+    - 19
+    - 11
+    - 1480.0
+  - - APAC
+    - suitability
+    - 8
+    - 8
+    - 7
+    - 2
+    - 9500.0
+  - - APAC
+    - kyc_block
+    - 24
+    - 23
+    - 22
+    - 5
+    - 750.0
+  - - APAC
+    - vulnerable_handling
+    - 4
+    - 4
+    - 4
+    - 1
+    - 900.0
+  - - Subtotal APAC
+    - ALL
+    - 122
+    - 121
+    - 118
+    - 39
+    - 20680.0
+  - - Grand Total
+    - ALL
+    - 375
+    - 369
+    - 359
+    - 133
+    - 69340.5
+- name: Escalated_Raw_Notes
+  hidden: true
+  header_rows:
+  - - Case Ref
+    - Advisor Mentioned
+    - Internal Compliance Comment (DO NOT PUBLISH)
+  columns:
+  - case_ref
+  - advisor
+  - comment
+  rows:
+  - - CMP-2026-00301
+    - elena
+    - Client cited old 2024 Fixed Saver brochure still sitting in Luxembourg waiting room.
+  - - CMP-2026-00318
+    - kenji
+    - RPQ was 25 months old at time of bond fund recommendation; remediated before settlement.
+  - - CMP-2026-00344
+    - ruth
+    - Fee discount 12 bps delayed in billing system; 1,150 EUR credit issued.

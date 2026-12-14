@@ -1,0 +1,108 @@
+id: access-request
+template:
+  title: Meridian Systems access request
+  fields:
+  - Requester name
+  - Employee id
+  - Site
+  - System
+  - Access level
+  - Manager
+  - Needed by
+  - Justification
+quirks:
+- skew
+- low-contrast
+defects:
+- D-012
+instances:
+- _ref: AR-1001
+  Requester name: Priya Nair
+  Employee id: S-1001
+  Site: Austin
+  System: GlobalConnect VPN
+  Access level: standard
+  Manager: Nora Blake
+  Needed by: '2026-04-11'
+  Justification: Day-one field kit
+- _ref: AR-1002
+  Requester name: Marcus Lee
+  Employee id: S-1002
+  Site: Austin
+  System: ap-invoices mailbox
+  Access level: read
+  Manager: Owen Grant
+  Needed by: '2026-10-01'
+  Justification: October close coverage
+- _ref: AR-1003
+  Requester name: Sam Reyes
+  Employee id: S-1005
+  Site: Austin
+  System: GlobalConnect VPN
+  Access level: standard
+  Manager: ''
+  Needed by: '2026-10-21'
+  Justification: Contractor, no joiner
+- _ref: AR-1004
+  Requester name: Jo Alvarez
+  Employee id: S-1003
+  Site: Dublin
+  System: network toolkit admin
+  Access level: 8 hours
+  Manager: Chris Okonkwo
+  Needed by: '2026-10-20'
+  Justification: CHG-4418 implementation
+- _ref: AR-1005
+  Requester name: Dana Okafor
+  Employee id: S-1004
+  Site: Austin
+  System: payroll system
+  Access level: hr
+  Manager: Owen Grant
+  Needed by: '2026-01-13'
+  Justification: HR operations role
+- _ref: AR-1006
+  Requester name: Nora Blake
+  Employee id: S-1100
+  Site: Austin
+  System: sales-desk mailbox
+  Access level: send-as
+  Manager: Kenji Sato
+  Needed by: '2026-09-01'
+  Justification: Coverage week
+- _ref: AR-1007
+  Requester name: Tom Brennan
+  Employee id: S-1016
+  Site: London
+  System: identity console
+  Access level: it-identity
+  Manager: Helen Cho
+  Needed by: '2026-01-25'
+  Justification: Role grant
+- _ref: AR-1008
+  Requester name: Aisha Rahman
+  Employee id: S-1015
+  Site: Austin
+  System: endpoint console
+  Access level: it-endpoint
+  Manager: Helen Cho
+  Needed by: '2026-07-08'
+  Justification: Role grant
+- _ref: AR-1009
+  Requester name: Owen Grant
+  Employee id: S-1101
+  Site: Austin
+  System: licence true-up sheet
+  Access level: finance
+  Manager: Kenji Sato
+  Needed by: '2026-10-15'
+  Justification: Renewal review
+- _ref: AR-1010
+  Requester name: Luis Ortega
+  Employee id: S-1011
+  Site: Austin
+  System: status page
+  Access level: edit
+  Manager: Helen Cho
+  Needed by: '2026-09-01'
+  Justification: Incident communications

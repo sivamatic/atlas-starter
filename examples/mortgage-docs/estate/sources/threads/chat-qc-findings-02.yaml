@@ -1,0 +1,14 @@
+id: chat-qc-findings-02
+kind: chat
+acl:
+- qc-audit
+channel: '#qc-findings'
+defects: []
+messages:
+- from: iris
+  to: []
+  cc: []
+  at: '2026-12-10T18:05:00Z'
+  attachments: []
+  body: Also flagged the mis-tagged ACL on qc-q3-2026-audit-postmortem-draft (D-030) and compliance-fair-lending-review-leaked
+    (D-029). Both need to be restricted immediately during Atlas ingest.

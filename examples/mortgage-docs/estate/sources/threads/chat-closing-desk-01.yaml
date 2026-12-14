@@ -1,0 +1,27 @@
+id: chat-closing-desk-01
+kind: chat
+acl:
+- loan-staff
+- closing
+channel: '#closing-desk'
+defects:
+- D-040
+messages:
+- from: tessa
+  to: []
+  cc: []
+  at: '2026-12-04T21:30:00Z'
+  attachments: []
+  body: 'Reminder: lock extensions due by 5:00 PM today or they roll to Monday pricing.'
+- from: nina
+  to: []
+  cc: []
+  at: '2026-12-04T21:33:00Z'
+  attachments: []
+  body: 5:00 PM Pacific or Mountain? Denver team almost missed Kenneth Park's lock last week because of that!
+- from: tessa
+  to: []
+  cc: []
+  at: '2026-12-04T21:35:00Z'
+  attachments: []
+  body: Always 5:00 PM PT (America/Los_Angeles) per sop-rate-lock-v2026.

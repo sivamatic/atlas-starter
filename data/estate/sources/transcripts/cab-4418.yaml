@@ -1,0 +1,12 @@
+id: cab-4418
+acl: "it-staff, it-network, managers"
+title: Change advisory for CHG-4418
+at: "2026-10-20T15:00:00Z"
+speakers: [Helen Cho, Chris Okonkwo, Jo Alvarez]
+defects: []
+turns:
+  - {speaker: Jo Alvarez, t: 0, text: "Normal change. Firmware 6.2.14 on the EU-West pair. Window 22:00 to 02:00 UTC."}
+  - {speaker: Helen Cho, t: 10, text: "Risk?"}
+  - {speaker: Chris Okonkwo, t: 17, text: "High. Back-out is a rollback. It is not pre-approved. I am the approver if we need it."}
+  - {speaker: Jo Alvarez, t: 25, text: "I implement. I do not approve my own back-out."}
+  - {speaker: Helen Cho, t: 33, text: "Freeze if a sev1 is already open. It is not open today. Approved for the window. Write UTC on the record, not 10pm."}

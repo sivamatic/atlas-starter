@@ -1,0 +1,71 @@
+name: devops
+company: Quillstone
+domain: Site reliability and incident management
+story: 'Quillstone sells a hosted checkout and discovery platform.
+
+  Eight December incidents left evidence in different clocks, queues and change systems.
+
+  Ana holds both rotation and incident-manager duties; those entitlements do not travel with a copied chat.
+
+  The ICM desk uses this same estate for routing and customer updates.'
+seed: 22119
+as_of: '2026-12-13'
+personas:
+- id: ana
+  name: Ana Ruiz
+  role: Site reliability engineer, incident manager on call
+  groups:
+  - engineering
+  - oncall
+  - incident-managers
+- id: ben
+  name: Ben Okafor
+  role: Backend engineer
+  groups:
+  - engineering
+- id: chloe
+  name: Chloe Park
+  role: Security engineer
+  groups:
+  - engineering
+  - security
+- id: pat
+  name: Pat Doyle
+  role: Product manager
+  groups:
+  - product
+- id: lee
+  name: Lee Moreau
+  role: Customer support lead
+  groups:
+  - support
+- id: guest
+  name: Gus Tran
+  role: Vendor contractor, no access yet
+  groups: []
+default_acl: {email: engineering, chat: engineering, records: engineering}   # generated items with no acl of their own
+acl_groups:
+- engineering
+- oncall
+- security
+- product
+- incident-managers
+- support
+targets:
+  docs: 60
+  threads: 25
+  gen_emails: 150
+  chat_messages: 300
+  transcripts: 12
+  scan_pages: 15
+  form_instances: 20
+  workbooks: 5
+  db_rows: 5000
+  records: 1000
+  db_tables: 8
+  log_lines: 10000
+  defects: 40
+  defect_kinds: 15
+  qa: 100
+  tasks: 40
+  actions: 30

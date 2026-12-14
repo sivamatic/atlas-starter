@@ -1,0 +1,16 @@
+kind: email
+subject: 'Bereavement Desk: Automatic Fixed Saver Penalty Waiver — CUST-00410'
+acl: advisors-all
+defects: []
+messages:
+- from: client-care@corvane.example
+  to:
+  - retail-ops@corvane.example
+  cc:
+  - elena.marsh@corvane.example
+  at: '2026-10-28T11:00:00Z'
+  attachments: []
+  body: Verified death certificate received for sole account holder CUST-00410. Accounts frozen per `sop-deceased-estate`.
+    Confirming automatic waiver of the 90-day Fixed Saver penalty upon estate release once Grant of Probate
+    arrives (balance 68,000 EUR > 25,000 EUR threshold).
+id: thread-17-deceased-estate-waiver

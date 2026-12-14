@@ -1,0 +1,19 @@
+id: transcript-bridge
+acl: "it-staff, it-network, service-desk"
+title: "INC-2041 bridge, first hour"
+at: "2026-10-27T01:15:00Z"
+speakers: [Chris Okonkwo, Jo Alvarez, Luis Ortega, Tom Brennan]
+defects: [D-036]
+turns:
+  - {speaker: Jo Alvarez, t: 0, text: "Incident open. I am calling it INC-2041. Loss on the EU-West pair started at 00:40 UTC, after 6.2.14."}
+  - {speaker: Chris Okonkwo, t: 8, text: "Which node?"}
+  - {speaker: Jo Alvarez, t: 16, text: "vpn-euw-02. vpn-euw-01 is passing traffic. The balancer still sends new sessions to both."}
+  - {speaker: Luis Ortega, t: 27, text: "Is this sev1?"}
+  - {speaker: Chris Okonkwo, t: 37, text: "Yes. A region cannot hold a session. Luis, you own the status page. No node names on it."}
+  - {speaker: Tom Brennan, t: 47, text: "SSO is quiet. I will not declare identity."}
+  - {speaker: Jo Alvarez, t: 56, text: "The 2024 page says roll back first. I can do that in ten minutes."}
+  - {speaker: Chris Okonkwo, t: 63, text: "No. You implemented the change. You do not roll it back. I have not approved a back-out."}
+  - {speaker: Luis Ortega, t: 73, text: "People will ask for a time. The window mail said 10pm."}
+  - {speaker: Chris Okonkwo, t: 84, text: "10pm was the mistake. The window was 22:00 UTC. Do not say 10pm on the bridge notes again."}
+  - {speaker: Jo Alvarez, t: 91, text: "Vendor case next. I will not write GC-2041. I want a real case id."}
+  - {speaker: Luis Ortega, t: 99, text: "Workaround when you have one. I can publish clicks. I cannot publish a hope."}

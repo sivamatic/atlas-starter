@@ -1,0 +1,14 @@
+id: SH-licence-true-up
+file: licence-true-up.xlsx
+defects: [D-021, D-022, D-023]
+messy: [totals-row, hidden-sheet, free-text-in-numeric-column]
+sheets:
+  - name: True-up
+    header_rows: 1
+    columns: [Product, Vendor, Seats owned, Seats used, Cost USD, Renewal, Owner group]
+    gen: licence_trueup_rows
+  - name: Real counts
+    header_rows: 1
+    hidden: true
+    columns: [Product, Seats owned, Seats used, Unused]
+    gen: licence_hidden_rows

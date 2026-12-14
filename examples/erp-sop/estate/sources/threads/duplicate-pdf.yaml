@@ -1,0 +1,36 @@
+id: duplicate-pdf
+kind: email
+channel: finance-close
+subject: Second copy says REVISED
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-16T09:12:00Z'
+  body: The supplier resent the invoice PDF with a new filename but the same invoice number.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-16T10:12:00Z'
+  body: Compare the currency, vendor and gross. A new filename is not a new liability.
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-16T11:12:00Z'
+  body: The changed field is the packing description only. Receipt and totals are unchanged.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-16T12:12:00Z'
+  body: Link it to the original intake; do not post a second invoice.
+  attachments: []
+defects: []

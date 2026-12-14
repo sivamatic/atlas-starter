@@ -1,0 +1,24 @@
+id: notice-4101
+kind: email
+subject: Draft only | INC-4101 | search the catalogue
+acl:
+- support
+- incident-managers
+messages:
+- from: support@example.com
+  to:
+  - comms@example.com
+  cc: []
+  at: '2026-12-02T09:08:00Z'
+  body: 'Draft: Customers in east may have difficulty when they search the catalogue. We are investigating. Please review
+    the scope before publication.'
+  attachments: []
+- from: comms@example.com
+  to:
+  - support@example.com
+  cc: []
+  at: '2026-12-02T09:11:00Z'
+  body: Approved wording only. Do not promise restoration or name a provider. The next update is due 30 minutes after publication;
+    this email does not publish it.
+  attachments: []
+defects: []

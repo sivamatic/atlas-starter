@@ -3,8 +3,8 @@
   - The starter must fail each milestone's tests (pytest -m <milestone> exits 1).
   - The starter plus the worked solutions must pass them (exit 0).
 Milestones are the folders in solutions/, in the order of apply_solutions.ORDER:
-week0, week3, agent, week4, week5, week6, then any extra folder (such as task).
-Solutions are applied **cumulatively** (adding up): checking week5 also applies week0, week3, agent and week4.
+week0, week3, ingest, agent, week4, week5, week6, then any extra folder (such as task).
+Solutions are applied **cumulatively** (adding up): checking week5 also applies week0, week3, ingest, agent and week4.
 Then it checks that every liveN alias in conftest.py selects tests, and that a milestone with no tests
 is reported instead of passing quietly. Finally the whole suite runs once on the fully solved build.
 

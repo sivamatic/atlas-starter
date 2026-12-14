@@ -1,0 +1,14 @@
+id: chat-compliance-01
+kind: chat
+acl:
+- compliance
+channel: '#compliance-desk'
+defects: []
+messages:
+- from: felix
+  to: []
+  cc: []
+  at: '2026-12-08T17:10:00Z'
+  attachments: []
+  body: 'Running weekly ECOA check: 3 declined applications with DTI < 40% are in the second-level fair lending review queue.
+    Earliest 30-day adverse action deadline is Dec 21.'

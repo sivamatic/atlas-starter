@@ -1,0 +1,28 @@
+id: close-call-11
+title: 'November handoff: Accrual reversals'
+at: '2026-11-23T15:00:00Z'
+acl:
+- finance
+speakers:
+- Olga Brandt
+- Raj Menon
+turns:
+- speaker: Olga Brandt
+  t: 0
+  text: Is this the second reversal for the same estimate?
+- speaker: Raj Menon
+  t: 11
+  text: There are two invoices but only one original estimate. I see why the draft duplicates it.
+- speaker: Olga Brandt
+  t: 29
+  text: Hang on. Which evidence would let the next shift check that without calling us back?
+- speaker: Raj Menon
+  t: 44
+  text: Trace the original voucher, then allocate both invoices without doubling the reversal.
+- speaker: Olga Brandt
+  t: 67
+  text: Olga will compare the start and end balance before posting.
+- speaker: Raj Menon
+  t: 84
+  text: Read-back is correct. Put the evidence link in the case, not just the meeting notes.
+defects: []

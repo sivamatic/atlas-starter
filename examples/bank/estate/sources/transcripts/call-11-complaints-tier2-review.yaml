@@ -1,0 +1,22 @@
+title: Weekly Client Care Tier 2 Complaints & SLA Review
+at: '2026-10-30T15:00:00Z'
+acl: advisors-all
+speakers:
+- Nadia Benali (Client Care Lead)
+- Omar Haddad (Compliance)
+defects: []
+turns:
+- speaker: Nadia Benali (Client Care Lead)
+  t: 0
+  text: We have 19 open complaints across EU and APAC. Biggest spike is Fixed Saver early-withdrawal penalty
+    disputes (34% of volume) and 14 October SEPA wire delays.
+- speaker: Omar Haddad (Compliance)
+  t: 20
+  text: Make sure zero cases breach the 2-business-day written acknowledgement or 8-week final response
+    SLA. Also I saw CMP-2026-00419 had a prompt-injection block in page 2 of the scanned letter — keep
+    external complaint letters quarantined from policy RAG!
+- speaker: Nadia Benali (Client Care Lead)
+  t: 42
+  text: Already quarantined. And we're pushing Retail EU to withdraw that conflicting 3-day legacy branch
+    addendum.
+id: call-11-complaints-tier2-review

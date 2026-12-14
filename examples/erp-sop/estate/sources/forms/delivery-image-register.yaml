@@ -1,0 +1,237 @@
+id: delivery-image-register
+acl:
+- warehouse
+- procurement
+template:
+  title: 'Delivery note: dock copy'
+  fields:
+  - Reference
+  - Supplier
+  - Order
+  - Plant
+  - Issued
+  - name: Lines
+    type: table
+    columns:
+    - SKU
+    - Description
+    - Qty
+    - UOM
+    - Disposition
+  - Control
+instances:
+- Reference: DN-00001
+  Supplier: Alder Motion Works
+  Order: NW-PO-00001
+  Plant: East Foundry
+  Issued: '2026-07-18'
+  Lines:
+  - SKU: MOT-101
+    Description: bearing cage
+    Qty: 18
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: MOT-102
+    Description: thrust washer
+    Qty: 30
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: false
+- Reference: DN-00002
+  Supplier: Alder Castings Works
+  Order: NW-PO-00002
+  Plant: River Assembly
+  Issued: '2026-07-31'
+  Lines:
+  - SKU: CAS-101
+    Description: brake housing
+    Qty: 26
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: CAS-102
+    Description: alignment dowel
+    Qty: 37
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: false
+- Reference: DN-00003
+  Supplier: Alder Fluid Works
+  Order: NW-PO-00003
+  Plant: North Depot
+  Issued: '2026-08-13'
+  Lines:
+  - SKU: FLU-101
+    Description: valve bonnet
+    Qty: 33
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: FLU-102
+    Description: PTFE seat
+    Qty: 44
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: true
+    low-contrast: false
+- Reference: DN-00004
+  Supplier: Alder Controls Works
+  Order: NW-PO-00004
+  Plant: Mill Service
+  Issued: '2026-08-26'
+  Lines:
+  - SKU: CON-101
+    Description: relay board
+    Qty: 40
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: CON-102
+    Description: terminal strip
+    Qty: 51
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: true
+- Reference: DN-00005
+  Supplier: Alder Fastener Works
+  Order: NW-PO-00005
+  Plant: East Foundry
+  Issued: '2026-09-08'
+  Lines:
+  - SKU: FAS-101
+    Description: stud kit
+    Qty: 47
+    UOM: KIT
+    Disposition: QA-HOLD
+  - SKU: FAS-102
+    Description: lock ring
+    Qty: 58
+    UOM: KIT
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: false
+- Reference: DN-00006
+  Supplier: Alder Packing Works
+  Order: NW-PO-00006
+  Plant: River Assembly
+  Issued: '2026-09-21'
+  Lines:
+  - SKU: PAC-101
+    Description: returnable tote
+    Qty: 54
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: PAC-102
+    Description: liner sleeve
+    Qty: 65
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: false
+- Reference: DN-00007
+  Supplier: Alder Drive Works
+  Order: NW-PO-00007
+  Plant: North Depot
+  Issued: '2026-10-04'
+  Lines:
+  - SKU: DRI-101
+    Description: coupling hub
+    Qty: 244
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: DRI-102
+    Description: shim pack
+    Qty: 288
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: DOCK COPY
+    handwriting: false
+    low-contrast: false
+- Reference: DN-00008
+  Supplier: Alder Filtration Works
+  Order: NW-PO-00008
+  Plant: Mill Service
+  Issued: '2026-10-17'
+  Lines:
+  - SKU: FIL-101
+    Description: filter bowl
+    Qty: 68
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: FIL-102
+    Description: seal cartridge
+    Qty: 79
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: false
+- Reference: DN-00009
+  Supplier: Cobalt Motion Works
+  Order: NW-PO-00009
+  Plant: East Foundry
+  Issued: '2026-10-30'
+  Lines:
+  - SKU: MOT-101
+    Description: bearing cage
+    Qty: 75
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: MOT-102
+    Description: thrust washer
+    Qty: 86
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: false
+- Reference: DN-00010
+  Supplier: Cobalt Castings Works
+  Order: NW-PO-00010
+  Plant: River Assembly
+  Issued: '2026-11-12'
+  Lines:
+  - SKU: CAS-101
+    Description: brake housing
+    Qty: 82
+    UOM: EA
+    Disposition: counted at dock
+  - SKU: CAS-102
+    Description: alignment dowel
+    Qty: 93
+    UOM: EA
+    Disposition: counted at dock
+  Control: 'Signed: shift supervisor; count at arrival'
+  quirks:
+    stamp: ''
+    handwriting: false
+    low-contrast: false
+quirks:
+  rotation: -2
+  crease: true
+defects:
+- D-024

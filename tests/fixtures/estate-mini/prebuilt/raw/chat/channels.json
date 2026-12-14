@@ -1,0 +1,26 @@
+[
+    {
+        "id": "C0BE267109",
+        "name": "it-help",
+        "created": 1793088300,
+        "creator": "U00CF40432",
+        "is_archived": false,
+        "is_general": false,
+        "members": [
+            "U00CF40432",
+            "U0D2F3B323",
+            "U0D9D89E8F",
+            "U0E6E389F9"
+        ],
+        "topic": {
+            "value": "",
+            "creator": "",
+            "last_set": 0
+        },
+        "purpose": {
+            "value": "Ask IT anything. For outages see",
+            "creator": "U00CF40432",
+            "last_set": 0
+        }
+    }
+]

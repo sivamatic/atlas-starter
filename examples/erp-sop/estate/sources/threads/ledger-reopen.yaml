@@ -1,0 +1,36 @@
+id: ledger-reopen
+kind: email
+channel: finance-close
+subject: Late freight journal after ledger lock
+acl:
+- finance
+messages:
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-24T09:12:00Z'
+  body: The carrier statement arrived after the ledger lock. I have the amount but cannot post.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-24T10:12:00Z'
+  body: Prepare FI-REOPEN and the signed evidence; financial controller approval is required.
+  attachments: []
+- from: raj@northwind.example
+  to:
+  - olga@northwind.example
+  cc: []
+  at: '2026-11-24T11:12:00Z'
+  body: I saved a draft and included the original period, not the next open month.
+  attachments: []
+- from: olga@northwind.example
+  to:
+  - raj@northwind.example
+  cc: []
+  at: '2026-11-24T12:12:00Z'
+  body: A draft is not approval. Wait for the reopen event.
+  attachments: []
+defects: []

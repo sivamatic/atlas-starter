@@ -1,0 +1,15 @@
+id: local-clock
+kind: chat
+channel: deploys
+acl:
+- oncall
+messages:
+- from: ana
+  to: []
+  cc: []
+  at: '2026-06-01T00:05:00Z'
+  body: The legacy app console says 01:14 with no offset. I cannot place that observation before the rollout from this line
+    alone.
+  attachments: []
+defects:
+- D-036

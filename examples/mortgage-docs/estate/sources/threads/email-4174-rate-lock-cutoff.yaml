@@ -1,0 +1,28 @@
+id: email-4174-rate-lock-cutoff
+kind: email
+acl:
+- loan-staff
+- closing
+subject: HL-26-4174 Kenneth Park - Rate Lock Cutoff and LE Discrepancy
+defects:
+- D-040
+messages:
+- from: val.ito@soundview-broker.example
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-11-28T23:45:00Z'
+  attachments: []
+  body: Nina, we submitted the 6.375% lock for Kenneth Park at 4:45 PM today before the 5:00 PM cutoff! Why does the Loan
+    Estimate still show 6.625%?
+- from: nina.castell@harborlending.example
+  to:
+  - val.ito@soundview-broker.example
+  cc:
+  - omar.reyes@harborlending.example
+  at: '2026-11-29T16:30:00Z'
+  attachments:
+  - loan-4174-loan-estimate
+  body: Hi Val, our Boise/Denver team read 5:00 PM Mountain, while Portland Lock Desk enforces 5:00 PM Pacific. The lock IS
+    active at 6.375% (locked 2026-11-28), so the 6.625% LE is a stale disclosure that needs re-disclosure within 3 business
+    days.

@@ -1,0 +1,25 @@
+id: handoff-4106
+kind: chat
+channel: oncall
+acl:
+- oncall
+messages:
+- from: data-primary
+  to: []
+  cc: []
+  at: '2026-12-07T09:18:00Z'
+  body: 'INC-4106: I marked the west release, DEP-6106. Does anyone have the fresh oldest queued job age sample?'
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-07T09:19:00Z'
+  body: Use the timeline for decisions, not this channel. The release marker is evidence of sequence, not approval to act.
+  attachments: []
+- from: data-primary
+  to: []
+  cc: []
+  at: '2026-12-07T09:20:00Z'
+  body: Large backfills occupied the small interactive work slots. I will add the trace pointer without request contents.
+  attachments: []
+defects: []

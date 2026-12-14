@@ -1,0 +1,38 @@
+id: bridge-4100
+title: INC-4100 checkout-api incident bridge
+acl:
+- incident-managers
+at: '2026-12-01T09:00:00Z'
+speakers:
+- Ana Ruiz
+- Ben Okafor
+- Lee Moreau
+turns:
+- speaker: Ana Ruiz
+  t: 0
+  text: Starting INC-4100. Lee, who cannot submit an order? The graph alone isn't an impact statement.
+- speaker: Lee Moreau
+  t: 18
+  text: Reports are from west. I can see the same failure on the customer path.
+- speaker: Ben Okafor
+  t: 47
+  text: The last marker says DEP-6100. Wait, that's the deploy time, not the impact time.
+- speaker: Ana Ruiz
+  t: 63
+  text: Right. Start impact at 2026-12-01T09:00:00Z. Record the old time as a marker. What do the traces say?
+- speaker: Ben Okafor
+  t: 109
+  text: The canary used the short timeout even on the first attempt.
+- speaker: Lee Moreau
+  t: 155
+  text: Sorry, you're breaking up. I heard a hypothesis, not a confirmed public cause. I'll draft the impact only.
+- speaker: Ana Ruiz
+  t: 192
+  text: Correct. Before we say recovered, watch the 5xx rate for 10 minutes. Make the read-back independent.
+- speaker: Ben Okafor
+  t: 1080
+  text: The independent check succeeded. Impact was 18 minutes. payments release steward will own the follow-up.
+- speaker: Lee Moreau
+  t: 1112
+  text: I have a recovery draft, not a posted notice. Please approve the audience and the wording.
+defects: []

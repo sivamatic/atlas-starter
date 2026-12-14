@@ -1,0 +1,25 @@
+id: handoff-4104
+kind: chat
+channel: oncall
+acl:
+- oncall
+messages:
+- from: identity-primary
+  to: []
+  cc: []
+  at: '2026-12-05T09:12:00Z'
+  body: 'INC-4104: I marked the east release, DEP-6104. Does anyone have the fresh session creation errors sample?'
+  attachments: []
+- from: ana
+  to: []
+  cc: []
+  at: '2026-12-05T09:13:00Z'
+  body: Use the timeline for decisions, not this channel. The release marker is evidence of sequence, not approval to act.
+  attachments: []
+- from: identity-primary
+  to: []
+  cc: []
+  at: '2026-12-05T09:14:00Z'
+  body: Returning sessions masked the failure in the regional cold path. I will add the trace pointer without request contents.
+  attachments: []
+defects: []

@@ -1,0 +1,51 @@
+id: fx-source
+file: fx-source.xlsx
+acl:
+- finance
+sheets:
+- name: Approved quotes
+  header_rows:
+  - - November close | Approved quotes | working copy
+    - ''
+    - ''
+    - ''
+    - ''
+  columns:
+  - Quote date
+  - From
+  - To
+  - USD per unit
+  - Source
+  rows:
+  - - '2026-11-30'
+    - USD
+    - USD
+    - 1.0
+    - controller
+  - - 30/11/2026
+    - 'EUR '
+    - USD
+    - 1.08
+    - controller
+  - - Nov 30, 2026
+    - GBP
+    - USD
+    - 1.29
+    - controller
+  - - 11/30/2026
+    - CAD
+    - USD
+    - 0.74
+    - controller
+  - - 03/04/26
+    - CAD
+    - USD
+    - 0.76
+    - unconfirmed archive - do not use
+  hidden: false
+messy:
+- date-formats
+- trailing-spaces
+defects:
+- D-035
+- D-036

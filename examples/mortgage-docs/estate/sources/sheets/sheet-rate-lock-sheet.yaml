@@ -1,0 +1,124 @@
+id: sheet-rate-lock-sheet
+file: rate-lock-sheet.xlsx
+messy:
+- mixed-units
+- hidden-sheet
+- duplicates
+- notes-in-cells
+defects:
+- D-021
+- D-025
+- D-045
+- D-047
+sheets:
+- name: Active_Locks_Dec2026
+  header_rows:
+  - - Lock ID
+    - Loan ID
+    - Borrower
+    - Locked Rate
+    - Lock Date
+    - Expiration Date
+    - Extensions
+    - Float Down
+    - Desk Notes
+  columns:
+  - lock_id
+  - loan_id
+  - borrower
+  - locked_rate
+  - lock_date
+  - expiration_date
+  - extensions
+  - float_down
+  - desk_notes
+  rows:
+  - - LK-9001
+    - HL-26-4102
+    - Elena Morales
+    - 6.25%
+    - '2026-11-12'
+    - '2026-12-27'
+    - 0
+    - Eligible
+    - Standard 45d lock
+  - - LK-9002
+    - HL-26-4118
+    - Marcus Vance
+    - 0.065
+    - '2026-11-14'
+    - '2026-12-29'
+    - 0
+    - 'No'
+    - Decimal format rate
+  - - LK-9003
+    - HL-26-4135
+    - Priya Subramanian
+    - 612.5 bps
+    - '2026-11-10'
+    - '2026-12-25'
+    - 0
+    - Eligible
+    - Entered in bps by broker desk
+  - - LK-9004
+    - HL-26-4159
+    - David & Hannah Okafor
+    - 6.375%
+    - '2026-11-16'
+    - '2026-12-31'
+    - 0
+    - 'No'
+    - Hold for 2nd appraisal
+  - - LK-9005
+    - HL-26-4174
+    - Kenneth Park
+    - 6.375%
+    - '2026-11-28'
+    - '2027-01-12'
+    - 0
+    - 'No'
+    - LE still shows 6.625% - re-disclose!
+  - - LK-9006
+    - HL-26-4191
+    - Rachel Lindholm
+    - 5.875%
+    - '2026-11-19'
+    - '2027-01-03'
+    - 0
+    - 'No'
+    - VA 45d lock
+  - - LK-9006-DUP
+    - HL-26-4191
+    - Rachel Lindholm
+    - 5.875%
+    - '2026-11-19'
+    - '2027-01-03'
+    - 0
+    - 'No'
+    - DUPLICATE ROW - remove
+  - - LK-9007
+    - HL-26-4208
+    - Carlos Mendez
+    - 6.25
+    - '2026-11-06'
+    - '2026-12-21'
+    - 0
+    - 'No'
+    - Closing 2026-12-15
+- name: Old_2025_Pricing
+  hidden: true
+  header_rows:
+  - - Program
+    - 2025 Base Rate
+    - Legacy Float-Down Fee
+  columns:
+  - program
+  - base_rate
+  - float_down_fee
+  rows:
+  - - Conventional 30Y
+    - 7.125%
+    - 0.50% (OLD 2025)
+  - - FHA 30Y
+    - 6.875%
+    - 0.50% (OLD 2025)

@@ -1,0 +1,51 @@
+id: asset-return
+template:
+  title: Meridian Systems asset return
+  fields:
+  - Person
+  - Asset tag
+  - Site
+  - Reason
+  - Condition
+  - Charger returned
+  - Date
+quirks:
+- rotation
+- stamp
+- skew
+rotation: 90
+defects:
+- D-013
+instances:
+- _ref: RT-1
+  Person: Owen Grant
+  Asset tag: LT-7780
+  Site: Austin
+  Reason: cracked screen
+  Condition: damaged
+  Charger returned: 'yes'
+  Date: '2026-10-26'
+- _ref: RT-2
+  Person: Nora Blake
+  Asset tag: LT-3200
+  Site: Austin
+  Reason: refresh
+  Condition: used
+  Charger returned: 'yes'
+  Date: '2026-09-30'
+- _ref: RT-3
+  Person: Amina Adler
+  Asset tag: LT-6100
+  Site: Dublin
+  Reason: leaver
+  Condition: used
+  Charger returned: 'no'
+  Date: '2026-08-12'
+- _ref: RT-4
+  Person: Ben Berg
+  Asset tag: LT-6101
+  Site: London
+  Reason: warranty
+  Condition: faulty
+  Charger returned: 'yes'
+  Date: '2026-07-02'

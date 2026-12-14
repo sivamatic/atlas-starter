@@ -1,0 +1,66 @@
+name: mortgage-docs
+company: Harbor Lending
+domain: Residential mortgage origination, document extraction, underwriting, and post-closing QC
+story: >
+  Harbor Lending is a regional residential mortgage lender processing purchase and refinance loans
+  across six western US states. Loan processors extract structured fields from scanned borrower
+  documents (pay stubs, W-2s, bank statements, loan estimates, appraisals, and letters of explanation),
+  underwriters clear conditions against tiered credit guidelines, quality control audits closed files
+  monthly, and compliance enforces fair-lending and adverse-action rules. This estate captures the
+  real-world mix of clean policies, superseded overlays, noisy scans, messy spreadsheets, email/chat
+  condition threads, and operational database records an FDE must turn into an AI-ready data platform.
+seed: 42091
+as_of: 2026-12-13
+default_acl: {email: loan-staff, chat: loan-staff, records: loan-staff}   # generated items with no acl of their own
+acl_groups:
+  - loan-staff
+  - underwriting
+  - qc-audit
+  - compliance
+  - closing
+  - operations
+personas:
+  - id: nina
+    name: Nina Castell
+    role: Loan processor
+    groups: [loan-staff]
+  - id: omar
+    name: Omar Reyes
+    role: Underwriter
+    groups: [loan-staff, underwriting]
+  - id: iris
+    name: Iris Holm
+    role: Quality control auditor
+    groups: [loan-staff, qc-audit]
+  - id: felix
+    name: Felix Grant
+    role: Fair lending compliance officer
+    groups: [loan-staff, compliance]
+  - id: visitor
+    name: Val Ito
+    role: Broker partner, no internal access
+    groups: []
+  - id: devon
+    name: Devon Cho
+    role: Senior underwriter
+    groups: [loan-staff, underwriting, operations]
+  - id: tessa
+    name: Tessa Kowalski
+    role: Closing and funding specialist
+    groups: [loan-staff, closing]
+targets:
+  docs: 68
+  threads_authored: 28
+  emails_generated: 180
+  chat_messages_generated: 360
+  transcripts: 14
+  scanned_pages: 24
+  form_instances: 24
+  workbooks: 6
+  db_rows: 12700
+  records: 1800
+  logs: 12000
+  defects: 48
+  golden_qa: 110
+  golden_tasks: 45
+  golden_actions: 36

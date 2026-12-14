@@ -1,0 +1,21 @@
+id: trn-nurse-triage-10
+title: Nurse triage call - anticoagulation critical INR follow-up
+at: "2026-10-31T10:25:00-07:00"
+acl: [clinical, pharmacy]
+defects: []
+speakers:
+  - Priya Nair, PharmD (Clinical Pharmacist)
+  - Lin Zhou (Practice Nurse)
+turns:
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 0
+    text: "Priya, NorthSound Lab just phoned in a critical INR of 5.6 on one of our Harborview AFib patients—target is 2.0 to 3.0. No active bleeding reported on my screening call."
+  - speaker: Priya Nair, PharmD (Clinical Pharmacist)
+    t: 14
+    text: "Okay, INR >= 5.0 without bleeding triggers same-day physician or pharmacist outreach per `sop-anticoagulation-inr-protocol`. Did they start an antibiotic recently, like TMP-SMX or metronidazole?"
+  - speaker: Lin Zhou (Practice Nurse)
+    t: 28
+    text: "Yes! Urgent care put them on Bactrim four days ago. Dr. Okoye is reviewing the chart now to hold two doses of warfarin and schedule a 48-hour repeat INR draw."
+  - speaker: Priya Nair, PharmD (Clinical Pharmacist)
+    t: 41
+    text: "Perfect—I'll document the drug-interaction counselling in the EHR secure note and reinforce emergency bleed return precautions (epistaxis > 15 min, dark tarry stools, or head bump -> immediate ED)."

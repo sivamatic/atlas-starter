@@ -1,0 +1,17 @@
+id: TR-801
+title: INC-2041 bridge call - EU-West VPN packet loss
+at: 2026-03-02T09:30:00+00:00
+acl: [it-staff, finance]
+speakers:
+  - {id: jo, name: Jo Alvarez}
+  - {id: lena, name: Lena Fischer}
+  - {id: marcus, name: Marcus Lee}
+defects: [D-014]
+turns:
+  - {speaker: jo, t: 0, text: "Okay, I think everyone's here. So, um, this is the bridge for INC2041, the EU-West VPN drops."}
+  - {speaker: lena, t: 7.5, text: "Hi, Lena from the vendor side. We, uh, we've seen this on firmware 9.1.4 before."}
+  - {speaker: jo, t: 14, text: "Right. Since 01:10 UTC we see about four percent packet loss on vpn-euw-01. Sorry, not four, closer to six now."}
+  - {speaker: marcus, t: 24, text: "Quick one from finance - does this affect the payroll upload at noon?"}
+  - {speaker: jo, t: 29.2, text: "It can. Marcus, please use US-East for the upload, it's stable."}
+  - {speaker: lena, t: 35, text: "Roll back is possible but takes forty minutes and drops all sessions. I'd rather send a hotfix by 15:00."}
+  - {speaker: jo, t: 44, text: "Let's do the hotfix. Action items: Lena sends the hotfix by three, I update KB-101 and the status page, and we meet again at 15:30."}

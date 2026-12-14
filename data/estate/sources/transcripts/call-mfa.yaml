@@ -1,0 +1,14 @@
+id: call-mfa
+acl: "it-staff, service-desk, it-identity"
+title: MFA callback for Nora Blake
+at: "2026-10-28T08:30:00Z"
+speakers: [Tom Brennan, Nora Blake]
+defects: []
+turns:
+  - {speaker: Tom Brennan, t: 0, text: "Identity, Tom. I am calling the directory number for Nora Blake."}
+  - {speaker: Nora Blake, t: 11, text: "This is Nora. The phone is gone. I need Authenticator on the new one."}
+  - {speaker: Tom Brennan, t: 22, text: "I will not ask for your password. Confirm the site and the last four of the staff id only if I ask. I am not asking for a national id."}
+  - {speaker: Nora Blake, t: 33, text: "Austin. Sales. The old phone was wiped by the shop."}
+  - {speaker: Tom Brennan, t: 41, text: "That is why we are on a ticket, INC-2218. I will reset and you enrol within the hour. Do not forward the mail."}
+  - {speaker: Nora Blake, t: 48, text: "Can my assistant take the next call?"}
+  - {speaker: Tom Brennan, t: 56, text: "No. The callback is to you, on this number. If this number dies, your manager takes the next one."}

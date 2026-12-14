@@ -1,0 +1,23 @@
+id: transcript-12-trid-tolerance-review
+title: Closing Ops Review - Q4 TRID Fee Tolerance Cure Check
+acl:
+- loan-staff
+- closing
+- compliance
+at: '2026-12-05T19:30:00Z'
+speakers:
+- Tessa Kowalski
+- Felix Grant
+defects: []
+turns:
+- speaker: Tessa Kowalski
+  t: 0
+  text: Felix, I ran the Q4 fee tolerance audit workbook. One file had an underwriting fee increase of $150 without a valid
+    Changed Circumstance.
+- speaker: Felix Grant
+  t: 12
+  text: Underwriting fee is in the zero-tolerance bucket. Issue a $150 lender credit cure on the Closing Disclosure before
+    consummation.
+- speaker: Tessa Kowalski
+  t: 22
+  text: Will do — also fixing the UTF-8 mojibake characters in the CSV export so Atlas can parse the fee table cleanly.

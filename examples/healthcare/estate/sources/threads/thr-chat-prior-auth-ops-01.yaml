@@ -1,0 +1,16 @@
+id: thr-chat-prior-auth-ops-01
+kind: chat
+channel: "#prior-auth-ops"
+acl: [billing, prior-auth, clinical]
+defects:
+  - D-043
+messages:
+  - from: carlos
+    at: "2026-10-26T09:20:00-07:00"
+    body: "Can everyone please stop typing `PA20260412` or `PA-425` in the tracker? Canonical format is `PA-2026-0412` and MRN is `SYN-100412` so our SQL joins don't break."
+  - from: devon
+    at: "2026-10-26T09:26:00-07:00"
+    body: "Amen — inconsistent IDs broke my CO-197 reconciliation twice this month."
+  - from: samir
+    at: "2026-10-26T09:31:00-07:00"
+    body: "We're retiring the Excel tracker next month anyway — EHR v2026.3 Prior Auth Work Queue enforces `PA-YYYY-NNNN` automatically."

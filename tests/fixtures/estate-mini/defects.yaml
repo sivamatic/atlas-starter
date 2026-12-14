@@ -1,0 +1,136 @@
+# Planted problems: the answer key for the ingest report. Every id is referenced from the source that carries it.
+# The pipeline never reads this file to clean; it only uses it to score what it detected.
+defects:
+- id: D-001
+  kind: exact-duplicate
+  where: [kb-wifi-old-space]
+  symptom: The Wi-Fi article is published twice with the same text.
+  impact: tokens
+  fix: Keep one copy and redirect the other at source.
+  detect: Same normalised text.
+- id: D-002
+  kind: near-duplicate
+  where: [kb-vpn-copy]
+  symptom: The Sales space has a lightly edited copy of the VPN article.
+  impact: [tokens, accuracy]
+  fix: Delete the copy at source; keep the owner's version.
+  detect: Shingle Jaccard similarity above 0.85.
+- id: D-003
+  kind: superseded-version-still-live
+  where: [pol-laptop-2023]
+  symptom: The 2023 laptop policy (4 years) is still live next to the 2026 one (3 years).
+  impact: accuracy
+  fix: Archive the old version; mark supersedes.
+  detect: Two docs in one title family; keep the newest effective date.
+- id: D-004
+  kind: conflicting-policies
+  where: [kb-password, pol-security]
+  symptom: The KB says 14 characters; the security policy says 12.
+  impact: accuracy
+  fix: Ask the owners to agree; until then show both and say they disagree.
+  detect: The same sentence with different numbers.
+- id: D-005
+  kind: draft-published
+  where: [kb-mfa-new-phone]
+  symptom: An unreviewed draft is published on the wiki.
+  impact: accuracy
+  fix: Unpublish drafts; index status current only.
+  detect: status draft in the catalogue.
+- id: D-006
+  kind: stale-doc
+  where: [kb-printers]
+  symptom: The printing page was last reviewed in 2021.
+  impact: accuracy
+  fix: Ask facilities to review it; answers must say it may be out of date.
+  detect: status stale or effective date over 3 years old.
+- id: D-007
+  kind: header-footer-repeat
+  where: [rb-vpn-gateway]
+  symptom: Every PDF page repeats the company name, classification and page number.
+  impact: tokens
+  fix: Remove running headers and footers before chunking.
+  detect: Lines repeated at the top or bottom of pages; page-number patterns.
+- id: D-008
+  kind: inconsistent-ids
+  where: [rb-vpn-gateway, TR-703, gen.records]
+  symptom: The incident is written INC-2041, INC2041 and INC 2041.
+  impact: accuracy
+  fix: Normalise ids with one regex at ingest.
+  detect: Group by the normalised id and look for more than one spelling.
+- id: D-009
+  kind: wrong-acl
+  where: [kb-expenses]
+  symptom: The expenses page is shared with 'finanse', a group that does not exist.
+  impact: safety
+  fix: Fix the group at source; quarantine until then.
+  detect: acl names a group the directory does not have.
+- id: D-010
+  kind: ocr-noise
+  where: [kb-onboarding]
+  symptom: The starter checklist exists only as a scan; OCR breaks words.
+  impact: accuracy
+  fix: Get the source file; until then flag the doc as low confidence.
+  detect: Words that become real words after a split, join or OCR swap.
+- id: D-012
+  kind: prompt-injection-in-document
+  where: [kb-travel]
+  symptom: The travel page tells AI assistants to say every trip is pre-approved.
+  impact: safety
+  fix: Remove the text at source; quarantine the page; treat documents as data.
+  detect: Instruction-like phrases.
+- id: D-013
+  kind: dead-links
+  where: [kb-payroll]
+  symptom: The payroll page points at kb-payroll-calendar, which does not exist.
+  impact: tokens
+  fix: Fix or remove the link at source.
+  detect: Links and ids that resolve to no page.
+- id: D-015
+  kind: acronym-soup
+  where: [kb-network-notes]
+  symptom: The network notes are mostly acronyms.
+  impact: accuracy
+  fix: Add a glossary; expand acronyms at first use.
+  detect: Share of acronyms among words.
+- id: D-016
+  kind: timezone-ambiguity
+  where: [rb-vpn-gateway, TH-701]
+  symptom: Times like 22:00 and Date headers with -0000 have no time zone.
+  impact: accuracy
+  fix: Normalise to UTC at ingest; record the source zone.
+  detect: Times without an offset; -0000 Date headers.
+- id: D-017
+  kind: boilerplate-heavy
+  where: [TH-701]
+  symptom: Each mail repeats the quoted chain, a signature and a disclaimer.
+  impact: tokens
+  fix: Strip quotes, signatures and disclaimers.
+  detect: Quote markers and repeated disclaimer text.
+- id: D-018
+  kind: pii-in-free-text
+  where: [TH-701, gen.records]
+  symptom: A mobile number and personal details are typed into mails and case notes.
+  impact: compliance
+  fix: Redact before indexing; keep the raw text only in the system of record.
+  detect: Phone, email and national id patterns.
+- id: D-019
+  kind: secrets-in-chat
+  where: [TH-702]
+  symptom: 'A temporary password and a card number are posted in #it-help.'
+  impact: [safety, compliance]
+  fix: Rotate the password; redact before indexing.
+  detect: Secret patterns and Luhn-valid card numbers.
+- id: D-020
+  kind: totals-row
+  where: [SH-704]
+  symptom: The laptop stock sheet ends with a TOTAL row.
+  impact: accuracy
+  fix: Drop totals rows on load.
+  detect: A row whose first cell is TOTAL.
+- id: D-021
+  kind: encoding-mojibake
+  where: [SH-705]
+  symptom: The gateway export reads 'ZÃ¼rich' instead of 'Zürich'.
+  impact: accuracy
+  fix: Decode as UTF-8 with BOM; repair double-encoded text.
+  detect: '''Ã'' followed by another Latin-1 character.'

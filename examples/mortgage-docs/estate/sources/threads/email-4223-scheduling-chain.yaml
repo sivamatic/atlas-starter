@@ -1,0 +1,52 @@
+id: email-4223-scheduling-chain
+kind: email
+acl:
+- loan-staff
+- closing
+subject: 'Re: HL-26-4223 Samantha Cho - Mobile Notary Scheduling'
+defects:
+- D-041
+messages:
+- from: tessa.kowalski@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-11-17T16:00:00Z'
+  attachments: []
+  body: Can Samantha sign at 10am Thursday?
+- from: nina.castell@harborlending.example
+  to:
+  - tessa.kowalski@harborlending.example
+  cc: []
+  at: '2026-11-17T16:12:00Z'
+  attachments: []
+  body: She has lab work until 1pm, maybe 2:30pm?
+- from: tessa.kowalski@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-11-17T16:28:00Z'
+  attachments: []
+  body: Notary is booked at 2:30pm, what about 4:00pm?
+- from: nina.castell@harborlending.example
+  to:
+  - tessa.kowalski@harborlending.example
+  cc: []
+  at: '2026-11-17T16:45:00Z'
+  attachments: []
+  body: Checking with Samantha now.
+- from: nina.castell@harborlending.example
+  to:
+  - tessa.kowalski@harborlending.example
+  cc: []
+  at: '2026-11-17T17:10:00Z'
+  attachments: []
+  body: '4:00pm works! Also important: title fee increased by $145, which stays inside the 10% cumulative tolerance bucket,
+    so no CD reset needed.'
+- from: tessa.kowalski@harborlending.example
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-11-17T17:20:00Z'
+  attachments: []
+  body: Great, booked notary for 4:00pm PT Thursday at her office.

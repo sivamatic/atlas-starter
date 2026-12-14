@@ -1,0 +1,65 @@
+name: erp-sop
+company: Northwind Manufacturing
+domain: Manufacturing finance and procurement
+story: 'At the November close, buyer Maya and AP clerk Raj disagree about which approval matrix still applies.
+
+  Tom can show what arrived at the dock. Olga owns the ledger lock and fraud controls.
+
+  A supplier statement is not proof of receipt or authority to change a payment destination.'
+seed: 69241
+as_of: '2026-11-30'
+personas:
+- id: maya
+  name: Maya Lindqvist
+  role: Buyer, procurement
+  groups:
+  - erp-users
+  - procurement
+- id: raj
+  name: Raj Menon
+  role: Accounts payable clerk
+  groups:
+  - erp-users
+  - finance
+- id: olga
+  name: Olga Brandt
+  role: Financial controller
+  groups:
+  - erp-users
+  - finance
+  - finance-controls
+- id: tom
+  name: Tom Achebe
+  role: Warehouse supervisor
+  groups:
+  - erp-users
+  - warehouse
+- id: temp
+  name: Tia Novak
+  role: Temporary worker, ERP account not approved
+  groups: []
+default_acl: {email: finance, chat: finance, records: finance}   # generated items with no acl of their own
+acl_groups:
+- erp-users
+- procurement
+- finance
+- warehouse
+- finance-controls
+targets:
+  docs: 60
+  threads: 25
+  gen_emails: 150
+  chat_messages: 300
+  transcripts: 12
+  scanned_pages: 15
+  form_instances: 20
+  workbooks: 5
+  db_rows: 5000
+  db_tables: 6
+  records: 1200
+  log_lines: 10000
+  defects: 40
+  defect_kinds: 15
+  qa: 100
+  tasks: 40
+  actions: 30

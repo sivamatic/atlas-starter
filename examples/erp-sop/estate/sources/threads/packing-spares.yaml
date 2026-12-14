@@ -1,0 +1,36 @@
+id: packing-spares
+kind: chat
+channel: buyer-desk
+subject: Service kit came in two cartons
+acl:
+- procurement
+messages:
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-10T09:12:00Z'
+  body: Supplier says the seal travels inside the crate. Our buyer counted the main assembly only.
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-10T10:12:00Z'
+  body: Check the second PO line before treating the seal as free stock.
+  attachments: []
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-10T11:12:00Z'
+  body: Dock found the seal envelope. The line reference matches the receiving record.
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-10T12:12:00Z'
+  body: Keep the kit as two lines; do not make a second invoice.
+  attachments: []
+defects: []

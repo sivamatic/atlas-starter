@@ -1,0 +1,83 @@
+id: kyc-refresh-tracker
+file: kyc_refresh_tracker.xlsx
+acl: advisors-all
+messy:
+- date-formats
+- trailing-spaces
+defects:
+- D-036
+sheets:
+- name: Overdue_KYC_Queue
+  header_rows:
+  - - Review ID
+    - Customer ID
+    - Risk Rating
+    - Assigned Advisor
+    - Due Date (Mixed)
+    - Status
+    - Missing Docs
+  columns:
+  - review_id
+  - customer_id
+  - risk_rating
+  - assigned_to
+  - due_date
+  - status
+  - missing_docs
+  rows:
+  - - KYC-2026-0101
+    - 'CUST-00055 '
+    - high
+    - ruth
+    - '2026-10-15'
+    - 'awaiting_docs '
+    - Tax clearance certificate
+  - - KYC-2026-0102
+    - CUST-00104
+    - medium
+    - 'elena '
+    - 18/10/2026
+    - pending
+    - Utility bill <3 months
+  - - KYC-2026-0103
+    - CUST-00290
+    - high
+    - elena
+    - 10-12-26
+    - blocked
+    - Unexpired passport scan
+  - - KYC-2026-0104
+    - CUST-00511
+    - medium
+    - kenji
+    - 20-Oct-26
+    - in_progress
+    - Employment Pass renewal
+  - - KYC-2026-0105
+    - CUST-00018
+    - high
+    - ruth
+    - '2026-10-28'
+    - escalated
+    - Updated SOW property sale deed
+  - - KYC-2026-0106
+    - CUST-00614
+    - low
+    - elena
+    - 25/10/2026
+    - awaiting_docs
+    - CRS TIN self-cert
+  - - KYC-2026-0107
+    - CUST-00702
+    - high
+    - 'kenji '
+    - 10-29-26
+    - pending
+    - Audited SME financials
+  - - KYC-2026-0108
+    - CUST-00388
+    - medium
+    - elena
+    - 01-Nov-26
+    - awaiting_docs
+    - Proof of address

@@ -1,0 +1,36 @@
+id: split-risk
+kind: chat
+channel: buyer-desk
+subject: Same-day requisitions on one supplier
+acl:
+- procurement
+messages:
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-15T09:12:00Z'
+  body: Two requests came in from the same workshop. The second refers to the same repair kit.
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-15T10:12:00Z'
+  body: Do not split one purchase to stay below the limit. Check if these are one commercial commitment.
+  attachments: []
+- from: Maya Lindqvist
+  to:
+  - Buyer desk
+  cc: []
+  at: '2026-11-15T11:12:00Z'
+  body: The buyer's manager wants one quote covering both parts.
+  attachments: []
+- from: Buyer desk
+  to:
+  - Maya Lindqvist
+  cc: []
+  at: '2026-11-15T12:12:00Z'
+  body: Attach the quote and route on the full USD amount.
+  attachments: []
+defects: []

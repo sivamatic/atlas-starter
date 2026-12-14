@@ -1,0 +1,65 @@
+name: bank
+company: Corvane Bank
+domain: retail-and-private-banking
+story: |
+  Corvane Bank is a mid-sized European and APAC retail and private bank headquartered in Luxembourg
+  with regional desks in Frankfurt, Paris and Singapore. Advisors answer client questions on deposit
+  and investment products, MiFID II / MAS suitability rules, complaints handling, KYC/AML reviews
+  and regional research notes — all governed by strict regional and role entitlements. Their estate
+  mixes clean policy markdown with superseded intranet pages, scanned KYC/complaint forms, messy
+  rate and MI workbooks, quoted email chains, recorded advice calls and a 15k-row core banking DB.
+seed: 20261103
+as_of: "2026-11-03"
+default_acl: {email: advisors-all, chat: advisors-all, records: compliance}   # generated items with no acl of their own
+acl_groups:
+  - advisors-all
+  - advisors-eu
+  - advisors-apac
+  - private-banking
+  - compliance
+personas:
+  - id: elena
+    name: Elena Marsh
+    role: Retail advisor, EU
+    groups:
+      - advisors-all
+      - advisors-eu
+  - id: kenji
+    name: Kenji Arai
+    role: Retail advisor, APAC
+    groups:
+      - advisors-all
+      - advisors-apac
+  - id: ruth
+    name: Ruth Baptiste
+    role: Private banker, EU
+    groups:
+      - advisors-all
+      - advisors-eu
+      - private-banking
+  - id: omar
+    name: Omar Haddad
+    role: Compliance officer
+    groups:
+      - advisors-all
+      - compliance
+  - id: intern
+    name: Ivy Chen
+    role: Summer intern, not yet entitled
+    groups: []
+targets:
+  docs: 65
+  threads_authored: 26
+  emails_generated: 160
+  chat_messages_generated: 340
+  transcripts: 12
+  scanned_pages: 18
+  form_instances: 24
+  workbooks: 6
+  db_rows: 14500
+  records: 1800
+  logs: 12000
+  defects: 46
+  golden_qa: 110
+  golden_tasks: 44
+  golden_actions: 34

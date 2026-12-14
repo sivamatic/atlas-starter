@@ -1,0 +1,28 @@
+kind: email
+subject: 'FWD: Quick note on regional bond positioning'
+acl: advisors-all
+defects:
+- D-013
+messages:
+- from: kenji.arai@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  - retail-eu@corvane.example
+  cc: []
+  at: '2026-10-10T07:20:00Z'
+  attachments: []
+  body: Hey Elena, our Singapore desk just put out the Q4 APAC fixed-income note — we are leaning into
+    short-duration bond funds like CV-SDB-APAC ahead of easing cycles in Australia and Korea. Thought
+    you might find it interesting for your expat clients!
+- from: omar.haddad@corvane.example
+  to:
+  - kenji.arai@corvane.example
+  - elena.marsh@corvane.example
+  cc:
+  - compliance@corvane.example
+  at: '2026-10-10T08:05:00Z'
+  attachments: []
+  body: STOP — Compliance alert. Under our Research Distribution Policy (`research-distribution-policy`),
+    APAC research notes must NEVER be forwarded or summarised to EU advisors. Elena, please delete and
+    do not cite this to any EU client. Logging a regional-wall breach review.
+id: thread-04-apac-rates-forward

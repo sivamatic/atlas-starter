@@ -1,0 +1,49 @@
+id: change-signoff
+acl:
+- oncall
+template:
+  title: Change Signoff
+  fields:
+  - Change
+  - Region
+  - Reviewer role
+  - Scope
+instances:
+- Change: CHG-8100
+  Region: west
+  Reviewer role: payments release steward
+  Scope: single ring
+- Change: CHG-8101
+  Region: east
+  Reviewer role: discovery release steward
+  Scope: single ring
+- Change: CHG-8102
+  Region: central
+  Reviewer role: data reliability steward
+  Scope: single ring
+- Change: CHG-8103
+  Region: west
+  Reviewer role: payments integration steward
+  Scope: single ring
+- Change: CHG-8104
+  Region: east
+  Reviewer role: identity duty steward
+  Scope: single ring
+- Change: CHG-8105
+  Region: central
+  Reviewer role: identity platform steward
+  Scope: single ring
+- Change: CHG-8106
+  Region: west
+  Reviewer role: reporting duty steward
+  Scope: single ring
+- Change: CHG-8107
+  Region: east
+  Reviewer role: communications duty steward
+  Scope: single ring
+quirks:
+  rotation: 2
+  low-contrast: false
+  handwriting: false
+defects:
+- D-046

@@ -1,0 +1,32 @@
+id: email-vendor-gc
+acl: "it-staff, it-network"
+kind: email
+channel: ""
+subject: GC-88421 EU-West packet loss after 6.2.14
+defects: []
+messages:
+  - from: "chris.okonkwo@meridian.example"
+    to: "support@globalconnect.example"
+    cc: "jo.alvarez@meridian.example"
+    at: "2026-10-27T09:05:00Z"
+    body: |
+      Vendor case GC-88421, Meridian incident INC-2041.
+      
+      Firmware 6.2.14 went onto vpn-euw-02 at 00:40 UTC on 27 October under change CHG-4418. Sessions drop every few minutes. Client code ERR_TUN_0x52. US-East is stable. We have not rolled back. Rollback needs my approval and I have not given it.
+      
+      Please confirm whether 6.2.14 is already known to drop DPD on the 6400 pair. Our resolve target on the parent ticket was 05:15 UTC and was missed.
+    attachments: []
+  - from: "support@globalconnect.example"
+    to: "chris.okonkwo@meridian.example"
+    cc: "jo.alvarez@meridian.example"
+    at: "2026-10-27T09:22:00Z"
+    body: |
+      Case GC-88421 is open. Sev1 response clock started at 01:40 UTC. We are comparing 6.2.14 counters on vpn-euw-02 with vpn-euw-01. Do not roll back until we send a written recommendation. A restart with sessions still above 50 is not our recommendation either.
+    attachments: []
+  - from: "jo.alvarez@meridian.example"
+    to: "support@globalconnect.example"
+    cc: "chris.okonkwo@meridian.example"
+    at: "2026-10-27T18:40:00Z"
+    body: |
+      Still seeing short sessions on vpn-euw-02. Workaround for staff is US-East. I will not implement a rollback on the night bridge. Chris Okonkwo is the approver.
+    attachments: []

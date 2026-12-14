@@ -1,0 +1,25 @@
+id: trn-billing-denials-06
+title: Weekly revenue cycle denial review - CO-197 and CO-50 trends
+at: "2026-10-28T13:30:00-07:00"
+acl: [billing, prior-auth, admin]
+defects: []
+speakers:
+  - Devon Price (Billing Specialist)
+  - Carlos Mendez (Prior Auth Coordinator)
+  - Dr. Elena Kowalski (Medical Director)
+turns:
+  - speaker: Devon Price (Billing Specialist)
+    t: 0
+    text: "Thanks for joining our Wednesday denial review. This week we pulled 19 new denials on the 835 ERA—most are CO-197 missing precert and CO-50 medical necessity on lumbar MRIs."
+  - speaker: Carlos Mendez (Prior Auth Coordinator)
+    t: 14
+    text: "Yeah, six of those CO-50s are Cascadia Health rejecting 4-week PT packets because of their August 6-week rule. We need to fix our internal MRI SOP so clinicians stop ordering at week four."
+  - speaker: Devon Price (Billing Specialist)
+    t: 28
+    text: "Agreed. Remember our 2026 policy gives us 30 calendar days from denial date to resubmit—not 60 like last year. And for three non-covered vitamin D screening denials, I'm drafting written cost estimate letters before we bill the patients."
+  - speaker: Dr. Elena Kowalski (Medical Director)
+    t: 46
+    text: "Good catch on the cost estimate letters. Also, let's make sure the PacificCare audit settlement memo is locked down to billing and admin—Hannah flagged that someone uploaded it to the general staff wiki."
+  - speaker: Devon Price (Billing Specialist)
+    t: 61
+    text: "Action item for me: move that memo to the restricted billing space and double-check all Medicare ABN modifier GA claims before Friday's 5-business-day submission deadline."

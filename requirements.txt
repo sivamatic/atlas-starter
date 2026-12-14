@@ -7,3 +7,8 @@ pyyaml>=6,<7   # the deploy tests read the Kubernetes and compose files
 psycopg[binary]>=3.2,<4; platform_machine != "ARM64"
 # Windows on ARM has no psycopg-binary wheel; pure psycopg needs libpq only for the Postgres path
 psycopg>=3.2,<4; platform_machine == "ARM64"
+# estate engine (tools/estate.py): renders the practice data estates
+Pillow>=10.1,<14
+openpyxl>=3.1,<4
+pypdf>=4,<8
+fpdf2>=2.7.8,<3

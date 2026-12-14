@@ -1,0 +1,80 @@
+id: rpq-form
+acl: advisors-all
+defects: []
+template:
+  title: CORVANE BANK — RISK PROFILE QUESTIONNAIRE (RPQ-2026, VALID 24 MONTHS)
+  fields:
+  - RPQ Reference
+  - Customer ID
+  - Client Name
+  - Investment Horizon
+  - Capacity for Loss
+  - Prior Experience
+  - Assigned Risk Profile
+  - Vulnerable Flag
+  - Advisor ID
+  - Completed Date
+quirks:
+  rotation: 2.0
+  handwriting: true
+instances:
+- RPQ Reference: RPQ-2026-301
+  Customer ID: CUST-00511
+  Client Name: Daniel Tan
+  Investment Horizon: 3-5 years
+  Capacity for Loss: Moderate (<=10% drawdown)
+  Prior Experience: Bonds & UCITS Funds
+  Assigned Risk Profile: Balanced
+  Vulnerable Flag: 'No'
+  Advisor ID: kenji
+  Completed Date: '2026-10-23'
+- RPQ Reference: RPQ-2026-302
+  Customer ID: CUST-00277
+  Client Name: Pauline Girard
+  Investment Horizon: 1-2 years (flat deposit)
+  Capacity for Loss: Low (capital preservation)
+  Prior Experience: Cash deposits only
+  Assigned Risk Profile: Conservative
+  Vulnerable Flag: 'No'
+  Advisor ID: elena
+  Completed Date: '2026-10-29'
+- RPQ Reference: RPQ-2026-303
+  Customer ID: CUST-00018
+  Client Name: Claire Beaumont-Vasseur
+  Investment Horizon: 7+ years
+  Capacity for Loss: High (liquid net worth >4M)
+  Prior Experience: Equities, Bonds, DPM
+  Assigned Risk Profile: Balanced
+  Vulnerable Flag: 'No'
+  Advisor ID: ruth
+  Completed Date: '2026-10-16'
+- RPQ Reference: RPQ-2026-304
+  Customer ID: CUST-00182
+  Client Name: Marguerite Laurent
+  Investment Horizon: Paused — Bereavement
+  Capacity for Loss: To be reviewed at 2nd meeting
+  Prior Experience: Savings accounts
+  Assigned Risk Profile: Unassessed (Paused)
+  Vulnerable Flag: YES (Bereavement)
+  Advisor ID: elena
+  Completed Date: '2026-10-22'
+- RPQ Reference: RPQ-2026-305
+  Customer ID: CUST-00548
+  Client Name: Mei-Ling Chua
+  Investment Horizon: 5-10 years
+  Capacity for Loss: Moderate-High
+  Prior Experience: ETFs, REITs, Bond Funds
+  Assigned Risk Profile: Growth
+  Vulnerable Flag: 'No'
+  Advisor ID: kenji
+  Completed Date: '2026-10-15'
+- RPQ Reference: RPQ-2026-306
+  Customer ID: CUST-00041
+  Client Name: Astrid Lindholm-Berg
+  Investment Horizon: 10+ years
+  Capacity for Loss: High
+  Prior Experience: DPM, Structured Notes, Equities
+  Assigned Risk Profile: Growth
+  Vulnerable Flag: 'No'
+  Advisor ID: ruth
+  Completed Date: '2026-10-21'

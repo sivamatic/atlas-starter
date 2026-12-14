@@ -1,0 +1,30 @@
+title: 'Recorded Call: Client Complaint Intake — SWIFT Wire Fee Discrepancy'
+at: '2026-10-27T11:30:00Z'
+acl: advisors-all
+speakers:
+- Elena Marsh (Advisor)
+- Victor Moreau (Client, CUST-00219)
+defects: []
+turns:
+- speaker: Elena Marsh (Advisor)
+  t: 0
+  text: Corvane Bank Retail Advisory, Elena speaking, recorded line — how can I help?
+- speaker: Victor Moreau (Client, CUST-00219)
+  t: 8
+  text: I'm furious! I sent an online SWIFT wire to Toronto yesterday and you charged me 25 euros. Someone
+    on your desk told me last month it was 15 euros!
+- speaker: Elena Marsh (Advisor)
+  t: 21
+  text: I apologise for the confusion, Mr Moreau. Our authoritative FX & Transfers schedule since August
+    is 25 EUR for online outbound SWIFT wires — it looks like an outdated quick-reference FAQ still showed
+    15 EUR.
+- speaker: Victor Moreau (Client, CUST-00219)
+  t: 38
+  text: That's not my problem! I want my 10 euros back.
+- speaker: Elena Marsh (Advisor)
+  t: 44
+  text: I completely understand. I am logging your formal complaint in our complaints register today.
+    You will receive a written acknowledgement with your CMP reference within 2 business days, and a final
+    written response within 8 weeks — though for a 10 EUR fee dispute Client Care usually resolves it
+    within a few days.
+id: call-05-complaint-intake-wire-fee

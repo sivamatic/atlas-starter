@@ -1,0 +1,16 @@
+id: email-doc-age-refresh-4102
+kind: email
+acl:
+- loan-staff
+- underwriting
+subject: HL-26-4102 Document Age Check Before Dec 22 Closing
+defects: []
+messages:
+- from: nina.castell@harborlending.example
+  to:
+  - elena.morales@example.com
+  cc: []
+  at: '2026-12-09T17:40:00Z'
+  attachments: []
+  body: 'Hi Elena, good news: your Nov 15 pay stub and Oct 31 bank statement are both within the 60-day freshness window for
+    your Dec 22 closing. No refresh needed unless closing shifts past Dec 30.'

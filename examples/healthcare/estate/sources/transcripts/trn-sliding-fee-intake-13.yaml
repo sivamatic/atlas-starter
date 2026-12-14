@@ -1,0 +1,24 @@
+id: trn-sliding-fee-intake-13
+title: Financial counselling call - Sliding-Fee Discount Program Band A enrolment
+at: "2026-11-02T11:15:00-08:00"
+acl: [staff, billing]
+defects: []
+speakers:
+  - Devon Price (Billing Specialist)
+  - Linh Nguyen (Patient - synthetic)
+turns:
+  - speaker: Devon Price (Billing Specialist)
+    t: 0
+    text: "Larchmere Community Clinic billing and financial assistance, Devon speaking. Before we discuss your account, could you verify your full name and date of birth?"
+  - speaker: Linh Nguyen (Patient - synthetic)
+    t: 10
+    text: "Yes, Linh Nguyen, born April 22, 1988. I don't have insurance right now and I'm worried about paying for my thyroid check and lab work."
+  - speaker: Devon Price (Billing Specialist)
+    t: 22
+    text: "Thank you, Ms. Nguyen—first, nobody is turned away at Larchmere for inability to pay. Based on your household income below 100% of the 2026 Federal Poverty Level, you qualify for Band A of our Sliding-Fee Discount Program."
+  - speaker: Linh Nguyen (Patient - synthetic)
+    t: 38
+    text: "What does Band A cost? And I don't have my pay stubs with me today."
+  - speaker: Devon Price (Billing Specialist)
+    t: 45
+    text: "Band A is a $20 nominal visit fee, and lab work is 100% covered under that nominal fee—plus Tier 1 generic prescriptions like levothyroxine are $4 at our 340B partner Evergreen Community Pharmacy. You can sign a provisional self-attestation today and bring income documents within 30 days."

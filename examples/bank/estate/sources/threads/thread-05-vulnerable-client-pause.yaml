@@ -1,0 +1,24 @@
+kind: email
+subject: Vulnerable client pause logged — CUST-00182 (Bereavement)
+acl: advisors-eu
+defects: []
+messages:
+- from: elena.marsh@corvane.example
+  to:
+  - eu-desk-head@corvane.example
+  cc:
+  - client-care@corvane.example
+  at: '2026-10-22T15:10:00Z'
+  attachments: []
+  body: Flagging that I paused a 95,000 EUR fund switch request for CUST-00182 today. Client lost her
+    husband last month and seemed overwhelmed during the meeting. Set vulnerable_flag=1, offered a second
+    meeting next Tuesday with her daughter, and sent a plain-English summary. Zero trades executed.
+- from: eu-desk-head@corvane.example
+  to:
+  - elena.marsh@corvane.example
+  cc:
+  - client-care@corvane.example
+  at: '2026-10-22T15:45:00Z'
+  attachments: []
+  body: Textbook handling, Elena. Confirmed `vulnerable_paused=1` is recorded in advice_records.
+id: thread-05-vulnerable-client-pause

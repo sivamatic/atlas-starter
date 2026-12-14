@@ -1,0 +1,21 @@
+id: call-priya-vpn
+acl: "it-staff, service-desk"
+title: "Service desk call: Priya Nair VPN drops"
+at: "2026-10-27T13:50:00Z"
+speakers: [Luis Ortega, Priya Nair]
+defects: []
+turns:
+  - {speaker: Luis Ortega, t: 0, text: "Service desk, Luis. You are on a recorded line."}
+  - {speaker: Priya Nair, t: 9, text: "Priya Nair, field sales, Austin. VPN drops every few minutes. I have a customer at three."}
+  - {speaker: Luis Ortega, t: 20, text: "Asset tag?"}
+  - {speaker: Priya Nair, t: 27, text: "LT-2041. I restarted once. It still drops. The client shows a code, E R R tun, I can read it."}
+  - {speaker: Luis Ortega, t: 37, text: "ERR_TUN_0x52. That is the EU-West incident, INC-2041. Not your password."}
+  - {speaker: Priya Nair, t: 46, text: "Do I reinstall? Someone sent me a page about version 5.4."}
+  - {speaker: Luis Ortega, t: 55, text: "Do not install 5.4. You want 6.2 or later. You are likely already on it."}
+  - {speaker: Priya Nair, t: 64, text: "About says 6.2.1."}
+  - {speaker: Luis Ortega, t: 73, text: "Good. Open GlobalConnect, Settings, Gateway, US-East. Disconnect and connect again."}
+  - {speaker: Priya Nair, t: 83, text: "US-East. Not Automatic."}
+  - {speaker: Luis Ortega, t: 93, text: "Not Automatic, until the status page says the incident is closed. Then switch back."}
+  - {speaker: Priya Nair, t: 103, text: "If it drops on US-East I call you?"}
+  - {speaker: Luis Ortega, t: 114, text: "Yes, with the time it dropped. I am opening INC-2188 linked to the parent. I will not ask for your password."}
+  - {speaker: Priya Nair, t: 124, text: "Understood. Trying US-East now."}

@@ -1,0 +1,15 @@
+id: thr-chat-clinical-huddle-03
+kind: chat
+channel: "#clinical-huddle"
+acl: [clinical, pharmacy]
+defects: []
+messages:
+  - from: priya_nair
+    at: "2026-10-30T09:10:00-07:00"
+    body: "High-alert safety reminder: oral methotrexate for rheumatoid arthritis is WEEKLY dosing only (`sop-high-alert-medications`). Never approve daily refill overrides."
+  - from: okoye
+    at: "2026-10-30T09:14:00-07:00"
+    body: "Confirmed — and EHR order composer blocks daily methotrexate by default. Also double-checking levothyroxine in mcg only."
+  - from: lin
+    at: "2026-10-30T09:19:00-07:00"
+    body: "Got it — and we verified two-nurse double-check on all in-clinic insulin and biologic injections."

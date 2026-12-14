@@ -1,0 +1,24 @@
+id: notice-4106
+kind: email
+subject: Draft only | INC-4106 | download an order report
+acl:
+- support
+- incident-managers
+messages:
+- from: support@example.com
+  to:
+  - comms@example.com
+  cc: []
+  at: '2026-12-07T09:23:00Z'
+  body: 'Draft: Customers in west may have difficulty when they download an order report. We are investigating. Please review
+    the scope before publication.'
+  attachments: []
+- from: comms@example.com
+  to:
+  - support@example.com
+  cc: []
+  at: '2026-12-07T09:26:00Z'
+  body: Approved wording only. Do not promise restoration or name a provider. The next update is due 30 minutes after publication;
+    this email does not publish it.
+  attachments: []
+defects: []

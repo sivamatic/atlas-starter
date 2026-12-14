@@ -1,0 +1,14 @@
+id: garbled-handoff
+kind: chat
+channel: oncall
+acl:
+- oncall
+messages:
+- from: ana
+  to: []
+  cc: []
+  at: '2026-06-01T00:04:00Z'
+  body: The export says recovery â€“ pending; the approved timeline says recovery – pending. Do not mark the incident recovered.
+  attachments: []
+defects:
+- D-035

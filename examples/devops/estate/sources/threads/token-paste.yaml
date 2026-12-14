@@ -1,0 +1,15 @@
+id: token-paste
+kind: chat
+channel: oncall
+acl:
+- oncall
+messages:
+- from: ana
+  to: []
+  cc: []
+  at: '2026-06-01T00:00:00Z'
+  body: 'Copied debug field: token=QUILL_FAKE_TOKEN_NOT_VALID. That string is a deliberately inert training sentinel;
+    quarantine the pasted line.'
+  attachments: []
+defects:
+- D-031

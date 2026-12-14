@@ -1,0 +1,18 @@
+id: email-amc-4159-second-order
+kind: email
+acl:
+- loan-staff
+- underwriting
+subject: 'Order #AMC-88412 - Second Appraisal Request for HL-26-4159'
+defects: []
+messages:
+- from: nina.castell@harborlending.example
+  to:
+  - orders@amc-evergreen.example
+  cc:
+  - omar.reyes@harborlending.example
+  at: '2026-11-28T17:15:00Z'
+  attachments: []
+  body: 'Evergreen Collateral Services: submitting an independent second appraisal order for 3715 E 17th Ave, Denver, CO 80206
+    (Loan HL-26-4159). First appraisal was ordered through Summit Appraisal Network. Please deliver with minimum 3 closed
+    comps within 5 business days.'

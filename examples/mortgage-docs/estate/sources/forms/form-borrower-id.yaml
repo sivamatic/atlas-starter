@@ -1,0 +1,74 @@
+id: form-borrower-id
+template:
+  title: STATE DRIVER LICENSE / IDENTIFICATION CARD (SYNTHETIC)
+  fields:
+  - Loan ID
+  - Full Name
+  - ID Number
+  - Date of Birth
+  - Address
+  - Issue Date
+  - Expiration Date
+  - State
+quirks:
+  rotation: 90
+  low_contrast: true
+  skew: 4
+  stamp: VERIFIED COPY
+defects:
+- D-016
+- D-033
+instances:
+- Loan ID: HL-26-4102
+  Full Name: Elena Morales
+  ID Number: OR-9904102
+  Date of Birth: '1989-07-14'
+  Address: 2841 NE Alberta St, Portland, OR 97211
+  Issue Date: '2023-06-10'
+  Expiration Date: '2031-07-14'
+  State: OR
+  _quirks:
+    rotation: 90
+    low_contrast: true
+- Loan ID: HL-26-4118
+  Full Name: Marcus Vance
+  ID Number: WA-9904118
+  Date of Birth: '1984-02-22'
+  Address: 914 Queen Anne Ave N, Seattle, WA 98109
+  Issue Date: '2022-03-01'
+  Expiration Date: '2028-02-22'
+  State: WA
+  _quirks:
+    rotation: 3
+    low_contrast: true
+- Loan ID: HL-26-4135
+  Full Name: Priya Subramanian
+  ID Number: WA-9904135
+  Date of Birth: '1986-11-03'
+  Address: 1420 108th Ave NE, Bellevue, WA 98004
+  Issue Date: '2024-01-15'
+  Expiration Date: '2030-11-03'
+  State: WA
+  _quirks:
+    skew: 5
+- Loan ID: HL-26-4159
+  Full Name: David Okafor
+  ID Number: CO-9904159
+  Date of Birth: '1987-09-19'
+  Address: 3715 E 17th Ave, Denver, CO 80206
+  Issue Date: '2023-08-20'
+  Expiration Date: '2028-09-19'
+  State: CO
+  _quirks:
+    low_contrast: true
+- Loan ID: HL-26-4174
+  Full Name: Kenneth Park
+  ID Number: ID-9904174
+  Date of Birth: '1991-04-08'
+  Address: 1108 W Boise Ave, Boise, ID 83706
+  Issue Date: '2024-04-10'
+  Expiration Date: '2032-04-08'
+  State: ID
+  _quirks:
+    rotation: -5
+    crease: true

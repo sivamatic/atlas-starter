@@ -1,0 +1,33 @@
+id: email-4135-borrower-orphan
+kind: email
+acl:
+- loan-staff
+- underwriting
+subject: HL-26-4135 November Bank Statement - Page 3 Attached
+defects:
+- D-031
+messages:
+- from: priya.subramanian@example.com
+  to:
+  - nina.castell@harborlending.example
+  cc: []
+  at: '2026-12-01T19:40:00Z'
+  attachments: []
+  body: Hi Nina, here is the missing page 3 of 4 from my November Pacific Northwest Bank statement as requested. Please confirm
+    you can read it!
+- from: nina.castell@harborlending.example
+  to:
+  - priya.subramanian@example.com
+  cc: []
+  at: '2026-12-01T20:15:00Z'
+  attachments: []
+  body: 'Hi Priya, it looks like the PDF attachment didn''t come through on your email. Could you upload all 4 pages as one
+    complete PDF to the portal? We also need a Letter of Explanation and paper trail for any deposit over $5,167.
+
+
+    --
+
+    Nina Castell | Senior Loan Processor | Harbor Lending NMLS #000001
+
+    CONFIDENTIALITY NOTICE: This email and any attachments are confidential and intended solely for the addressee. Unauthorized
+    review, use, disclosure, or distribution is prohibited.'

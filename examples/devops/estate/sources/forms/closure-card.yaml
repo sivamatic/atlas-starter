@@ -1,0 +1,49 @@
+id: closure-card
+acl:
+- incident-managers
+template:
+  title: Closure Card
+  fields:
+  - Incident
+  - Service
+  - Impact minutes
+  - Evidence
+instances:
+- Incident: INC-4100
+  Service: checkout-api
+  Impact minutes: '18'
+  Evidence: independent check
+- Incident: INC-4101
+  Service: search-gateway
+  Impact minutes: '20'
+  Evidence: independent check
+- Incident: INC-4102
+  Service: orders-db
+  Impact minutes: '22'
+  Evidence: independent check
+- Incident: INC-4103
+  Service: payment-gateway
+  Impact minutes: '24'
+  Evidence: independent check
+- Incident: INC-4104
+  Service: login-service
+  Impact minutes: '26'
+  Evidence: independent check
+- Incident: INC-4105
+  Service: token-service
+  Impact minutes: '28'
+  Evidence: independent check
+- Incident: INC-4106
+  Service: report-worker
+  Impact minutes: '30'
+  Evidence: independent check
+- Incident: INC-4107
+  Service: status-publisher
+  Impact minutes: '32'
+  Evidence: independent check
+quirks:
+  rotation: -1
+  low-contrast: true
+  handwriting: true
+defects:
+- D-047

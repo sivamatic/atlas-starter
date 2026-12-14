@@ -26,7 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LAB_PROXY = "https://ai4e.phenome.app/api/lab/v1"
 REQUIRED = {"fastapi": "fastapi", "uvicorn": "uvicorn", "pydantic": "pydantic", "httpx": "httpx", "pytest": "pytest",
-            "yaml": "pyyaml"}   # import name: pip name
+            "yaml": "pyyaml",
+            # live week 2: the estate engine (tools/estate.py) and ingest (atlas/ingest) read and write these formats
+            "pypdf": "pypdf", "openpyxl": "openpyxl", "PIL": "Pillow", "fpdf": "fpdf2"}   # import name: pip name
 # The same User-Agent Atlas sends (atlas/adapter.py), so this check sees what Atlas would see.
 try:
     sys.path.insert(0, str(ROOT))
@@ -87,6 +89,19 @@ def psycopg_impl():
         return psycopg.pq.__impl__, ""
     except ImportError as e:
         return None, str(e)
+
+
+def check_ocr(d):
+    """Optional. Ingest reads scans with --ocr replay by default (the estate's own transcripts), so no OCR engine
+    is needed. --ocr tesseract (a stretch) needs the tesseract program on PATH."""
+    if shutil.which("tesseract"):
+        try:
+            importlib.import_module("pytesseract")
+            d.add("ocr", "ok", "tesseract found", "python -m atlas.ingest core --ocr tesseract works")
+        except Exception:
+            d.add("ocr", "info", "tesseract found, pytesseract missing", "for the stretch: python -m pip install pytesseract")
+    else:
+        d.add("ocr", "info", "no tesseract", "optional: ingest uses --ocr replay by default; tesseract is a stretch")
 
 
 def check_psycopg(d):
@@ -232,6 +247,7 @@ def main(argv=None) -> int:
     d = Doctor()
     check_python(d)
     check_deps(d)
+    check_ocr(d)
     check_psycopg(d)
     check_docker(d)
     check_postgres(d, a.offline)

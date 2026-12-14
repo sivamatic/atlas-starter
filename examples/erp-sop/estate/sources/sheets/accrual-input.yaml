@@ -1,0 +1,236 @@
+id: accrual-input
+file: accrual-input.xlsx
+acl:
+- finance
+sheets:
+- name: Received not invoiced
+  header_rows:
+  - - November close | Received not invoiced | working copy
+    - ''
+    - ''
+    - ''
+    - ''
+  columns: &id001
+  - PO
+  - Receipt
+  - Currency
+  - Estimate minor
+  - Owner
+  rows:
+  - - NW-PO-00001
+    - GR-00001-1
+    - USD
+    - 15200
+    - buyer estimate
+  - - NW-PO-00002
+    - GR-00002-1
+    - EUR
+    - 36842
+    - buyer estimate
+  - - NW-PO-00003
+    - GR-00003-1
+    - GBP
+    - 67122
+    - buyer estimate
+  - - NW-PO-00004
+    - GR-00004-1
+    - CAD
+    - 106040
+    - buyer estimate
+  - - NW-PO-00005
+    - GR-00005-1
+    - USD
+    - 153596
+    - buyer estimate
+  - - NW-PO-00006
+    - GR-00006-1
+    - EUR
+    - 209790
+    - buyer estimate
+  - - NW-PO-00007
+    - GR-00007-1
+    - GBP
+    - pending review
+    - buyer estimate
+  - - NW-PO-00008
+    - GR-00008-1
+    - CAD
+    - 348092
+    - buyer estimate
+  - - NW-PO-00009
+    - GR-00009-1
+    - EUR
+    - 449550
+    - buyer estimate
+  - - NW-PO-00010
+    - GR-00010-1
+    - GBP
+    - 520946
+    - buyer estimate
+  - - NW-PO-00011
+    - GR-00011-1
+    - CAD
+    - 620330
+    - buyer estimate
+  - - NW-PO-00012
+    - GR-00012-1
+    - USD
+    - 728352
+    - buyer estimate
+  - - NW-PO-00013
+    - GR-00013-1
+    - EUR
+    - 845012
+    - buyer estimate
+  - - NW-PO-00014
+    - GR-00014-1
+    - GBP
+    - pending review
+    - buyer estimate
+  - - NW-PO-00015
+    - GR-00015-1
+    - CAD
+    - 84942
+    - buyer estimate
+  - - NW-PO-00016
+    - GR-00016-1
+    - USD
+    - 160880
+    - buyer estimate
+  - - NW-PO-00017
+    - GR-00017-1
+    - GBP
+    - 245456
+    - buyer estimate
+  - - NW-PO-00018
+    - GR-00018-1
+    - CAD
+    - 338670
+    - buyer estimate
+  - - NW-PO-00019
+    - GR-00019-1
+    - USD
+    - 440522
+    - buyer estimate
+  - - NW-PO-00020
+    - GR-00020-1
+    - EUR
+    - 551012
+    - buyer estimate
+  - - NW-PO-00021
+    - GR-00021-1
+    - GBP
+    - pending review
+    - buyer estimate
+  - - NW-PO-00022
+    - GR-00022-1
+    - CAD
+    - 797906
+    - buyer estimate
+  - - NW-PO-00023
+    - GR-00023-1
+    - USD
+    - 934310
+    - buyer estimate
+  - - NW-PO-00024
+    - GR-00024-1
+    - EUR
+    - 1079352
+    - buyer estimate
+  - - NW-PO-00025
+    - GR-00025-1
+    - CAD
+    - 1233032
+    - buyer estimate
+  - - NW-PO-00026
+    - GR-00026-1
+    - USD
+    - 1395350
+    - buyer estimate
+  - - NW-PO-00027
+    - GR-00027-1
+    - EUR
+    - 1566306
+    - buyer estimate
+  - - NW-PO-00028
+    - GR-00028-1
+    - GBP
+    - pending review
+    - buyer estimate
+  - - NW-PO-00029
+    - GR-00029-1
+    - CAD
+    - 1934132
+    - buyer estimate
+  - - NW-PO-00030
+    - GR-00030-1
+    - USD
+    - 112158
+    - buyer estimate
+  - - NW-PO-00031
+    - GR-00031-1
+    - EUR
+    - 251030
+    - buyer estimate
+  - - NW-PO-00032
+    - GR-00032-1
+    - GBP
+    - 398540
+    - buyer estimate
+  - - NW-PO-00033
+    - GR-00033-1
+    - USD
+    - 579636
+    - buyer estimate
+  - - NW-PO-00034
+    - GR-00034-1
+    - EUR
+    - 719474
+    - buyer estimate
+  - - NW-PO-00035
+    - GR-00035-1
+    - GBP
+    - pending review
+    - buyer estimate
+  - - NW-PO-00036
+    - GR-00036-1
+    - CAD
+    - 1074960
+    - buyer estimate
+  - - NW-PO-00037
+    - GR-00037-1
+    - USD
+    - 1265660
+    - buyer estimate
+  - - NW-PO-00038
+    - GR-00038-1
+    - EUR
+    - 1464998
+    - buyer estimate
+  - - NW-PO-00039
+    - GR-00039-1
+    - GBP
+    - 1672974
+    - buyer estimate
+  hidden: false
+- name: October assumptions
+  header_rows:
+  - - November close | October assumptions | working copy
+    - ''
+    - ''
+    - ''
+    - ''
+  columns: *id001
+  rows:
+  - - October worksheet
+    - historical estimate only
+    - USD
+    - 7400
+    - prior close
+  hidden: true
+messy:
+- free-text-in-numeric-column
+- hidden-sheet
+defects:
+- D-033
+- D-034

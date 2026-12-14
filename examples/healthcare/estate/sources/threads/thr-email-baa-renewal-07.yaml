@@ -1,0 +1,23 @@
+id: thr-email-baa-renewal-07
+kind: email
+subject: "NorthSound Diagnostics Lab BAA amendment archived"
+acl: [privacy, admin]
+defects: []
+messages:
+  - from: hannah@larchmere.example
+    to: [elena@larchmere.example, samir@larchmere.example]
+    cc: []
+    at: "2026-04-02T15:10:00-07:00"
+    attachments: [scan-signed-baa-labcorp-example]
+    body: |
+      Elena and Samir,
+      The signed First Amendment to our Business Associate Agreement with NorthSound Diagnostics Lab (`BAA-2026-NSL-01`) is now archived in the Privacy Vault. Key highlights: TLS 1.3 for HL7 feeds, AES-256 backups, 6-year audit logs, and a strict 5-business-day breach notification SLA.
+      Hannah
+  - from: samir@larchmere.example
+    to: [hannah@larchmere.example]
+    cc: [elena@larchmere.example]
+    at: "2026-04-02T15:44:00-07:00"
+    attachments: []
+    body: |
+      Confirmed — our HL7 v2.5.1 listener on `ehr.larchmere.example` enforces TLS 1.3 mutual auth with NorthSound.
+      Samir

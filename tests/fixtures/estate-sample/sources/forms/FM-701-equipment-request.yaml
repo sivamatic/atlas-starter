@@ -1,0 +1,35 @@
+id: FM-701
+template:
+  title: Equipment request
+  code: EQ-7
+  revision: 09/2024
+  fields:
+    - {name: employee_id, label: Employee ID}
+    - {name: name, label: Full name}
+    - {name: cost_centre, label: Cost centre}
+    - {name: date, label: Date}
+    - {name: items, label: Items requested, type: table, columns: [Item, Qty, Reason]}
+    - {name: urgent, label: Urgent, type: checkbox}
+    - {name: notes, label: Notes, type: multiline}
+    - {name: manager_signature, label: Manager signature, type: signature}
+quirks: [handwriting, {skew: 1.2}]
+defects: [D-011]
+instances:
+  - employee_id: "204417"
+    name: Priya Nair
+    cost_centre: "6030"
+    date: 2026-03-02
+    items: [[Headset, 1, VPN calls drop audio], [USB-C dock, 1, new desk]]
+    urgent: false
+    notes: Customer demos every week. Call me on 415-555-0142 if anything is missing.
+    manager_signature: yes
+    _quirks: {stamp: "RECEIVED 03 MAR 2026"}
+  - employee_id: "209982"
+    name: Marcus Lee
+    cost_centre: "5120"
+    date: 2026-03-04
+    items: [[Laptop, 1, current one is 5 years old]]
+    urgent: true
+    notes: Payroll close on the 10th - need it before then.
+    manager_signature: ""
+    _quirks: {rotation: 90}

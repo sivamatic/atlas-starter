@@ -1,0 +1,24 @@
+id: transcript-07-qc-november-readout
+title: Monthly Post-Closing QC Readout - November 2026 Sample
+acl:
+- qc-audit
+at: '2026-12-08T18:00:00Z'
+speakers:
+- Iris Holm
+- Devon Cho
+defects: []
+turns:
+- speaker: Iris Holm
+  t: 0
+  text: Devon, quick readout on the November post-closing QC audit. We audited 19 closed loans — 14 from the random 10% sample
+    plus all 5 manual-override files.
+- speaker: Devon Cho
+  t: 14
+  text: How did the override files look?
+- speaker: Iris Holm
+  t: 18
+  text: Four were clean with full audit trails. One — HL-26-4223 Samantha Cho — is a Critical finding because the pay stub
+    gross pay override ($4,615.38) was approved in email without logging confirmed_by or source_page in HarborLOS.
+- speaker: Devon Cho
+  t: 36
+  text: Understood. We'll remediate HL-26-4223 within 5 business days and ship the hard UI validation before December close.

@@ -1,0 +1,37 @@
+id: close-room
+kind: chat
+channel: finance-close
+subject: 'Close room: lock timing'
+acl:
+- finance
+messages:
+- from: Raj Menon
+  to:
+  - Olga Brandt
+  cc: []
+  at: '2026-11-08T09:12:00Z'
+  body: Can we release at 6? The cutoff email doesn't name the zone.
+  attachments: []
+- from: Olga Brandt
+  to:
+  - Raj Menon
+  cc: []
+  at: '2026-11-08T10:12:00Z'
+  body: Six where? River Assembly and North Depot do not share the same shift calendar.
+  attachments: []
+- from: Raj Menon
+  to:
+  - Olga Brandt
+  cc: []
+  at: '2026-11-08T11:12:00Z'
+  body: Control owner will send the working day and plant-local timestamp together.
+  attachments: []
+- from: Olga Brandt
+  to:
+  - Raj Menon
+  cc: []
+  at: '2026-11-08T12:12:00Z'
+  body: Do not infer an unlock from chat. Keep the lock record with the calendar.
+  attachments: []
+defects:
+- D-030

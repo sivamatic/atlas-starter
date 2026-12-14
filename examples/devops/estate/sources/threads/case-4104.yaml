@@ -1,0 +1,32 @@
+id: case-4104
+kind: email
+subject: 'Cloud relay case CR-724: east observation window'
+acl:
+- engineering
+messages:
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-05T09:12:00Z'
+  body: During INC-4104 customers in east could not reliably sign in. Please compare your interval with our UTC window; do
+    not send tenant payloads.
+  attachments: []
+- from: cloud-care@example.com
+  to:
+  - vendor-desk@example.com
+  cc: []
+  at: '2026-12-05T09:25:00Z'
+  body: We are checking the upstream edge, not the application. Is session creation errors from a customer operation or a
+    transport probe?
+  attachments: []
+- from: vendor-desk@example.com
+  to:
+  - cloud-care@example.com
+  cc: []
+  at: '2026-12-05T10:12:00Z'
+  body: Confirmed in the customer path. Returning sessions masked the failure in the regional cold path. The deployment under
+    review was DEP-6104. The attached release identifies the affected ring.
+  attachments:
+  - release-login-service
+defects: []

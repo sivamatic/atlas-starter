@@ -1,0 +1,15 @@
+id: thr-chat-prior-auth-ops-02
+kind: chat
+channel: "#prior-auth-ops"
+acl: [billing, prior-auth, clinical]
+defects: []
+messages:
+  - from: carlos
+    at: "2026-10-27T11:45:00-07:00"
+    body: "Win of the day: Dr. Okoye overturned PA-2026-0412 (lumbar MRI 72148) on peer-to-peer with Cascadia Medical Director Dr. Cole — reference P2P-88412!"
+  - from: okoye
+    at: "2026-10-27T11:49:00-07:00"
+    body: "Progressive L5 motor weakness met their expedited red-flag bypass. Uploaded the signed exam addendum to the EHR."
+  - from: priya_nair
+    at: "2026-10-27T11:52:00-07:00"
+    body: "Nice! That keeps our P2P overturn rate well above the 60% target."

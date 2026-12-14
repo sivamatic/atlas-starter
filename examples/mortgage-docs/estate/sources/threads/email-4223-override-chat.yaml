@@ -1,0 +1,27 @@
+id: email-4223-override-chat
+kind: email
+acl:
+- loan-staff
+- underwriting
+- qc-audit
+subject: HL-26-4223 Samantha Cho - Paystub Gross Pay Confirmation
+defects:
+- D-048
+messages:
+- from: nina@harborlending.example
+  to:
+  - omar.reyes@harborlending.example
+  cc: []
+  at: '2026-11-05T19:00:00Z'
+  attachments:
+  - loan-4223-paystub-oct
+  body: Omar, OCR gave 0.79 confidence on Samantha Cho's Oct pay stub gross pay. I zoomed in and it is $4,615.38. Overriding
+    it now so we make closing.
+- from: omar.reyes@harborlending.example
+  to:
+  - nina@harborlending.example
+  cc: []
+  at: '2026-11-05T19:14:00Z'
+  attachments: []
+  body: 'Looks right, go ahead. (Note: neither user logged confirmed_by or source_page in HarborLOS, creating Critical QC
+    finding D-048.)'

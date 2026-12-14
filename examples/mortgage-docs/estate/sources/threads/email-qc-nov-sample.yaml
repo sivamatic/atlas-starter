@@ -1,0 +1,16 @@
+id: email-qc-nov-sample
+kind: email
+acl:
+- qc-audit
+subject: November 2026 Post-Closing QC Audit Sample Selection
+defects: []
+messages:
+- from: iris.holm@harborlending.example
+  to:
+  - devon.cho@harborlending.example
+  cc: []
+  at: '2026-12-02T17:00:00Z'
+  attachments:
+  - qc-audit-manual-v2-0
+  body: 'Devon, we pulled the November post-closing QC sample: 14 random closed loans (10% of 138 closings) plus 5 mandatory
+    manual-override loans including HL-26-4223 (Samantha Cho). Findings report due to Loan Ops Lead within 30 days (by 2026-12-31).'

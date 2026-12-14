@@ -1,0 +1,36 @@
+id: inspection
+kind: chat
+channel: dock-handoff
+subject: Blocked material is physically in the receiving aisle
+acl:
+- warehouse
+messages:
+- from: Tom Achebe
+  to:
+  - Dock clerk
+  cc: []
+  at: '2026-11-13T09:12:00Z'
+  body: We moved the damaged carton to a marked cage. The delivery note still shows its original bin.
+  attachments: []
+- from: Dock clerk
+  to:
+  - Tom Achebe
+  cc: []
+  at: '2026-11-13T10:12:00Z'
+  body: Please keep QA-HOLD on the ERP receipt and attach the photos. Do not mark the goods available.
+  attachments: []
+- from: Tom Achebe
+  to:
+  - Dock clerk
+  cc: []
+  at: '2026-11-13T11:12:00Z'
+  body: Quality will inspect within 2 working days. The rest of the delivery can retain its own disposition.
+  attachments: []
+- from: Dock clerk
+  to:
+  - Tom Achebe
+  cc: []
+  at: '2026-11-13T12:12:00Z'
+  body: Shift handoff now lists both physical and system locations.
+  attachments: []
+defects: []

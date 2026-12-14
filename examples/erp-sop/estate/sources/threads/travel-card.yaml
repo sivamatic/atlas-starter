@@ -1,0 +1,36 @@
+id: travel-card
+kind: chat
+channel: travel-help
+subject: Repeated card authorization on folio
+acl:
+- erp-users
+messages:
+- from: Trip owner
+  to:
+  - Expense desk
+  cc: []
+  at: '2026-11-25T09:12:00Z'
+  body: The hotel shows a hold and a final charge. Is the hold claimable?
+  attachments: []
+- from: Expense desk
+  to:
+  - Trip owner
+  cc: []
+  at: '2026-11-25T10:12:00Z'
+  body: An authorization is not an expense. Request the itemized final folio.
+  attachments: []
+- from: Trip owner
+  to:
+  - Expense desk
+  cc: []
+  at: '2026-11-25T11:12:00Z'
+  body: The trip owner has the original transaction and proof of check-out.
+  attachments: []
+- from: Expense desk
+  to:
+  - Trip owner
+  cc: []
+  at: '2026-11-25T12:12:00Z'
+  body: Submit only the supported charge, with the business purpose.
+  attachments: []
+defects: []

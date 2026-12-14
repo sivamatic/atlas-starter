@@ -1,0 +1,53 @@
+name: core
+company: Meridian Systems
+domain: it-helpdesk
+story: |
+  Meridian Systems is a fictional product company with offices in Austin, Dublin, London, Frankfurt and Singapore.
+  On 27 October 2026 the EU-West GlobalConnect gateway started dropping VPN sessions every few minutes (INC-2041) after firmware 6.2.14 landed on vpn-euw-02.
+  The published workaround is Settings, Gateway, US-East. US-East is not affected. Do not roll back firmware without the network lead.
+  This estate is the corpus Atlas ingests: tidy articles beside stale policies, scans, chats, a ticket database and gateway logs.
+  The five people in data/users.json keep those exact names, roles and groups. Sam Reyes is a contractor with no groups.
+seed: 2041
+as_of: "2026-10-28"
+default_acl: {email: it-staff, chat: it-staff, records: it-staff}   # generated items with no acl of their own
+acl_groups:
+  - all-staff
+  - finance
+  - it-staff
+  - hr
+  - it-network
+  - it-endpoint
+  - it-identity
+  - service-desk
+  - managers
+  - security
+  - exec
+personas:
+  - {id: priya, name: Priya Nair, role: Field sales engineer, groups: [all-staff]}
+  - {id: marcus, name: Marcus Lee, role: Accountant, groups: [all-staff, finance]}
+  - {id: jo, name: Jo Alvarez, role: Network engineer, groups: [all-staff, it-staff, it-network]}
+  - {id: dana, name: Dana Okafor, role: HR operations, groups: [all-staff, hr]}
+  - {id: sam, name: Sam Reyes, role: "Contractor, not yet onboarded", groups: []}
+  - {id: chris, name: Chris Okonkwo, role: Network lead, groups: [all-staff, it-staff, it-network, managers]}
+  - {id: luis, name: Luis Ortega, role: Service desk lead, groups: [all-staff, it-staff, service-desk, managers]}
+  - {id: helen, name: Helen Cho, role: IT director, groups: [all-staff, it-staff, managers, exec]}
+  - {id: kenji, name: Kenji Sato, role: Chief information officer, groups: [all-staff, managers, exec]}
+  - {id: ravi, name: Ravi Shah, role: Security lead, groups: [all-staff, it-staff, security, managers]}
+  - {id: aisha, name: Aisha Rahman, role: Endpoint engineer, groups: [all-staff, it-staff, it-endpoint]}
+  - {id: tom, name: Tom Brennan, role: Identity admin, groups: [all-staff, it-staff, it-identity]}
+targets:
+  docs: 72
+  authored_threads: 26
+  generated_emails: 160
+  chat_messages: 316
+  transcripts: 12
+  scanned_pages: 18
+  form_instances: 26
+  workbooks: 6
+  db_rows_min: 5000
+  db_rows_max: 20000
+  tickets_min: 1000
+  tickets_max: 3000
+  log_lines: 12000
+  defects: 44
+  built_mb: "20-50"

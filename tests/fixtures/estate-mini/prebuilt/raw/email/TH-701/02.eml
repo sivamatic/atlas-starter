@@ -1,0 +1,42 @@
+From: Chris Okonkwo <chris.okonkwo@meridian.example>
+To: Jo Alvarez <jo.alvarez@meridian.example>
+Subject: RE: Rollback plan for vpn-euw-02
+Date: Tue, 27 Oct 2026 21:20:00 -0000
+Message-ID: <c2d13a45191c8654.th-701@meridian.example>
+In-Reply-To: <960e0fe0b7da6792.th-701@meridian.example>
+References: <960e0fe0b7da6792.th-701@meridian.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Approved for tonight. Post the session count in the incident channel every 5 minutes for 30 minutes
+after the change. If anything goes wrong call my mobile, 415-555-0187, or mail my backup
+lena.fischer@example.com.
+
+Chris
+
+Sent from my phone
+
+----------------------------------------------------------------------
+CONFIDENTIALITY NOTICE: This e-mail and any attachments are confidential and intended solely for the use of the addressee(s). If you are not the intended recipient, please notify the sender immediately by replying to this message and delete it from your system. Any unauthorised use, disclosure, copying or distribution is strictly prohibited. Meridian Systems accepts no liability for any damage caused by any virus transmitted by this e-mail. Please consider the environment before printing this e-mail.
+----------------------------------------------------------------------
+
+On Tue, Oct 27, 2026 at 9:05 PM, Jo Alvarez <jo.alvarez@meridian.example> wrote:
+> Hi Chris,
+>
+> Firmware 6.2.14 on vpn-euw-02 is still dropping sessions (INC-2041). I would like to roll back to 6.2.11
+> in tonight's window. I will drain the node first and keep the session count under 20 before I start.
+>
+> Can you approve?
+>
+> Jo
+>
+> --
+> Jo Alvarez
+> Network engineer
+> Meridian Systems
+> T: +1 206-555-0142
+>
+> ----------------------------------------------------------------------
+> CONFIDENTIALITY NOTICE: This e-mail and any attachments are confidential and intended solely for the use of the addressee(s). If you are not the intended recipient, please notify the sender immediately by replying to this message and delete it from your system. Any unauthorised use, disclosure, copying or distribution is strictly prohibited. Meridian Systems accepts no liability for any damage caused by any virus transmitted by this e-mail. Please consider the environment before printing this e-mail.
+> ----------------------------------------------------------------------

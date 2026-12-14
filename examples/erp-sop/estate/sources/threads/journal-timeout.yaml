@@ -1,0 +1,36 @@
+id: journal-timeout
+kind: chat
+channel: finance-close
+subject: Posting screen timed out after submit
+acl:
+- finance
+messages:
+- from: Raj Menon
+  to:
+  - Olga Brandt
+  cc: []
+  at: '2026-11-21T09:12:00Z'
+  body: The clerk got a timeout after submitting the journal. Should we paste it into a new batch?
+  attachments: []
+- from: Olga Brandt
+  to:
+  - Raj Menon
+  cc: []
+  at: '2026-11-21T10:12:00Z'
+  body: Search the audit correlation key first. The acknowledgment may be missing even if the entry committed.
+  attachments: []
+- from: Raj Menon
+  to:
+  - Olga Brandt
+  cc: []
+  at: '2026-11-21T11:12:00Z'
+  body: I can see both sides in the same posted journal.
+  attachments: []
+- from: Olga Brandt
+  to:
+  - Raj Menon
+  cc: []
+  at: '2026-11-21T12:12:00Z'
+  body: No replay required. Attached the trace and the balanced lines.
+  attachments: []
+defects: []

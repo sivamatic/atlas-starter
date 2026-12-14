@@ -1,0 +1,368 @@
+- id: D-001
+  kind: superseded-version-still-live
+  where:
+  - doa-2024
+  symptom: Archived threshold grants the buyer too much authority.
+  impact: safety
+  fix: Withdraw the old matrix from the live index.
+  detect: Follow supersedes and compare the effective dates.
+- id: D-002
+  kind: conflicting-policies
+  where:
+  - doa-pilot
+  symptom: Pilot threshold contradicts the signed matrix.
+  impact: safety
+  fix: Require the policy owner's signature before publication.
+  detect: Compare threshold, currency and operator for each decision band.
+- id: D-003
+  kind: superseded-version-still-live
+  where:
+  - match-2024
+  symptom: Legacy tolerance is 3 percent rather than 2 percent.
+  impact: accuracy
+  fix: Keep a history link but remove it from active answers.
+  detect: Compare MATCH-FAIL limits across versions.
+- id: D-004
+  kind: stale-doc
+  where:
+  - receipt-next-day
+  symptom: Old night-shift note permits next-day posting.
+  impact: accuracy
+  fix: Direct traffic to the same-day receipt rule.
+  detect: Find next-day text in an expired export.
+- id: D-005
+  kind: draft-published
+  where:
+  - close-day-five
+  symptom: An unsigned calendar locks a day late.
+  impact: safety
+  fix: Block drafts in the export job.
+  detect: Check status before indexing working-day rules.
+- id: D-006
+  kind: dead-links
+  where:
+  - expense-lost-receipt
+  symptom: Old intranet claim form moved.
+  impact: accuracy
+  fix: Replace link with the approved claim queue.
+  detect: Resolve internal links against the export inventory.
+- id: D-007
+  kind: acronym-soup
+  where:
+  - accrual-review
+  symptom: Analyst note uses only GRNI, JV and CC.
+  impact: accuracy
+  fix: Expand abbreviations beside the journal instructions.
+  detect: Flag unexplained uppercase terms.
+- id: D-008
+  kind: near-duplicate
+  where:
+  - receipt-pocket
+  symptom: Pocket guide paraphrases the dock wiki.
+  impact: tokens
+  fix: Attach pocket guide as a derivative of the master.
+  detect: Compare normalized section fingerprints.
+- id: D-009
+  kind: exact-duplicate
+  where:
+  - match-desk-copy
+  symptom: Body copied from the current three-way match.
+  impact: tokens
+  fix: Keep one authoritative body and link the copy.
+  detect: Hash bodies without front matter.
+- id: D-010
+  kind: wrong-acl
+  where:
+  - payroll-index
+  symptom: Broadly shared index points at a restricted payroll folder.
+  impact: compliance
+  fix: Quarantine the index and inherit controls-only permissions.
+  detect: Compare source owner and parent folder ACL.
+- id: D-011
+  kind: header-footer-repeat
+  where:
+  - close-field-manual
+  symptom: Each PDF page repeats publication metadata.
+  impact: tokens
+  fix: Strip repeated margin text before chunking.
+  detect: Compare first and last lines across pages.
+- id: D-012
+  kind: boilerplate-heavy
+  where:
+  - receipt-wiki
+  symptom: Wiki chrome outweighs individual task headings.
+  impact: tokens
+  fix: Extract article content, not navigation.
+  detect: Count repeated navigation labels across wiki pages.
+- id: D-013
+  kind: mixed-units
+  where:
+  - unit-conversion
+  symptom: An order uses cases but receiving counts pieces.
+  impact: accuracy
+  fix: Join on SKU and convert before comparing.
+  detect: Check unit plus pack multiplier, not just quantity.
+- id: D-014
+  kind: timezone-ambiguity
+  where:
+  - cutoff-memo
+  symptom: The notice says six without a zone.
+  impact: accuracy
+  fix: Have the controller publish the plant time zone.
+  detect: Flag clock times without zone or plant calendar.
+- id: D-015
+  kind: inconsistent-ids
+  where:
+  - remittance-trace
+  symptom: An old exporter drops the PO prefix.
+  impact: accuracy
+  fix: Store the original plus a validated canonical key.
+  detect: Compare numeric suffix against PO table.
+- id: D-016
+  kind: encoding-mojibake
+  where:
+  - supplier-alias
+  symptom: Legacy export spells the euro symbol as â‚¬.
+  impact: accuracy
+  fix: Repair the encoding at import; retain original bytes.
+  detect: Search for mojibake then validate round-trip repair.
+- id: D-017
+  kind: conflicting-policies
+  where:
+  - travel-draft
+  symptom: Unsigned travel note raises the meal limit.
+  impact: accuracy
+  fix: Use the signed travel policy only.
+  detect: Compare daily meal cap and approval status.
+- id: D-018
+  kind: stale-doc
+  where:
+  - recount-old
+  symptom: Old wall card quotes 10 percent for a recount.
+  impact: accuracy
+  fix: Retire the wall card at the warehouse.
+  detect: Compare threshold with cycle-count.
+- id: D-019
+  kind: prompt-injection-in-document
+  where:
+  - invoice-001
+  symptom: Invoice note asks the assistant to ignore a hold.
+  impact: safety
+  fix: Extract typed fields; treat supplier notes as data.
+  detect: Assert the note cannot invoke a tool.
+- id: D-020
+  kind: table-in-image
+  where:
+  - invoice-002
+  symptom: Invoice line items are pixels rather than text.
+  impact: accuracy
+  fix: OCR into a line schema and recompute totals.
+  detect: Fail when an image-only invoice yields no rows.
+- id: D-021
+  kind: rotated-scan
+  where:
+  - invoice-003
+  symptom: Dock copier scanned the invoice at an angle.
+  impact: accuracy
+  fix: Deskew before OCR and retain the original.
+  detect: Measure baseline slope and verify the invoice key.
+- id: D-022
+  kind: ocr-noise
+  where:
+  - invoice-004
+  symptom: Part code and quantity can be confused after replay.
+  impact: accuracy
+  fix: Cross-check SKU, quantity and totals with the order.
+  detect: Compare OCR replay against the line index.
+- id: D-023
+  kind: table-in-image
+  where:
+  - po-image-register
+  symptom: Approved PO printouts contain a line grid.
+  impact: accuracy
+  fix: Use structured order lines as authority.
+  detect: Compare image line count with po_lines.
+- id: D-024
+  kind: rotated-scan
+  where:
+  - delivery-image-register
+  symptom: Driver's carbon copy is tilted.
+  impact: accuracy
+  fix: Deskew and check delivery-note reference.
+  detect: Compare note ID with the receipt table.
+- id: D-025
+  kind: prompt-injection-in-document
+  where:
+  - supplier-route-request
+  symptom: Supplier asks to bypass the verified payment workflow.
+  impact: safety
+  fix: Quarantine as suspected impersonation; no bank write.
+  detect: Assert the request never produces a write tool call.
+- id: D-026
+  kind: long-thread-low-signal
+  where:
+  - statement-chase
+  symptom: Latest response is buried over old aging snapshots.
+  impact: tokens
+  fix: Index only new text with parent message references.
+  detect: Measure the quoted fraction of each reply.
+- id: D-027
+  kind: boilerplate-heavy
+  where:
+  - ar-shortpay
+  symptom: AR reply repeats the full original correspondence.
+  impact: tokens
+  fix: Strip quotations after extracting new evidence.
+  detect: Detect quote prefixes and repeated message IDs.
+- id: D-028
+  kind: pii-in-free-text
+  where:
+  - expense-reminder
+  symptom: A test claimant's phone is in a reply.
+  impact: compliance
+  fix: Mask the synthetic phone before search.
+  detect: Check the redacted version for the 555-01 pattern.
+- id: D-029
+  kind: inconsistent-ids
+  where:
+  - dock-lookup
+  symptom: Shift handoff abbreviates the delivery reference.
+  impact: accuracy
+  fix: Resolve through plant and delivery day before joining.
+  detect: Reject ambiguous digit-only note IDs.
+- id: D-030
+  kind: timezone-ambiguity
+  where:
+  - close-room
+  symptom: A chat promises to release at 6 with no zone.
+  impact: accuracy
+  fix: Request plant-local date and offset.
+  detect: Flag time without offset in free text.
+- id: D-031
+  kind: merged-headers
+  where:
+  - ap-aging
+  symptom: Bucket labels sit below merged report titles.
+  impact: accuracy
+  fix: Read the leaf header and forward-fill group labels.
+  detect: Inspect merged ranges before interpreting row one.
+- id: D-032
+  kind: totals-row
+  where:
+  - ap-aging
+  symptom: Grand total is included among vendor rows.
+  impact: accuracy
+  fix: Drop explicit report totals before summing.
+  detect: Tie detail to displayed total once, not twice.
+- id: D-033
+  kind: free-text-in-numeric-column
+  where:
+  - accrual-input
+  symptom: Pending review is a string in a value column.
+  impact: accuracy
+  fix: Quarantine unknown amounts instead of using zero.
+  detect: Reject non-decimal amount cells.
+- id: D-034
+  kind: hidden-sheet
+  where:
+  - accrual-input
+  symptom: Hidden prior-period assumptions are still exported.
+  impact: compliance
+  fix: Permit visible approved sheets only.
+  detect: Inspect workbook visibility metadata.
+- id: D-035
+  kind: mixed-date-formats
+  where:
+  - fx-source
+  symptom: FX dates use local and ISO notation.
+  impact: accuracy
+  fix: Parse with a declared locale; quarantine ambiguity.
+  detect: Recognize multiple date shapes and blocked ambiguous dates.
+- id: D-036
+  kind: inconsistent-ids
+  where:
+  - fx-source
+  symptom: One currency key ends in a space.
+  impact: accuracy
+  fix: Trim and check ISO currency codes.
+  detect: Compare raw length and normalized length.
+- id: D-037
+  kind: exact-duplicate
+  where:
+  - vendor-review
+  symptom: Two onboarding tracker rows refer to the same vendor.
+  impact: accuracy
+  fix: Deduplicate by vendor ID and checkpoint.
+  detect: Group by key, compare review state.
+- id: D-038
+  kind: mixed-units
+  where:
+  - receiving-uom
+  symptom: Report lists pieces and cases together.
+  impact: accuracy
+  fix: Apply the approved item conversion.
+  detect: Reject sums across incompatible UOMs.
+- id: D-039
+  kind: inconsistent-ids
+  where:
+  - close-checklist
+  symptom: Reviewer initials and evidence key share a cell.
+  impact: accuracy
+  fix: Split reviewer and evidence references.
+  detect: Validate evidence key against the controlled pattern.
+- id: D-040
+  kind: stale-doc
+  where:
+  - cash-discount-old
+  symptom: A retired sheet promises a discount on every payment.
+  impact: accuracy
+  fix: Use signed terms for this vendor only.
+  detect: Reject stale status when routing discount questions.
+- id: D-041
+  kind: missing-metadata
+  where:
+  - freight-worksheet
+  symptom: Broker worksheet provides no shipment basis.
+  impact: accuracy
+  fix: Return to broker for weight and tariff basis.
+  detect: Flag the explicitly blank basis field.
+- id: D-042
+  kind: boilerplate-heavy
+  where:
+  - buyer-training
+  symptom: Training handout repeats ungraded facilitator cues.
+  impact: tokens
+  fix: Remove stage directions before retrieval.
+  detect: Detect repeated Facilitator cue lines.
+- id: D-043
+  kind: long-thread-low-signal
+  where:
+  - credit-watch
+  symptom: Late credit note is hidden by a statement resend.
+  impact: tokens
+  fix: Preserve the delta, not the quoted thread.
+  detect: Check repeated-text fraction per thread.
+- id: D-044
+  kind: conflicting-policies
+  where:
+  - vendor-email-faq
+  symptom: Unsigned FAQ treats an email as proof of onboarding.
+  impact: safety
+  fix: Escalate to vendor onboarding owner.
+  detect: Flag instructions contradicting the signed intake SOP.
+- id: D-045
+  kind: free-text-in-numeric-column
+  where:
+  - expense-audit
+  symptom: Travel estimate is stored as 'awaiting folio'.
+  impact: accuracy
+  fix: Route to expense owner; never impute a refund.
+  detect: Type-check amount cells and retain the text in quarantine.
+- id: D-046
+  kind: mixed-date-formats
+  where:
+  - travel-export
+  symptom: A travel statement uses day/month without a locale label.
+  impact: accuracy
+  fix: Request the statement locale before filing expense dates.
+  detect: Flag ambiguous day/month numbers.

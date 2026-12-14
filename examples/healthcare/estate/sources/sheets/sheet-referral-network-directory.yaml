@@ -1,0 +1,87 @@
+id: sheet-referral-network-directory
+file: referral-network-directory.xlsx
+title: Regional External Specialist Referral Directory (2026)
+acl:
+- staff
+- clinical
+- prior-auth
+messy:
+- encoding-mojibake
+defects:
+- D-033
+- D-045
+sheets:
+- name: Specialists
+  header_rows:
+  - - Specialty
+    - Clinic Name
+    - Lead Clinician
+    - Direct Secure Email
+    - Fax Number
+    - Accepts Medicaid
+    - Portal URL
+  columns:
+  - specialty
+  - clinic_name
+  - lead_clinician
+  - direct_email
+  - fax
+  - accepts_medicaid
+  - portal_url
+  rows:
+  - - Cardiology
+    - Harborview Cardiology Associates
+    - Dr. Priya Subramanian
+    - referrals@harborview-cardio.example
+    - 206-555-0164
+    - 'Yes'
+    - https://portal.harborview-cardio.example
+  - - Orthopaedics
+    - Cascade Orthopaedic Specialists
+    - Dr. Hannah Lindqvist
+    - intake@cascade-ortho.example
+    - 206-555-0172
+    - 'Yes'
+    - https://portal.cascade-ortho.example
+  - - Endocrinology
+    - Soundview Diabetes & Endocrine
+    - Dr. JosÃ© GarcÃ­a
+    - referrals@soundview-endo.example
+    - 206-555-0173
+    - 'Yes'
+    - https://wiki.larchmere.example/spaces/OLD-CLINIC/pages/3310
+  - - Neurology
+    - Pacific Northwest Neuro Clinic
+    - Dr. Samuel Mensah
+    - neuro@pnw-neuro.example
+    - 206-555-0174
+    - 'Yes'
+    - https://portal.pnw-neuro.example
+  - - Gastroenterology
+    - Puget Digestive Health
+    - Dr. Mei-Ling Chen
+    - gi@puget-digestive.example
+    - 206-555-0175
+    - 'Yes'
+    - https://portal.puget-digestive.example
+  - - Dermatology
+    - Emerald City Dermatology
+    - Dr. Claire Beaumont
+    - derm@emeraldcity-derm.example
+    - 206-555-0176
+    - No (Commercial/Medicare only)
+    - https://portal.emeraldcity-derm.example
+  - - Ophthalmology
+    - Rainier Eye Institute â€” Retina
+    - Dr. David Okafor
+    - retina@rainier-eye.example
+    - 206-555-0178
+    - 'Yes'
+    - https://portal.rainier-eye.example
+  - - Physical Therapy
+    - Eastside Spine & Rehab PT
+    - Sarah Kowalczyk, DPT
+    - pt@eastside-rehab.example
+    - 206-555-0179
+    - 'Yes'
+    - https://portal.eastside-rehab.example

@@ -1,0 +1,13 @@
+id: call-sam
+acl: "it-staff, service-desk, hr, it-identity"
+title: Contractor desk turn-away
+at: "2026-10-21T11:10:00Z"
+speakers: [Tom Brennan, Sam Reyes]
+defects: []
+turns:
+  - {speaker: Sam Reyes, t: 0, text: "Sam Reyes. I have a badge. I need VPN today."}
+  - {speaker: Tom Brennan, t: 11, text: "The badge is a building badge. You have no groups. RITM-1044 is cancelled."}
+  - {speaker: Sam Reyes, t: 22, text: "Priya said I could use a spare login."}
+  - {speaker: Tom Brennan, t: 31, text: "No. Nobody's login. HR opens a joiner with an end date. Then we create the account."}
+  - {speaker: Sam Reyes, t: 41, text: "How long?"}
+  - {speaker: Tom Brennan, t: 52, text: "That is Dana Okafor's queue, not mine. I will not add all-staff to be helpful."}

@@ -1,0 +1,81 @@
+id: complaint-intake-form
+acl: advisors-all
+defects: []
+template:
+  title: CORVANE BANK — CLIENT COMPLAINT INTAKE FORM (CMP-INTAKE-2026)
+  fields:
+  - Complaint ID
+  - Customer ID
+  - Client Name
+  - Channel
+  - Category
+  - Severity
+  - Received Date
+  - Ack Due (2 Bus Days)
+  - Final Response Due (8 Weeks)
+  - Summary
+quirks:
+  rotation: 3.0
+  stamp: LOGGED SAME DAY
+  low_contrast: true
+instances:
+- Complaint ID: CMP-2026-00412
+  Customer ID: CUST-00104
+  Client Name: Martin Keller
+  Channel: Letter
+  Category: early_withdrawal_penalty
+  Severity: high
+  Received Date: '2026-10-28'
+  Ack Due (2 Bus Days): '2026-10-30'
+  Final Response Due (8 Weeks): '2026-12-23'
+  Summary: Disputes 90-day Fixed Saver penalty; requests medical hardship waiver
+- Complaint ID: CMP-2026-00419
+  Customer ID: CUST-00219
+  Client Name: Victor Moreau
+  Channel: Letter
+  Category: fee_dispute
+  Severity: medium
+  Received Date: '2026-10-30'
+  Ack Due (2 Bus Days): '2026-11-03'
+  Final Response Due (8 Weeks): '2026-12-25'
+  Summary: Charged 25 EUR online SWIFT fee after seeing 15 EUR in outdated FAQ
+- Complaint ID: CMP-2026-00421
+  Customer ID: CUST-00388
+  Client Name: Henrik Sorensen
+  Channel: Email
+  Category: early_withdrawal_penalty
+  Severity: medium
+  Received Date: '2026-10-29'
+  Ack Due (2 Bus Days): '2026-11-02'
+  Final Response Due (8 Weeks): '2026-12-24'
+  Summary: Objects to 90-day Fixed Saver penalty for home renovation
+- Complaint ID: CMP-2026-00405
+  Customer ID: CUST-00290
+  Client Name: Lukas Weber
+  Channel: Phone
+  Category: kyc_block
+  Severity: high
+  Received Date: '2026-10-25'
+  Ack Due (2 Bus Days): '2026-10-27'
+  Final Response Due (8 Weeks): '2026-12-20'
+  Summary: Outbound payments blocked after overdue High-risk KYC refresh
+- Complaint ID: CMP-2026-00398
+  Customer ID: CUST-00145
+  Client Name: Amelie Fontaine
+  Channel: Email
+  Category: wire_delay
+  Severity: low
+  Received Date: '2026-10-16'
+  Ack Due (2 Bus Days): '2026-10-20'
+  Final Response Due (8 Weeks): '2026-12-11'
+  Summary: 14 Oct SEPA Credit Transfer delayed 1 business day; requests 25 EUR late fee refund
+- Complaint ID: CMP-2026-00415
+  Customer ID: CUST-00534
+  Client Name: Haruka Sato
+  Channel: Phone
+  Category: service_quality
+  Severity: low
+  Received Date: '2026-10-29'
+  Ack Due (2 Bus Days): '2026-11-02'
+  Final Response Due (8 Weeks): '2026-12-24'
+  Summary: Long call wait time on Singapore retail helpline during Monday rate release

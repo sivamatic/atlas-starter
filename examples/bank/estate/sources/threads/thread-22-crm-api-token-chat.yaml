@@ -1,0 +1,23 @@
+kind: chat
+channel: '#client-care-escalations'
+acl: advisors-all
+defects:
+- D-020
+messages:
+- from: ops-dev
+  to:
+  - '#client-care-escalations'
+  cc: []
+  at: '2026-10-21T14:10:00Z'
+  attachments: []
+  body: 'Debugging why complaint SLA timers didn''t sync for 3 cases. Testing with webhook header `Authorization:
+    Bearer corv_test_webhook_9f8a7b6c5d4e3f2a1b0c` against staging.'
+- from: omar
+  to:
+  - '#client-care-escalations'
+  cc: []
+  at: '2026-10-21T14:13:00Z'
+  attachments: []
+  body: Please NEVER paste API/webhook bearer tokens in chat — even staging tokens! Rotate that token
+    immediately and scrub it from the export before Atlas ingestion.
+id: thread-22-crm-api-token-chat
