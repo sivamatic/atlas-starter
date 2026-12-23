@@ -154,6 +154,33 @@ def test_twin_requests_run_the_action_once():
     assert results[0]["ok"] and len(h.done) == 1
 
 
+def test_a_crash_in_the_middle_is_resolved_by_a_person():
+    """The process stops during the action. Atlas must not run it again blindly, and must not stay stuck for ever."""
+    class Crash(BaseException):
+        pass
+
+    def crash(actor, args):
+        raise Crash()
+    for happened in (True, False):
+        g, h, clock = guard()
+        do, undo = g.handlers["subscribe_incident"]
+        g.handlers["subscribe_incident"] = (crash, undo)
+        with pytest.raises(Crash):
+            g.run("priya", "subscribe_incident", {"incident": "INC-2041"})
+        g.handlers["subscribe_incident"] = (do, undo)
+        running = g.actions("priya")[0]["id"]
+        assert g.stuck() == [] and not g.resolve(running, "sam")["ok"]             # too early: it may still be running
+        clock.t += 301
+        assert [s["id"] for s in g.stuck()] == [running]
+        assert g.run("priya", "subscribe_incident", {"incident": "INC-2041"})["error"] == P.IN_PROGRESS and not h.done
+        result = {"incident": "INC-2041", "subscribed": True} if happened else None
+        assert g.resolve(running, "sam", result)["ok"] and g.stuck() == []
+        assert not g.resolve(running, "sam", result)["ok"]                         # only once
+        again = g.run("priya", "subscribe_incident", {"incident": "INC-2041"})
+        assert again["ok"] and again["replayed"] is happened and len(h.done) == (0 if happened else 1)
+        assert "resolved" in [e["event"] for e in g.audit("priya")]
+
+
 def test_undo_is_for_the_owner_and_frees_the_key():
     g, h, _ = guard()
     action_id = g.run("priya", "subscribe_incident", {"incident": "INC-2041"})["result"]["action_id"]

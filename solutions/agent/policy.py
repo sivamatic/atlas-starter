@@ -224,6 +224,36 @@ class Guardrails:
         self._audit(actor, action, "done", action_id)
         return {"ok": True, "result": shown(result, action_id), "replayed": False}
 
+    def stuck(self, older_than_s: int = 300) -> list[dict]:
+        """Actions still 'running' after older_than_s: the process probably stopped before it saved the result.
+
+        Nobody knows if the change happened, so Atlas does not run it again by itself. A person checks the other
+        system, then calls resolve(). Provided, not a TODO."""
+        rows, _ = self.db.run("SELECT id, actor, action, args, created_at FROM agent_actions WHERE status = 'running' "
+                              "AND created_at <= ? ORDER BY created_at, id", (self.clock() - older_than_s,))
+        return [{"id": r[0], "actor": r[1], "action": r[2], "args": json.loads(r[3]), "created_at": r[4]} for r in rows]
+
+    def resolve(self, action_id: str, by: str, result: dict | None = None, older_than_s: int = 300) -> dict:
+        """A person says what happened to a stuck action. Provided, not a TODO.
+
+        result  the dict do() would have returned, if the change DID happen: a repeat is then a replay.
+        None    the change did NOT happen: the key is free, and the action can run again."""
+        cutoff = self.clock() - older_than_s
+        rows, _ = self.db.run("SELECT actor, action FROM agent_actions WHERE id = ? AND status = 'running' "
+                              "AND created_at <= ?", (action_id, cutoff))
+        if not rows:
+            return {"ok": False, "error": "no stuck action with this id"}
+        if result is None:
+            _, changed = self.db.run("DELETE FROM agent_actions WHERE id = ? AND status = 'running'", (action_id,))
+        else:
+            _, changed = self.db.run("UPDATE agent_actions SET result = ?, status = 'done' WHERE id = ? AND status = 'running'",
+                                     (json.dumps(result, sort_keys=True), action_id))
+        if not changed:   # it finished, or somebody else resolved it, in the meantime
+            return {"ok": False, "error": "no stuck action with this id"}
+        actor, action = rows[0]
+        self._audit(actor, action, "resolved", action_id, "%s by %s" % ("not done" if result is None else "done", by))
+        return {"ok": True, "result": {"action_id": action_id, "status": "released" if result is None else "done"}}
+
     def undo(self, action_id: str, actor: str) -> dict:
         """Undo one T2 action. Only the person it was done for may undo it. Provided, not a TODO."""
         rows, _ = self.db.run("SELECT actor, action, result, status, idempotency_key FROM agent_actions WHERE id = ?",
